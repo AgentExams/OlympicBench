@@ -39,3 +39,19 @@ def test_ci_schedule_is_repeatable_and_disjoint(tmp_path):
     path.write_text(json.dumps([2094328478, *seeds[1:]]))
     with pytest.raises(ValueError, match="salted"):
         read_schedule(path, PUBLIC)
+
+
+def test_two_linux_draws_are_disjoint_and_match_receipts():
+    import hashlib
+
+    first = read_schedule(None, PUBLIC, 49351896494)
+    second = read_schedule(None, PUBLIC, 49353916331)
+    assert set(first).isdisjoint(second)
+    assert set(first + second).isdisjoint(schedule())
+    assert {772796419, 1435913519, 304004700, 118499144, 889840029, 1370394368} <= set(first)
+    assert 83868710 in second
+    for seeds, digest in (
+        (first, "b6498a2fd0a2da6dcfb7fdd7f4e8c8b422196eca28b7bfaaa179b7e1bea4dce9"),
+        (second, "269c5dfbf9ee8af784ff54504edde73ef3d13337d81fd23d90e652bf1c0945c2"),
+    ):
+        assert hashlib.sha256((json.dumps(seeds) + "\n").encode()).hexdigest() == digest

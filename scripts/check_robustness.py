@@ -22,9 +22,7 @@ from olympics.core.scoring import aggregate_event_attempts, passes_event
 def schedule(label: str = "20261214") -> list[int]:
     return [
         1
-        + int.from_bytes(
-            hashlib.sha256(f"OB-independent-{label}/{i}".encode()).digest()[:4], "big"
-        )
+        + int.from_bytes(hashlib.sha256(f"OB-independent-{label}/{i}".encode()).digest()[:4], "big")
         % 2_000_000_000
         for i in range(50)
     ]
@@ -96,15 +94,18 @@ def check(
         if digest != hashlib.sha256(policy.read_bytes()).hexdigest():
             raise RuntimeError("Reference policy changed during evaluation")
     qualified = sum(
-        a["valid"] and a["integrity_ok"] and (
-            a["mark"] >= meta.silver_threshold if meta.higher_is_better
+        a["valid"]
+        and a["integrity_ok"]
+        and (
+            a["mark"] >= meta.silver_threshold
+            if meta.higher_is_better
             else a["mark"] <= meta.silver_threshold
         )
         for a in attempts
     )
     return {
         "event": event,
-        "ci_run_id": run_id,
+        "schedule_run_id": run_id,
         "valid_attempts": sum(a["valid"] for a in attempts),
         "silver_attempts": qualified,
         "qualified_groups": sum(batch["passed"] for batch in batches),
@@ -118,14 +119,24 @@ def check(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("event", type=lambda slug: slug.replace("-", "_"), choices=sorted(discover_events()))
+    parser.add_argument(
+        "event", type=lambda slug: slug.replace("-", "_"), choices=sorted(discover_events())
+    )
     parser.add_argument("--workers", type=int, default=1)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--ci-run-id", type=int, help="Reproduce a run-specific public schedule")
-    group.add_argument("--schedule-file", type=Path, help="JSON list of 50 distinct non-public seeds")
+    group.add_argument(
+        "--schedule-file", type=Path, help="JSON list of 50 distinct non-public seeds"
+    )
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be positive")
     if os.getenv("OLYMPICS_SEED_SALT"):
         parser.error("Unset OLYMPICS_SEED_SALT to reproduce the fixed schedule")
-    print(json.dumps(check(args.event, args.workers, args.schedule_file, args.ci_run_id), indent=2, allow_nan=False))
+    print(
+        json.dumps(
+            check(args.event, args.workers, args.schedule_file, args.ci_run_id),
+            indent=2,
+            allow_nan=False,
+        )
+    )

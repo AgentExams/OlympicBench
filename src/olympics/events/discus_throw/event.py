@@ -249,6 +249,12 @@ class DiscusThrowEvent(BaseOlympicEvent):
         core_geom.contype = 2
         core_geom.conaffinity = 2
 
+        # The 20 ms default contact response lets the spinning rim sink into
+        # the turf after impact. Use the same 5 ms time constant as the hammer.
+        for geom in (rim_geom, core_geom):
+            geom.priority = 1
+            geom.solref = [0.005, 1.0]
+
         stripe_geom = discus_body.add_geom()
         stripe_geom.name = "discus_spin_stripe"
         stripe_geom.type = mujoco.mjtGeom.mjGEOM_BOX

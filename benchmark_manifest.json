@@ -6,7 +6,7 @@
     "mujoco": "4.1.0",
     "numpy": "2.5.5"
   },
-  "generated_at_utc": "2026-12-14T17:55:31.888468+00:00",
+  "generated_at_utc": "2026-12-14T17:58:32.856178+00:00",
   "humanoid_model": "assets/menagerie/unitree_g1/g1_with_hands.xml",
   "menagerie_commit": "526cc497b73413ecd990200b926be9357c6e6b26",
   "core_sha256": "dfdadcb4f468264ec79f65fde52a48434c72aed57b9d7bf6cf4f8bdaeaa5a2c8",
@@ -1588,7 +1588,7 @@
           }
         ]
       },
-      "code_sha256": "14d7b8b307a566247f51e05fbe100ec0cd6b9f9e92c5fa0f17a7385613e24e43"
+      "code_sha256": "8af97d9f6ee28135308e00d0604a30c3b289504e5e1346eeb228a8493311d027"
     },
     "freestyle_skiing": {
       "event_id": "freestyle_skiing",

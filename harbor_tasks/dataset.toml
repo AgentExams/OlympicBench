@@ -32,7 +32,7 @@ digest = "sha256:04c73e203362663920c94d86ccf2ffb7f8a573b813b88acb64519e16b4c1074
 
 [[tasks]]
 name = "olympicbench/olympics-discus-throw"
-digest = "sha256:b44d1b296e5505ad63986ad74fe135d10f832f4a819568afffb1b9a35bf7cfce"
+digest = "sha256:27a2815a5fbfcbcefd9cb4968d4032edd1711dfed4c2b6686488ab9adc11e194"
 
 [[tasks]]
 name = "olympicbench/olympics-freestyle-skiing"

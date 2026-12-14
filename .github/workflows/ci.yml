@@ -46,7 +46,7 @@ jobs:
         run: .venv/bin/pytest -q tests/events/test_high_jump.py
       - name: Golf contact resolution and control clock
         run: .venv/bin/pytest -q tests/events/test_golf_drive.py -k 'resolution or refinement or refined'
-      - name: Track and ski landing regressions
+      - name: Track, ski and discus impact regressions
         run: .venv/bin/pytest -q tests/events/test_impact_regressions.py
       - name: Hammer impact regression on three nonzero seeds
         run: .venv/bin/pytest -q tests/events/test_hammer_throw.py -k terminal_link_at_impact
@@ -157,12 +157,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - name: Evaluate 50 nonzero seeds derived from this run ID
+      # Freeze the second independent draw, including its failed attempts.
+      # Use identical inputs when comparing revisions.
+      - name: Replay 50 nonzero seeds from Linux run 49353916331
         run: |
           uv venv --python 3.12 .venv
           uv pip install --python .venv/bin/python -e . mujoco==4.1.0 numpy==2.5.5
-          .venv/bin/python scripts/check_robustness.py "${{ matrix.event }}" --workers 2 --ci-run-id "$GITHUB_RUN_ID" > result.json
-          jq '{event, ci_run_id, valid_attempts, policy_sha256, schedule_sha256, silver_attempts, qualified_groups, batches}' result.json
+          .venv/bin/python scripts/check_robustness.py "${{ matrix.event }}" --workers 2 --ci-run-id 49353916331 > result.json
+          jq '{event, schedule_run_id, valid_attempts, policy_sha256, schedule_sha256, silver_attempts, qualified_groups, batches}' result.json
           # This diagnostic checks the run itself. Medal rates are reported separately.
           jq -e '(.attempts | length) == 50 and (.batches | length) == 10 and
             all(.attempts[]; .integrity_ok == true and (.errors | length) == 0)' result.json
