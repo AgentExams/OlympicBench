@@ -1,0 +1,29 @@
+name: New event proposal
+description: Propose a sport or event for the Unitree G1 benchmark.
+labels: [enhancement, "待开发"]
+body:
+  - type: input
+    id: event
+    attributes:
+      label: Event name
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What should the robot do?
+      description: Describe the starting setup, equipment, and skills the event would test.
+    validations:
+      required: true
+  - type: textarea
+    id: scoring
+    attributes:
+      label: How should an attempt be judged?
+      description: Include the finish condition, scoring unit, and what would count as a foul.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Rules and examples
+      description: Link to official rules, a diagram, or a video if available.

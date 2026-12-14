@@ -77,7 +77,7 @@ cd web && npm ci && npm run dev    # http://127.0.0.1:5301/
 
 ## Contributing
 
-New events, policies, scores and replays are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) or open a [GitHub issue](https://github.com/reacher-z/OlympicBench/issues).
+New events, policies, scores and replays are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) or open a [GitHub issue](https://github.com/AgentExams/OlympicBench/issues/new/choose).
 
 ## Citation
 

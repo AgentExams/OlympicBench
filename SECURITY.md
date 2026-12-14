@@ -6,4 +6,4 @@ OlympicBench grades code written by agents, so the verifier's isolation is part 
 - leave the isolated subprocess, or change files, scores or logs written by the verifier;
 - pass the `PhysicsIntegrityGuard` checks with physically invalid motion.
 
-Use [private vulnerability reporting](https://github.com/reacher-z/OlympicBench/security/advisories/new) with the event, the policy file and the verifier output. Fixes ship in a new benchmark version with an updated `benchmark_manifest.json`.
+Use [private vulnerability reporting](https://github.com/AgentExams/OlympicBench/security/advisories/new) with the event, the policy file and the verifier output. Fixes ship in a new benchmark version with an updated `benchmark_manifest.json`.
