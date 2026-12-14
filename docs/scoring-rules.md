@@ -18,7 +18,9 @@ Run `python scripts/build_report.py --skip-videos --workers 4` in a source insta
 
 ### Contact and airflow resolution
 
-The hammer wire uses the inertia of its five passive links. Its first contact with the floor sets the mark. The simulator refines the 2 ms integration interval to 0.5 ms when the released head is below 0.22 m to resolve the impulse reaching the handle. Run `python scripts/check_hammer_resolution.py` to compare 2, 0.5 and 0.25 ms on the same 10 trajectories. Ski jumping computes each ski’s incidence angle and dynamic pressure from that ski’s velocity relative to the wind.
+The hammer wire uses the inertia of its five passive links. Joint damping is 0.07 at the handle, 0.08 between intermediate links and 0.12 N·m·s/rad at the head end to limit angular spikes at impact. These values are simulation parameters pending physical validation. The head’s first contact with the floor sets the mark. The simulator refines the 2 ms integration interval to 0.5 ms when the released head is below 0.22 m to resolve the impulse reaching the handle. Run `python scripts/check_hammer_resolution.py` to compare 2, 0.5 and 0.25 ms on the same 10 trajectories. Ski jumping computes each ski’s incidence angle and dynamic pressure from that ski’s velocity relative to the wind.
+
+The sprint and hurdles surfaces have a firm substrate 40 mm below the compliant top plane. Foot and lane calls still use the top plane. The 35 mm warning and 65 mm integrity limit still apply to that plane. Ski jumping uses 0.5 ms steps when the airborne pelvis is within 1.4 m vertically of the slope and for the first 60 ms after touchdown. Average lift is weighted by elapsed time. These simulator settings have yet to be validated against measured surfaces.
 
 ### Golf impact resolution
 

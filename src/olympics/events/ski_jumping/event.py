@@ -304,7 +304,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
         self.max_v_angle_deg: float = 0.0
         self.avg_flight_lift_n: float = 0.0
         self._flight_lift_sum: float = 0.0
-        self._flight_aero_steps: int = 0
+        self._flight_aero_seconds: float = 0.0
         self._current_v_angle_rad: float = 0.0
         self._inrun_crash_time: float | None = None
 
@@ -712,7 +712,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
         self.max_v_angle_deg = 0.0
         self.avg_flight_lift_n = 0.0
         self._flight_lift_sum = 0.0
-        self._flight_aero_steps = 0
+        self._flight_aero_seconds = 0.0
         self._current_v_angle_rad = 0.0
         self._inrun_crash_time = None
 
@@ -726,6 +726,15 @@ class SkiJumpingEvent(BaseOlympicEvent):
         l_yaw = math.atan2(float(l_fwd[1]), max(0.15, float(l_fwd[0])))
         r_yaw = math.atan2(float(r_fwd[1]), max(0.15, float(r_fwd[0])))
         return float(l_yaw - r_yaw), l_fwd, r_fwd
+
+    def physics_subdivisions(self, model: mujoco.MjModel, data: mujoco.MjData) -> int:
+        # Resolve fast ski contacts just before touchdown and during compression.
+        if not self.achieved_flight:
+            return 1
+        if self.first_landing_time is not None:
+            return 4 if data.time - self.first_landing_time < 0.06 else 1
+        clearance = data.qpos[2] - surface_z(float(data.qpos[0]))
+        return 4 if clearance < 1.4 else 1
 
     def pre_substep(self, model: mujoco.MjModel, data: mujoco.MjData, action: np.ndarray) -> None:
         if self._torso_bid < 0 or self._lski_bid < 0 or self._rski_bid < 0:
@@ -896,9 +905,9 @@ class SkiJumpingEvent(BaseOlympicEvent):
             data.xfrc_applied[ski_bid, 3:6] += tau_cp
             total_lift_z += float(f_s_lift[2])
 
-        self._flight_lift_sum += total_lift_z
-        self._flight_aero_steps += 1
-        self.avg_flight_lift_n = self._flight_lift_sum / self._flight_aero_steps
+        self._flight_lift_sum += total_lift_z * model.opt.timestep
+        self._flight_aero_seconds += model.opt.timestep
+        self.avg_flight_lift_n = self._flight_lift_sum / self._flight_aero_seconds
 
     def post_substep(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
         pelvis_x = float(data.qpos[0])
@@ -981,7 +990,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
         # Update airborne state and latch verified flight past x = 0.0
         self._airborne = not any_ski_contact
         if self._airborne:
-            self._airborne_duration += self.META.physics_dt
+            self._airborne_duration += model.opt.timestep
             if (
                 not self.achieved_flight
                 and self._airborne_duration >= AIRBORNE_DEBOUNCE_S

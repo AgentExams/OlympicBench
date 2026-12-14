@@ -46,6 +46,10 @@ jobs:
         run: .venv/bin/pytest -q tests/events/test_high_jump.py
       - name: Golf contact resolution and control clock
         run: .venv/bin/pytest -q tests/events/test_golf_drive.py -k 'resolution or refinement or refined'
+      - name: Track and ski landing regressions
+        run: .venv/bin/pytest -q tests/events/test_impact_regressions.py
+      - name: Hammer impact regression on three nonzero seeds
+        run: .venv/bin/pytest -q tests/events/test_hammer_throw.py -k terminal_link_at_impact
       - name: Baselines on one event
         run: .venv/bin/olympics verify --event long_jump
 

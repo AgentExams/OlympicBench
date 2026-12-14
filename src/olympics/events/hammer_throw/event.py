@@ -217,7 +217,10 @@ class HammerThrowEvent(BaseOlympicEvent):
             j.pos = [0.0, 0.0, 0.0]
             j.limited = mujoco.mjtLimited.mjLIMITED_TRUE
             j.range = [0.0, 1.95] if i == 0 else [0.0, 0.75]
-            set_joint_damping(j, 0.07 if i == 0 else 0.08)
+            # The terminal link carries the head. Dampen its rotation at impact
+            # without adding rotor inertia or changing the velocity guard.
+            damping = 0.07 if i == 0 else 0.08
+            set_joint_damping(j, 0.12 if i == WIRE_SEGMENTS - 1 else damping)
             set_joint_stiffness(j, 0.005 if i == 0 else 0.02)
             # Passive wire links already have their own mass and inertia.
             # There is no motor rotor at the joints between segments.

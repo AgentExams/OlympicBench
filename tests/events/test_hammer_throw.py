@@ -188,3 +188,13 @@ def test_hammer_passive_inertia_and_first_ground_contact():
     assert event.physics_subdivisions(m, d) == 4
     event.post_substep(m, d)
     assert event.impact_time is None
+
+
+def test_hammer_terminal_link_at_impact():
+    # Previously tripped the velocity guard within 3 ms of first contact.
+    for seed in (772796419, 1435913519, 304004700):
+        event = HammerThrowEvent()
+        result = run_attempt(event, ReferencePolicy(), seed)
+        assert event.impact_time is not None
+        assert result.valid and result.integrity_ok, (seed, result.integrity_errors)
+        assert event.guard.report.max_qvel_seen < 120.0

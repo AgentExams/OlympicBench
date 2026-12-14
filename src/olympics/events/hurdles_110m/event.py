@@ -94,6 +94,19 @@ class Hurdles110mEvent(BaseOlympicEvent):
         floor.rgba = [0.18, 0.45, 0.22, 1.0]
         floor.friction = [1.0, 0.01, 0.001]
 
+        # A firm substrate supports the compliant track under hard landings.
+        # The top plane remains active for lane/fall calls and penetration checks.
+        base = spec.worldbody.add_geom()
+        base.name = "track_substrate"
+        base.type = mujoco.mjtGeom.mjGEOM_PLANE
+        base.size = floor.size
+        base.pos = [0.0, 0.0, -0.04]
+        base.rgba = [0.0, 0.0, 0.0, 0.0]
+        base.friction = floor.friction
+        base.solref = [0.004, 1.0]
+        base.solimp = [0.97, 0.995, 0.001, 0.5, 2.0]
+        base.priority = 1
+
         # Synthetic Mondo terracotta running track surface (visual flush strip, 3 lanes wide)
         track = spec.worldbody.add_geom()
         track.name = "track_surface"
