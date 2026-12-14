@@ -1,0 +1,184 @@
+{
+  "metrics": {
+    "event_id": "hammer_throw",
+    "eligible": true,
+    "success": true,
+    "reward": 1.0,
+    "normalized_score": 763.96,
+    "mean_normalized_score": 640.71,
+    "std_normalized_score": 89.34,
+    "raw_score": 9.4943,
+    "mean_raw_score": 7.4952,
+    "std_raw_score": 1.4002,
+    "mean_cost_of_transport": 5.772,
+    "unit": "m",
+    "medal": "SILVER",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "hammer_throw",
+    "policy_name": "hammer_throw_submission",
+    "attempts": [
+      {
+        "event_id": "hammer_throw",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 8.6372,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7400000000000005,
+          "release_speed_mps": 8.756,
+          "peak_swing_speed_mps": 8.756,
+          "max_head_height_m": 2.852,
+          "impact_xy": [
+            9.115722193191276,
+            2.6288534424416543
+          ],
+          "mechanical_work_j": 1381.72,
+          "cost_of_transport": 5.862,
+          "action_jitter_rms": 0.0826,
+          "max_rigid_penetration_mm": 31.67,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.55599999999994,
+        "sim_steps": 128,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 101,
+        "valid": true,
+        "raw_score": 5.5506,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7000000000000005,
+          "release_speed_mps": 7.769,
+          "peak_swing_speed_mps": 7.769,
+          "max_head_height_m": 1.682,
+          "impact_xy": [
+            6.385216361409545,
+            0.44337943239245403
+          ],
+          "mechanical_work_j": 1399.84,
+          "cost_of_transport": 5.495,
+          "action_jitter_rms": 0.0904,
+          "max_rigid_penetration_mm": 35.31,
+          "integrity_warnings": [
+            "Elevated rigid ground penetration: 35.3 mm (> 35.0 mm) at t=1.194s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.1239999999999877,
+        "sim_steps": 107,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 6.9492,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7200000000000005,
+          "release_speed_mps": 8.258,
+          "peak_swing_speed_mps": 8.258,
+          "max_head_height_m": 2.233,
+          "impact_xy": [
+            7.658950268391191,
+            1.472325473071925
+          ],
+          "mechanical_work_j": 1389.84,
+          "cost_of_transport": 5.511,
+          "action_jitter_rms": 0.0857,
+          "max_rigid_penetration_mm": 32.81,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.365999999999961,
+        "sim_steps": 119,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 303,
+        "valid": true,
+        "raw_score": 6.8446,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7200000000000005,
+          "release_speed_mps": 8.389,
+          "peak_swing_speed_mps": 8.389,
+          "max_head_height_m": 1.83,
+          "impact_xy": [
+            7.663517924038562,
+            0.6912511672770535
+          ],
+          "mechanical_work_j": 1384.77,
+          "cost_of_transport": 6.181,
+          "action_jitter_rms": 0.0884,
+          "max_rigid_penetration_mm": 34.25,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.229999999999976,
+        "sim_steps": 112,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 9.4943,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7400000000000005,
+          "release_speed_mps": 9.111,
+          "peak_swing_speed_mps": 9.111,
+          "max_head_height_m": 3.047,
+          "impact_xy": [
+            9.969084213096984,
+            2.7607438960088255
+          ],
+          "mechanical_work_j": 1371.23,
+          "cost_of_transport": 5.813,
+          "action_jitter_rms": 0.0817,
+          "max_rigid_penetration_mm": 29.65,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.6139999999999337,
+        "sim_steps": 131,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 9.4943,
+    "normalized_score": 763.96,
+    "medal": "SILVER",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "mean_raw_score": 7.4952,
+    "std_raw_score": 1.4002,
+    "mean_normalized_score": 640.71,
+    "std_normalized_score": 89.34,
+    "mean_cost_of_transport": 5.772
+  }
+}
