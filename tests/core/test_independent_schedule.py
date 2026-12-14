@@ -28,3 +28,14 @@ def test_invalid_schedule(tmp_path, extra):
     path.write_text(json.dumps([*range(1, 50), extra]))
     with pytest.raises(ValueError):
         read_schedule(path, PUBLIC)
+
+
+def test_ci_schedule_is_repeatable_and_disjoint(tmp_path):
+    seeds = read_schedule(None, PUBLIC, 123)
+    assert seeds == read_schedule(None, PUBLIC, 123)
+    assert set(seeds).isdisjoint(read_schedule(None, PUBLIC, 124))
+    assert set(seeds).isdisjoint(schedule())
+    path = tmp_path / "seeds.json"
+    path.write_text(json.dumps([2094328478, *seeds[1:]]))
+    with pytest.raises(ValueError, match="salted"):
+        read_schedule(path, PUBLIC)

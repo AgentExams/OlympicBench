@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -11,14 +12,16 @@ from olympics.core.registry import discover_events
 from olympics.replay.format import read_olyr
 
 if __package__:
-    from .build_report import TIERS, sha256_tree
+    from .build_report import DECATHLON_IDS, TIERS, render_scoring_markdown, sha256_tree
 else:
-    from build_report import TIERS, sha256_tree
+    from build_report import DECATHLON_IDS, TIERS, render_scoring_markdown, sha256_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def verify(with_replays: bool) -> None:
+    if not __debug__:
+        raise RuntimeError("Calibration checks require Python assertions")
     manifest = json.loads((ROOT / "benchmark_manifest.json").read_text())
     source = ROOT / "src/olympics"
     assert manifest["version"] == __version__
@@ -28,9 +31,24 @@ def verify(with_replays: bool) -> None:
         assert manifest[f"{key}_sha256"] == digest, key
     events = discover_events()
     assert set(events) == set(manifest["events"])
+    rows = list(manifest["events"].values())
+    assert manifest["event_count"] == len(rows)
+    totals = manifest["totals"]
+    for tier in TIERS:
+        points = {eid: row[tier]["pts"] for eid, row in manifest["events"].items()}
+        passed = [row[tier]["pts"] for row in rows if row[tier]["passed"]]
+        assert totals["all"][tier] == round(sum(points.values()), 2)
+        assert totals["decathlon"][tier] == round(sum(points[e] for e in DECATHLON_IDS), 2)
+        assert totals["passed_points"][tier] == round(sum(passed), 2)
+        assert totals["passed_events"][tier] == len(passed)
+    expected = render_scoring_markdown(
+        rows, totals, datetime.fromisoformat(manifest["generated_at_utc"])
+    )
+    assert (ROOT / "docs/SCORING.md").read_text() == expected, "Stale docs/SCORING.md"
     count = 0
     for eid, cls in events.items():
         row = manifest["events"][eid]
+        assert row["event_id"] == eid
         hashes["event"] = sha256_tree(source / "events" / eid)
         assert hashes["event"] == row["code_sha256"], eid
         assert row["eval_seeds"] == list(cls.META.eval_seeds), eid

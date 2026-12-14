@@ -84,7 +84,8 @@ def test_harbor_package_schema_fingerprint_and_isolation(event_id: str) -> None:
     assert cfg["environment"]["gpus"] == 0
     assert cfg["verifier"]["environment_mode"] == "separate"
     meta = discover_events()[event_id].META
-    assert cfg["verifier"]["timeout_sec"] > len(meta.eval_seeds) * meta.max_episode_seconds / meta.control_dt * 0.025
+    policy_budget = len(meta.eval_seeds) * meta.max_episode_seconds / meta.control_dt * 0.025
+    assert cfg["verifier"]["timeout_sec"] >= max(300.0, 2 * policy_budget + 90.0)
     assert cfg["verifier"]["environment"]["allow_internet"] is False
     for scope in (cfg["agent"], cfg["environment"], cfg["verifier"]["environment"]):
         assert scope["network_mode"] == "no-network"
@@ -194,3 +195,13 @@ def test_harbor_package_schema_fingerprint_and_isolation(event_id: str) -> None:
             h.update(p.read_bytes())
     recorded_fp = (task_dir / "FINGERPRINT.sha256").read_text(encoding="utf-8").strip()
     assert recorded_fp == h.hexdigest(), f"{event_id}: stale FINGERPRINT.sha256"
+
+def test_triathlon_serial_budget_matches_exporter(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(REPO_ROOT / "scripts"))
+    from export_harbor import _render_task_toml
+
+    event = discover_events()["triathlon"]
+    emitted = tomllib.loads(_render_task_toml(event))["verifier"]
+    packaged = tomllib.loads((HARBOR_ROOT / "olympics-triathlon/task.toml").read_text())
+    # Even a 20 ms policy needs 325 s over five full 65 s attempts at 50 Hz.
+    assert emitted["timeout_sec"] == packaged["verifier"]["timeout_sec"] == 902.5

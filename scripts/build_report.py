@@ -101,11 +101,13 @@ def stitch_highlight_reel(
     return out_path
 
 
-def render_scoring_markdown(rows: list[dict[str, Any]], totals: dict[str, Any]) -> str:
+def render_scoring_markdown(
+    rows: list[dict[str, Any]], totals: dict[str, Any], generated_at: datetime
+) -> str:
     lines = [
         "# OlympicBench — Development calibration",
         "",
-        f"Generated: `{datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%SZ')}`",
+        f"Generated: `{generated_at.astimezone(UTC).strftime('%Y-%m-%d %H:%M:%SZ')}`",
         f"Total registered events: **{len(rows)}** (Unitree G1 43-DoF full-body humanoid, 5 seeds per event, standard mode, local in-process runs, public seeds).",
         "",
         "## Per-Event 3-Tier Baseline Results vs. Historical Reference Marks",
@@ -368,8 +370,9 @@ def main() -> int:
         totals[bucket] = {tier: round(v, 2) for tier, v in totals[bucket].items()}
 
     # Write docs/SCORING.md
+    generated_at = datetime.now(UTC)
     scoring_md = REPO_ROOT / "docs" / "SCORING.md"
-    scoring_md.write_text(render_scoring_markdown(rows, totals), encoding="utf-8")
+    scoring_md.write_text(render_scoring_markdown(rows, totals, generated_at), encoding="utf-8")
     print(f"Wrote {scoring_md}")
 
     # Write artifacts/baselines_leaderboard.html
@@ -394,7 +397,7 @@ def main() -> int:
         "version": __version__,
         "scoring_revision": "course-anchors-v2",
         "runtime": {"mujoco": mujoco.__version__, "numpy": np.__version__},
-        "generated_at_utc": datetime.now(UTC).isoformat(),
+        "generated_at_utc": generated_at.isoformat(),
         "humanoid_model": "assets/menagerie/unitree_g1/g1_with_hands.xml",
         "menagerie_commit": menagerie_commit,
         "core_sha256": sha256_tree(REPO_ROOT / "src" / "olympics" / "core"),

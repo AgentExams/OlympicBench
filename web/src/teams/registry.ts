@@ -98,21 +98,15 @@ export const BASELINES: Record<string, ModelInfo> = {
   reference: M('reference', 'Reference', 'REFERENCE', 'baseline', '#e5e7eb'),
 };
 
-const PREFIX_PROVIDERS: readonly [string, ProviderId][] = [
-  ['gpt', 'openai'],
-  ['gemini', 'google'],
-];
-
 function isProvider(p: string): p is ProviderId {
   return (PROVIDER_IDS as readonly string[]).includes(p);
 }
 
-/** Model (or baseline) info for an agent id; unknown ids keep their name and a guessed provider. */
+/** Model (or baseline) info for an agent id; unknown ids are neutral unless explicitly labelled. */
 export function modelInfo(agentId: string, fallback?: { displayName?: string; provider?: string }): ModelInfo {
-  const known = MODELS[agentId] ?? BASELINES[agentId];
-  if (known) return known;
-  const guessed = PREFIX_PROVIDERS.find(([prefix]) => agentId.toLowerCase().startsWith(prefix))?.[1];
-  const provider: ProviderId = fallback?.provider && isProvider(fallback.provider) ? fallback.provider : (guessed ?? 'baseline');
+  if (Object.hasOwn(MODELS, agentId)) return MODELS[agentId];
+  if (Object.hasOwn(BASELINES, agentId)) return BASELINES[agentId];
+  const provider: ProviderId = fallback?.provider && isProvider(fallback.provider) ? fallback.provider : 'baseline';
   const displayName = fallback?.displayName || agentId;
   return M(agentId, displayName, displayName.toUpperCase(), provider, PROVIDERS[provider].primary);
 }

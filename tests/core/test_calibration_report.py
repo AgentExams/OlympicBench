@@ -1,0 +1,31 @@
+"""Calibrations must describe the same sources and scores as the published table."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.parametrize("change", ["table", "totals", "event_hash"])
+def test_rejects_stale_calibration(tmp_path, monkeypatch, change):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import verify_calibration
+
+    monkeypatch.setattr(verify_calibration, "ROOT", tmp_path)
+    for folder in ("src", "assets"):
+        (tmp_path / folder).symlink_to(ROOT / folder, target_is_directory=True)
+    manifest = json.loads((ROOT / "benchmark_manifest.json").read_text())
+    table = (ROOT / "docs/SCORING.md").read_text()
+    if change == "table":
+        table = table.replace("triathlon", "stale_triathlon")
+    if change == "totals":
+        manifest["totals"]["passed_events"]["reference"] -= 1
+    if change == "event_hash":
+        manifest["events"]["triathlon"]["code_sha256"] = "0" * 64
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/SCORING.md").write_text(table)
+    (tmp_path / "benchmark_manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(AssertionError):
+        verify_calibration.verify(False)

@@ -95,7 +95,7 @@ export function providerOrg(provider: string, teamName: string): string {
 
 /** Organisation behind an entrant ("OpenAI"), or "Baseline policy" for neutral liveries. */
 export function orgName(p: Person): string {
-  if (p.team.id === 'baseline') return 'Baseline policy';
+  if (p.team.id === 'baseline') return p.source === 'agent_submission' ? 'Provider unspecified' : 'Baseline policy';
   return providerOrg(p.provider, p.team.name);
 }
 

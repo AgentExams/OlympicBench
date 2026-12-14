@@ -96,7 +96,7 @@ export function buildData(eventId: string, entrants: Entrant[], index: readonly 
     lane: e.info.lane + 1,
     name: e.info.displayName,
     team: e.info.team,
-    provider: e.replay.header.agent.provider,
+    provider: e.info.team?.id ?? 'baseline',
     agentId: e.replay.header.agent.id,
     seed: e.replay.header.seed,
     preview: !!e.replay.header.agent.preview,

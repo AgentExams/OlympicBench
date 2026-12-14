@@ -5,7 +5,7 @@ import { providerMark } from '../broadcast/marks';
 import { formatValue, tierBadge } from '../broadcast/model';
 import { pictogram } from '../broadcast/pictograms';
 import { EVENTS } from '../core/events';
-import { teamForProvider } from '../teams/registry';
+import { modelInfo, teamForProvider } from '../teams/registry';
 import { providerOrg } from '../broadcast/gfx';
 import type { RosterState } from './controller';
 import { type EventCardInfo, eventCard } from './landing';
@@ -196,8 +196,12 @@ export function rosterPanel(modal: Modal, state: RosterState, act: RosterPanelAc
       list.append(row);
     };
     for (const g of state.groups) {
-      const team = g.source === 'agent_submission' ? providerOrg(g.provider, teamForProvider(g.provider).name) : 'Baseline policy';
-      rowFor(g.display_name, `${team}${g.preview ? ' · preview data' : ''}`, g.provider, g.agent_id, g.source, g.seeds, g.featured);
+      const submitted = g.source === 'agent_submission';
+      const provider = submitted ? modelInfo(g.agent_id, { provider: g.provider }).provider : 'baseline';
+      const team = provider === 'baseline'
+        ? (submitted ? 'Provider unspecified' : 'Baseline policy')
+        : providerOrg(provider, teamForProvider(provider).name);
+      rowFor(g.display_name, `${team}${g.preview ? ' · preview data' : ''}`, provider, g.agent_id, g.source, g.seeds, g.featured);
     }
     const ref = state.reference;
     if (ref && !state.groups.some((g) => g.seeds.some((s) => s.url === ref.url))) {

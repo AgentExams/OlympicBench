@@ -52,12 +52,12 @@ jobs:
   sealed-task:
     name: Offline Harbor environment (${{ matrix.event }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       max-parallel: 8
       matrix:
-        event:
+        event: &events
           - alpine-skiing
           - curling
           - cycling
@@ -91,11 +91,12 @@ jobs:
         run: |
           set -eu
           silver=$(jq -er --arg id "${{ matrix.event }}" '.events[$id | gsub("-"; "_")].silver' "$GITHUB_WORKSPACE/benchmark_manifest.json")
+          limit=$(python3 -c 'import tomllib; print(tomllib.load(open("task.toml","rb"))["verifier"]["timeout_sec"])')
           mkdir -p "$RUNNER_TEMP/ob-receipts"
           docker run --rm --network none --cpus 2 --memory 4g \
             -v "$PWD/tests:/input/tests:ro" -v "$PWD/solution/policy.py:/input/policy.py:ro" \
             -v "$GITHUB_WORKSPACE/scripts/check_oracle.py:/input/check_oracle.py:ro" \
-            -v "$RUNNER_TEMP/ob-receipts:/input/receipts" -e CI_SILVER="$silver" \
+            -v "$RUNNER_TEMP/ob-receipts:/input/receipts" -e CI_SILVER="$silver" -e CI_LIMIT="$limit" \
             -e OLYMPICS_SEED_SALT=ci-smoke-only ob-oracle sh -eu -c '
               cp -R /input/tests /tests
               cp /input/policy.py /app/policy.py
@@ -116,10 +117,12 @@ jobs:
                 if [ "$schedule" = public ]; then unset OLYMPICS_SEED_SALT; fi
                 echo "${{ matrix.event }} with $schedule seeds"
                 export OLYMPICS_VERIFIER_OUT="/logs/verifier/$schedule"
-                if ! bash /tests/test.sh; then
+                start=$(date +%s)
+                if ! timeout -k 5 "$CI_LIMIT" bash /tests/test.sh; then
                   result=1
                   continue
                 fi
+                echo "Verifier $schedule elapsed=$(($(date +%s) - start))s budget=${CI_LIMIT}s"
                 python -I /input/check_oracle.py "${{ matrix.event }}" "$schedule" \
                   --directory "$OLYMPICS_VERIFIER_OUT" --silver "$CI_SILVER" || result=1
                 cp "$OLYMPICS_VERIFIER_OUT/review.json" "/input/receipts/$schedule.json" || result=1
@@ -138,23 +141,24 @@ jobs:
   robustness:
     name: Nonzero-seed diagnostic (${{ matrix.event }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
+      max-parallel: 8
       matrix:
-        event: [golf_drive, hurdles_110m]
+        event: *events
     env:
       OPENBLAS_NUM_THREADS: 1
       OMP_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - name: Reproduce the 50 nonzero attempts
+      - name: Evaluate 50 nonzero seeds derived from this run ID
         run: |
           uv venv --python 3.12 .venv
           uv pip install --python .venv/bin/python -e . mujoco==4.1.0 numpy==2.5.5
-          .venv/bin/python scripts/check_robustness.py "${{ matrix.event }}" --workers 2 > result.json
-          jq '{event, policy_sha256, schedule_sha256, silver_attempts, qualified_groups, batches}' result.json
+          .venv/bin/python scripts/check_robustness.py "${{ matrix.event }}" --workers 2 --ci-run-id "$GITHUB_RUN_ID" > result.json
+          jq '{event, ci_run_id, valid_attempts, policy_sha256, schedule_sha256, silver_attempts, qualified_groups, batches}' result.json
           # This diagnostic checks the run itself. Medal rates are reported separately.
           jq -e '(.attempts | length) == 50 and (.batches | length) == 10 and
             all(.attempts[]; .integrity_ok == true and (.errors | length) == 0)' result.json

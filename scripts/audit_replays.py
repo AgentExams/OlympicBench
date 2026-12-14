@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from olympics.replay.format import read_olyr
+from olympics.replay.teams import MODEL_TEAMS
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENTS = {
@@ -99,10 +100,17 @@ def audit() -> list[dict]:
         event = h["event"]["id"]
         agent = h["agent"]["display_name"]
         submitted = h["agent"]["source"] == "agent_submission"
+        team = MODEL_TEAMS.get(h["agent"]["id"])
+        if submitted and (team is None or agent != team.display_name):
+            raise ValueError(f"Unregistered or mismatched model: {path}")
+        provider = team.provider if submitted else "baseline"
+        if h["agent"]["provider"] != provider:
+            raise ValueError(f"Replay provider mismatch: {path}")
         entry = index.pop(path.relative_to(root).as_posix(), None)
         expected = {
             "event": event,
             "agent_id": h["agent"]["id"],
+            "provider": provider,
             "display_name": agent,
             "seed": h["seed"],
             "source": h["agent"]["source"],

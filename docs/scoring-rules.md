@@ -30,7 +30,8 @@ Run `python scripts/check_golf_resolution.py` to vary the outer integration inte
 
 ### Additional perturbations
 
-Run `python scripts/check_robustness.py golf_drive` or `python scripts/check_robustness.py hurdles_110m` in a source install. Each run evaluates the same 50 nonzero seeds in order. Grade ten separate groups of five under the original pass rule. Report both the individual silver count and the number of passing groups. The public seed, CI salt, and extra perturbations measure different things. In particular, the salted CI schedule includes unchanged seed 0.
+CI grades the 19 sealed tasks on both the public schedule and the fixed CI salt. Both include nominal seed 0. A separate Linux job evaluates each reference policy on 50 nonzero seeds derived from the Actions run ID after submission. All events share the same ordered list. It excludes the public and fixed salted schedules. The list becomes public with the run, so treat repeats as regression checks.
 
+Run `python scripts/check_robustness.py triathlon --ci-run-id RUN_ID --workers 2` with the numeric ID from the run URL, substituting any registered event. Omit the ID to use the original fixed 50 seeds. To repeat an independent evaluation, use `--schedule-file seeds.json` with an ordered JSON array of 50 distinct positive signed 32-bit integers outside both schedules.
 
-To repeat a separate evaluation, append `--schedule-file seeds.json`. Use an ordered JSON array of 50 distinct positive signed 32-bit integers outside the five public seeds. The output includes the policy digest, the digest of the seed list serialized with Python's default `json.dumps` followed by a newline, all attempt marks and ten group results. Use the same list for both controller revisions. Keep the list out of development until both controllers are frozen.
+Each diagnostic records the policy and schedule digests, valid attempts, individual silver marks and qualifying groups of five. The schedule digest uses Python’s default `json.dumps` followed by a newline. CI checks completion and integrity separately from qualification. A green diagnostic can include zero passing groups.

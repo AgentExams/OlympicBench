@@ -13,39 +13,52 @@ import json
 import os
 from pathlib import Path
 
+from olympics.core.base_event import derive_salted_seed
 from olympics.core.registry import discover_events
 from olympics.core.runner import evaluate_event
 from olympics.core.scoring import aggregate_event_attempts, passes_event
 
 
-def schedule() -> list[int]:
+def schedule(label: str = "20261214") -> list[int]:
     return [
         1
         + int.from_bytes(
-            hashlib.sha256(f"OB-independent-20261214/{i}".encode()).digest()[:4], "big"
+            hashlib.sha256(f"OB-independent-{label}/{i}".encode()).digest()[:4], "big"
         )
         % 2_000_000_000
         for i in range(50)
     ]
 
 
-def read_schedule(path: Path | None, public: tuple[int, ...]) -> list[int]:
-    seeds = schedule() if path is None else json.loads(path.read_bytes())
+def read_schedule(
+    path: Path | None, public: tuple[int, ...], run_id: int | None = None
+) -> list[int]:
+    if run_id is not None:
+        if path is not None or run_id <= 0:
+            raise ValueError("Provide either a schedule file or a positive CI run id")
+        seeds = schedule(f"ci-{run_id}")
+    else:
+        seeds = schedule() if path is None else json.loads(path.read_bytes())
     if not isinstance(seeds, list) or len(seeds) != 50:
         raise ValueError("Expected a JSON array of exactly 50 seeds")
     if any(type(s) is not int or not 0 < s < 2**31 for s in seeds):
         raise ValueError("Seeds must be positive signed 32-bit integers")
     if len(set(seeds)) != 50 or not set(seeds).isdisjoint(public):
         raise ValueError("Use distinct seeds outside the public schedule")
+    smoke = {derive_salted_seed(s, salt="ci-smoke-only") for s in public}
+    if not smoke.isdisjoint(seeds):
+        raise ValueError("Use seeds outside the salted CI schedule")
     return seeds
 
 
-def check(event: str, workers: int, schedule_file: Path | None = None) -> dict:
+def check(
+    event: str, workers: int, schedule_file: Path | None = None, run_id: int | None = None
+) -> dict:
     meta = discover_events()[event].META
     policy = Path(__file__).resolve().parents[1] / "src/olympics/events" / event
     policy /= "baselines/reference_policy.py"
     digest = hashlib.sha256(policy.read_bytes()).hexdigest()
-    seeds = read_schedule(schedule_file, meta.eval_seeds)
+    seeds = read_schedule(schedule_file, meta.eval_seeds, run_id)
     batches = []
     attempts = []
     for start in range(0, len(seeds), 10):
@@ -91,6 +104,8 @@ def check(event: str, workers: int, schedule_file: Path | None = None) -> dict:
     )
     return {
         "event": event,
+        "ci_run_id": run_id,
+        "valid_attempts": sum(a["valid"] for a in attempts),
         "silver_attempts": qualified,
         "qualified_groups": sum(batch["passed"] for batch in batches),
         "schedule_sha256": hashlib.sha256((json.dumps(seeds) + "\n").encode()).hexdigest(),
@@ -103,12 +118,14 @@ def check(event: str, workers: int, schedule_file: Path | None = None) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("event", choices=("golf_drive", "hurdles_110m"))
+    parser.add_argument("event", type=lambda slug: slug.replace("-", "_"), choices=sorted(discover_events()))
     parser.add_argument("--workers", type=int, default=1)
-    parser.add_argument("--schedule-file", type=Path, help="JSON list of 50 distinct non-public seeds")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--ci-run-id", type=int, help="Reproduce a run-specific public schedule")
+    group.add_argument("--schedule-file", type=Path, help="JSON list of 50 distinct non-public seeds")
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be positive")
     if os.getenv("OLYMPICS_SEED_SALT"):
         parser.error("Unset OLYMPICS_SEED_SALT to reproduce the fixed schedule")
-    print(json.dumps(check(args.event, args.workers, args.schedule_file), indent=2, allow_nan=False))
+    print(json.dumps(check(args.event, args.workers, args.schedule_file, args.ci_run_id), indent=2, allow_nan=False))

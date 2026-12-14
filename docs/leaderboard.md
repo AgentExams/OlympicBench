@@ -39,6 +39,10 @@ The [recording script](../scripts/record_replays.py) runs policies again and the
 
 **Remaining evidence gap.** The cache and new runs support the published aggregates. To certify the historical runs, recover the original five per-seed records, controller digests, grader and environment revisions, seed settings and a run identifier linking them. The controller files and earlier archive are unavailable in this public repository. A new evaluation under the development rules belongs in a separate table.
 
+### Participant affiliations
+
+The archive contains 42 model submissions and 38 baseline recordings. Provider labels identify the model family. They establish neither who submitted the controller nor official participation or endorsement by the provider. The audit compares registered model IDs, display names and provider labels against replay headers and the index. Unregistered names alone never determine a provider. The scoring label `PARTICIPANT` is a performance tier.
+
 ### Reproduce the audit
 
 Run `python scripts/audit_replays.py` to check all 80 trajectories, their index entries and the 32 valid model scores. Add `--discrepancies` to verify the bundled file and frame digests and recalculate the supplied rerun aggregates, then print only the four higher scores. This check uses the recorded rerun data and does not execute the controllers. To compare with the original site export, use a saved copy of [leaderboard.json](https://olympicbench.com/data/leaderboard.json) with SHA-256 `3e49e59d8b3ea792ab7df7fc62db79133b11e3e95e90f0e241f55aa1dc3ed4c5`.
