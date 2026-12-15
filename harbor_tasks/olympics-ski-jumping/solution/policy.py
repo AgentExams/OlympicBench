@@ -75,8 +75,8 @@ class ReferencePolicy(AthletePolicy):
                 "right_hip_pitch_joint": -0.40,
                 "left_knee_joint": 0.14,
                 "right_knee_joint": 0.14,
-                "left_ankle_pitch_joint": -0.20,
-                "right_ankle_pitch_joint": -0.20,
+                "left_ankle_pitch_joint": -0.455,
+                "right_ankle_pitch_joint": -0.455,
                 "waist_pitch_joint": 0.45,
                 "left_shoulder_pitch_joint": 0.85,
                 "right_shoulder_pitch_joint": 0.85,
@@ -223,7 +223,7 @@ class ReferencePolicy(AthletePolicy):
             # Phase 3: Wind-adaptive V-Style PID Glide -> Pre-landing flare & ski alignment
             w_tail = float(wind[0])  # >0 tailwind, <0 headwind
             h_flare = 3.0
-            h_prep = 1.90
+            h_prep = 1.75
             if h_slope < h_prep and vz < -0.5:
                 alpha = float(np.clip((h_prep - h_slope) / (h_prep - 0.65), 0.0, 1.0))
                 act = self.helper.blend(self._v_flight_pose, self._land_prep_pose, alpha)

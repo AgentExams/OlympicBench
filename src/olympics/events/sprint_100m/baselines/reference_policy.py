@@ -18,7 +18,7 @@ _PARAMS: dict[str, float] = {
     "ramp_s": 0.7800374814181938,
     "freq_start": 2.5589889928769,
     "freq": 2.8557624866451765,
-    "vx_des": 3.338818229500145,
+    "vx_des": 3.25,
     "pitch_des": 0.12822438963020555,
     "lift": 0.13696362966275402,
     "push_z": 0.02926706227875419,
@@ -99,6 +99,12 @@ class ReferencePolicy(AthletePolicy):
 
     def reset(self, meta: dict[str, Any]) -> None:
         self.helper = G1StandingHelper(meta)
+        # Set the gait's calibrated start pose independently of SDK defaults.
+        self.helper.stand_action = self.helper.set_joints(
+            self.helper.stand_action,
+            {"left_shoulder_pitch_joint": 0.0, "right_shoulder_pitch_joint": 0.0,
+             "right_hand_thumb_1_joint": 0.724312},
+        )
         self.dt = float(meta["control_dt"])
         self.phase = 0.0
         self.go_elapsed = 0.0

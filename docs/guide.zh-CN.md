@@ -1,8 +1,8 @@
 # OlympicBench 中文指南
 
-OlympicBench（`v1.3.0`）是一个面向**编程智能体**的高保真 **3D 全身人形机器人物理奥运基准**。智能体编写 Python 控制器，让 Unitree G1 人形机器人参加奥运项目。基准基于 **MuJoCo** 和 Google DeepMind 的 **MuJoCo Menagerie**（`unitree_g1/g1_with_hands.xml`，43 自由度，带 Dex3 灵巧手）构建，每个项目都打包成 **Harbor / Terminal-Bench 4.0（`schema_version = "1.4"`）** 任务，分数以**经过认证的人类奥运纪录和世界纪录**为基准校准。
+OlympicBench（`1.4.0.dev0`）是一个面向**编程智能体**的高保真 **3D 全身人形机器人物理奥运基准**。智能体编写 Python 控制器，让 Unitree G1 人形机器人参加奥运项目。基准基于 **MuJoCo** 和 Google DeepMind 的 **MuJoCo Menagerie**（`unitree_g1/g1_with_hands.xml`，43 自由度，带 Dex3 灵巧手）构建，每个项目都打包成 **Harbor / Terminal-Bench 4.0（`schema_version = "1.4"`）** 任务，分数以**项目目标值**为基准校准。
 
-**19** 个项目（15 夏季 + 4 冬季）· **43** 自由度 Unitree G1 · 每个策略 **5** 个种子 · 每个项目 **3** 个校准基线 · 世界纪录锚点 **1000** 分
+**19** 个项目（15 夏季 + 4 冬季）· **43** 自由度 Unitree G1 · 每个策略 **5** 个种子 · 每个项目 **3** 个校准基线 · 项目目标 **1000** 分
 
 <sub>网站：[olympicbench.com](https://olympicbench.com) · Harbor Hub：[`olympicbench/OlympicBench`](https://hub.harborframework.com/orgs/olympicbench/datasets/OlympicBench) · 代码仓库：[github.com/reacher-z/OlympicBench](https://github.com/reacher-z/OlympicBench)</sub>
 
@@ -29,7 +29,8 @@ OlympicBench（`v1.3.0`）是一个面向**编程智能体**的高保真 **3D �
 1. 智能体拿到项目的题目说明（`instruction.md`，中文版为 `instruction.zh.md`）、一个起步策略，以及针对标称种子的公开评测脚本。
 2. 它交付 `/app/policy.py`，其中定义类 `SubmittedPolicy(AthletePolicy)`。每次尝试开始时调用 `reset(meta)`；`act(obs)` 以 50 Hz 控制频率调用（物理仿真为 500 Hz），返回 `meta["action_dim"]` 个位于 `[action_low, action_high]` 内的值：43 个关节位置目标；四个投掷项目、撑竿跳高和冰壶另有一个释放通道（`action[43] > 0.5`），气手枪另有一个扳机通道。
 3. 验证器在隔离的子进程中加载策略。策略只能看到 `obs` 字典和 `meta`，看不到 MuJoCo 的 `MjModel` 或 `MjData`。
-4. 每个策略在 5 个种子上运行：标称种子 `0` 和四个留出种子（`101, 202, 303, 404`），后者会扰动风、起始姿态、摩擦和水流。
+4. 判分器使用标称种子 `0` 和四个扰动种子（`101, 202, 303, 404`）分别运行一次。判分器可以加盐改变非零种子的扰动条件。
+5. 当前开发版中，只要一次有效成绩达到银牌线且五次全部通过物理完整性检查，该项就通过。公开自测只运行标称种子，供调试使用。历史 v1 榜单保留原来的三次有效要求。
 
 ```python
 from olympics.sdk import AthletePolicy, G1StandingHelper
@@ -69,7 +70,7 @@ pip install olympicbench
 # 列出自动发现的全部 19 个奥运项目
 olympics list
 
-# 在全部 5 个种子上验证单个或全部 19 个项目（Null / Naive / Reference）
+# 默认仅验证标称种子，加入 --full 后验证五个种子
 olympics verify --event long_jump
 olympics verify --event all --full
 
@@ -96,7 +97,9 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 PYTHONPATH=src .venv/bin/python scripts/build_report.py
 ```
 
-`olympics eval` 以 JSON 输出完整的 `EventResult`：最佳成绩、分数、奖牌、有效尝试、每次尝试的犯规和指标。加上 `--video-dir <dir>` 还会渲染 MP4。
+`olympics eval` 以 JSON 输出最佳成绩、积分、奖牌、有效次数、每次尝试的犯规和指标。当前开发版命令行将缺失的完赛时间显示为 `null`，保留进度分。加上 `--video-dir <dir>` 还会渲染 MP4。
+
+从源码安装当前开发版后，查看 `passed` 即可了解[项目通过结果](scoring-rules.md#event-qualification)。`silver_attempts` 是有效成绩中达到银牌及以上的次数，`mean_normalized_score` 是五次均分，包含未完赛的零分或进度分。`passes_repeated` 表示至少三次达到银牌线且全部通过完整性检查，仅作稳定性对照。自选种子与默认安排不同时，`diagnostic_only` 为真。正式比较请用默认五个种子。
 
 Docker（纯 CPU，OSMesa 无头渲染）：
 

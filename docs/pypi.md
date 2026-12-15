@@ -2,7 +2,9 @@
 
 **Can Agents Win Olympic Events?**
 
-OlympicBench (`v1.3.0`) is a 3D full-body humanoid physics benchmark for coding agents built on [MuJoCo](https://mujoco.org) and the 43-DoF Unitree G1 humanoid (with Dex3 hands). Coding agents write a Python controller (`SubmittedPolicy`) for each of **19 Olympic events** (15 Summer + 4 Winter), graded in an isolated subprocess across **5 seeds** and calibrated against certified human World Records (1000 pts).
+OlympicBench (`1.4.0.dev0`) is a 3D full-body humanoid physics benchmark for coding agents built on [MuJoCo](https://mujoco.org) and the 43-DoF Unitree G1 humanoid (with Dex3 hands). Coding agents write a Python controller (`SubmittedPolicy`) for each of **19 Olympic events** (15 Summer + 4 Winter), graded in an isolated subprocess across **5 seeds** and calibrated against event-specific targets (1000 pts).
+
+In this development version, one valid silver-or-better attempt qualifies the controller if all five attempts pass the integrity checks. Use the mean score and silver count to compare consistency. The historical v1 standings below retain their original rules.
 
 [![100m sprint in the broadcast replay viewer](https://raw.githubusercontent.com/reacher-z/OlympicBench/main/docs/replay/gallery/hero_sprint.jpg)](https://olympicbench.com/watch/)
 
@@ -19,8 +21,9 @@ uv pip install olympicbench
 olympics --version
 olympics list
 
-# Verify Null / Naive / Reference baselines on an event
+# Verify all three baselines on the nominal seed, then on the full schedule
 olympics verify --event long_jump
+olympics verify --event long_jump --full
 
 # Evaluate a SubmittedPolicy in an isolated subprocess (as in grading)
 olympics eval --event long_jump --policy path/to/policy.py:SubmittedPolicy --isolated
@@ -43,7 +46,7 @@ harbor run -t olympicbench/olympics-long-jump@v1 --agent oracle
 
 ## Leaderboard (13 v1 events)
 
-Frontier coding agents wrote a controller for each of the 13 v1 events and were graded over 5 seeds (pass: 650+ pts and ≥3/5 valid seeds). **Elo (0–100%)** is the Bradley-Terry win rate vs. a 1500-Elo field average ([full per-event marks](https://github.com/reacher-z/OlympicBench/blob/main/docs/leaderboard.md) · [interactive charts](https://olympicbench.com/leaderboard/)).
+The following historical v1 results use the original scoring rules. Frontier coding agents wrote a controller for each of the 13 v1 events and were graded over 5 seeds (pass: 650+ pts and ≥3/5 valid seeds). **Elo (0–100%)** is the Bradley-Terry win rate vs. a 1500-Elo field average ([full per-event marks](https://github.com/reacher-z/OlympicBench/blob/main/docs/leaderboard.md) · [interactive charts](https://olympicbench.com/leaderboard/)).
 
 | Model | Passed | WR | Gold | Silver | Bronze | Decathlon (10) | All-Around (13) | Elo (0–100%) | Highlight replay |
 | :--- | :---: | :---: | :---: | :---: | :---: | ---: | ---: | ---: | :--- |

@@ -22,7 +22,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install OSMesa
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libosmesa6-dev libgl1
+        run: |
+          # These libraries are in Ubuntu. Avoid unrelated vendor feeds on hosted runners.
+          if test -s /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources \
+              -o Dir::Etc::sourceparts=- update
+          else
+            sudo apt-get update
+          fi
+          sudo apt-get install -y --no-install-recommends libosmesa6-dev libgl1
       - uses: astral-sh/setup-uv@v6
       - name: Install OlympicBench
         run: |
@@ -30,10 +38,149 @@ jobs:
           uv pip install --python .venv/bin/python -e ".[dev]"
       - name: Lint
         run: .venv/bin/ruff check src tests scripts
+      - name: Check calibration against source fingerprints
+        run: .venv/bin/python scripts/verify_calibration.py
       - name: Core and replay tests
         run: .venv/bin/pytest -q tests/core tests/replay
+      - name: Hurdle feedback, contact metrics and standalone policy
+        run: .venv/bin/pytest -q tests/events/test_hurdles_110m.py
+      - name: High jump oracle on the five public seeds
+        run: .venv/bin/pytest -q tests/events/test_high_jump.py
+      - name: Golf contact resolution and control clock
+        run: .venv/bin/pytest -q tests/events/test_golf_drive.py -k 'resolution or refinement or refined'
+      - name: Golf landing response and observed swing corrections
+        run: .venv/bin/pytest -q tests/events/test_golf_turf.py
+      - name: Track, ski and discus impact regressions
+        run: .venv/bin/pytest -q tests/events/test_impact_regressions.py
+      - name: Hammer impact regression on three nonzero seeds
+        run: .venv/bin/pytest -q tests/events/test_hammer_throw.py -k terminal_link_at_impact
       - name: Baselines on one event
         run: .venv/bin/olympics verify --event long_jump
+
+  sealed-task:
+    name: Offline Harbor environment (${{ matrix.event }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        event: &events
+          - alpine-skiing
+          - curling
+          - cycling
+          - discus-throw
+          - freestyle-skiing
+          - golf-drive
+          - hammer-throw
+          - high-jump
+          - hurdles-110m
+          - javelin-throw
+          - long-jump
+          - pole-vault
+          - race-walk
+          - shooting-pistol
+          - shot-put
+          - ski-jumping
+          - sprint-100m
+          - swimming
+          - triathlon
+    defaults:
+      run:
+        working-directory: harbor_tasks/olympics-${{ matrix.event }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the agent environment
+        run: |
+          echo "Checkout $(git rev-parse HEAD)"
+          sha256sum environment/sealed.zip solution/policy.py tests/grade.py
+          docker build -t ob-oracle environment
+      - name: Check the isolated worker, permissions and reference grading
+        run: |
+          set -eu
+          silver=$(jq -er --arg id "${{ matrix.event }}" '.events[$id | gsub("-"; "_")].silver' "$GITHUB_WORKSPACE/benchmark_manifest.json")
+          limit=$(python3 -c 'import tomllib; print(tomllib.load(open("task.toml","rb"))["verifier"]["timeout_sec"])')
+          mkdir -p "$RUNNER_TEMP/ob-receipts"
+          docker run --rm --network none --cpus 2 --memory 4g \
+            -v "$PWD/tests:/input/tests:ro" -v "$PWD/solution/policy.py:/input/policy.py:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/check_oracle.py:/input/check_oracle.py:ro" \
+            -v "$RUNNER_TEMP/ob-receipts:/input/receipts" -e CI_SILVER="$silver" -e CI_LIMIT="$limit" \
+            -e OLYMPICS_SEED_SALT=ci-smoke-only ob-oracle sh -eu -c '
+              cp -R /input/tests /tests
+              cp /input/policy.py /app/policy.py
+              chmod 700 /input
+              printf "%s\n" \
+                "import os, socket, importlib.util" \
+                "assert os.geteuid() == 65534" \
+                "assert not os.access(\"/logs/verifier\", os.W_OK)" \
+                "assert not os.access(\"/tests/grade.py\", os.R_OK)" \
+                "from olympics.core.registry import discover_events" \
+                "event, = discover_events()" \
+                "assert not importlib.util.find_spec(f\"olympics.events.{event}.baselines\")" \
+                "assert not os.environ.get(\"OLYMPICS_SEED_SALT\")" \
+                "assert all(name == \"lo\" for _, name in socket.if_nameindex())" >> /app/policy.py
+              # Run both schedules, even if one oracle misses the medal threshold.
+              result=0
+              for schedule in salted public; do
+                if [ "$schedule" = public ]; then unset OLYMPICS_SEED_SALT; fi
+                echo "${{ matrix.event }} with $schedule seeds"
+                export OLYMPICS_VERIFIER_OUT="/logs/verifier/$schedule"
+                start=$(date +%s)
+                if ! timeout -k 5 "$CI_LIMIT" bash /tests/test.sh; then
+                  result=1
+                  continue
+                fi
+                echo "Verifier $schedule elapsed=$(($(date +%s) - start))s budget=${CI_LIMIT}s"
+                python -I /input/check_oracle.py "${{ matrix.event }}" "$schedule" \
+                  --verify-files /app/policy.py /tests/grade.py \
+                  --directory "$OLYMPICS_VERIFIER_OUT" --silver "$CI_SILVER" || result=1
+                cp "$OLYMPICS_VERIFIER_OUT/review.json" "/input/receipts/$schedule.json" || result=1
+              done
+              exit "$result"
+            '
+      - name: Save both grading receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracle-${{ matrix.event }}
+          path: ${{ runner.temp }}/ob-receipts/*.json
+          retention-days: 7
+          if-no-files-found: error
+
+  robustness:
+    name: Nonzero-seed diagnostic (${{ matrix.event }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        event: *events
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # Freeze the second independent draw, including its failed attempts.
+      # Use identical inputs when comparing revisions.
+      - name: Replay 50 nonzero seeds from Linux run 49353916331
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -e . mujoco==4.1.0 numpy==2.5.5
+          .venv/bin/python scripts/check_robustness.py "${{ matrix.event }}" --workers 2 --ci-run-id 49353916331 > result.json
+          jq '{event, schedule_run_id, valid_attempts, policy_sha256, schedule_sha256, silver_attempts, qualified_groups, batches}' result.json
+          # This diagnostic checks the run itself. Medal rates are reported separately.
+          jq -e '(.attempts | length) == 50 and (.batches | length) == 10 and
+            all(.attempts[]; .integrity_ok == true and (.errors | length) == 0)' result.json
+      - name: Save the attempt records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robustness-${{ matrix.event }}
+          path: result.json
+          retention-days: 7
+          if-no-files-found: error
 
   web:
     name: Replay viewer (types, tests, build)

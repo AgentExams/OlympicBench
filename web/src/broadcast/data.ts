@@ -14,6 +14,7 @@ import {
   disciplineOf,
   entrantFacts,
   motionEnd,
+  rankedFinishers,
 } from './model';
 import { type ResultRow, buildResults } from './results';
 
@@ -48,7 +49,7 @@ export interface BroadcastData {
   motionEnd: number;
   /** broadcast T the results board comes up */
   resultsT: number;
-  /** finishers in crossing order (races) */
+  /** valid finishers in official time order (races) */
   finishers: EntrantFacts[];
   preview: boolean;
   physics: Record<string, unknown>;
@@ -88,14 +89,14 @@ export function buildData(eventId: string, entrants: Entrant[], index: readonly 
   const facts = entrants.map((e, i) => entrantFacts(e.replay, i));
   const end = motionEnd(facts);
   const list = callouts(facts, discipline, hib);
-  const finishers = facts.filter((f) => f.valid && f.finishT !== null).sort((a, b) => (a.finishT ?? 0) - (b.finishT ?? 0));
+  const finishers = rankedFinishers(facts);
   const resultsT = resultsTime(facts, list);
   const people: Person[] = entrants.map((e, i) => ({
     index: i,
     lane: e.info.lane + 1,
     name: e.info.displayName,
     team: e.info.team,
-    provider: e.replay.header.agent.provider,
+    provider: e.info.team?.id ?? 'baseline',
     agentId: e.replay.header.agent.id,
     seed: e.replay.header.seed,
     preview: !!e.replay.header.agent.preview,
