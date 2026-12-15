@@ -97,3 +97,24 @@ def test_verify_shows_pass_only_for_full_run(capsys):
     full = capsys.readouterr().out
     assert "silver+=1/5 | passed=True" in full
     assert full.count("passed=False") == 2
+
+
+@pytest.mark.usefixtures("one_silver")
+def test_eval_rejects_distinct_seeds_with_a_salted_collision(monkeypatch, capsys):
+    # These last two labels produce the same 31-bit seed only with this salt.
+    args = ["eval", "--event", "long_jump", "--policy", "test:Policy", "--seeds", "0,1,2,25167,38090"]
+    monkeypatch.setenv("OLYMPICS_SEED_SALT", "test-schedule")
+    assert cli.main(args) == 2
+    output = capsys.readouterr()
+    assert not output.out
+    assert "collide after salting" in output.err
+    monkeypatch.delenv("OLYMPICS_SEED_SALT")
+    assert cli.main(args) == 0
+    assert json.loads(capsys.readouterr().out)["passed"] is True
+
+
+@pytest.mark.usefixtures("one_silver")
+def test_full_verify_rejects_a_salted_collision(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "derive_salted_seed", lambda seed, nominal: nominal)
+    assert cli.main(["verify", "--event", "long_jump", "--full"]) == 2
+    assert "collide after salting" in capsys.readouterr().err

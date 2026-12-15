@@ -7,7 +7,7 @@
     "mujoco": "4.1.0",
     "numpy": "2.5.5"
   },
-  "generated_at_utc": "2026-12-15T07:49:33.974129+00:00",
+  "generated_at_utc": "2026-12-15T08:10:06.475970+00:00",
   "humanoid_model": "assets/menagerie/unitree_g1/g1_with_hands.xml",
   "menagerie_commit": "526cc497b73413ecd990200b926be9357c6e6b26",
   "core_sha256": "353308e05323e7729f928aaa982c4c9738b0159a98f44207955bed970c27fac3",
@@ -17,12 +17,12 @@
   "totals": {
     "all": {
       "null": 0.0,
-      "naive": 8973.3,
+      "naive": 9171.42,
       "reference": 16424.35
     },
     "decathlon": {
       "null": 0.0,
-      "naive": 4818.32,
+      "naive": 5016.44,
       "reference": 8799.26
     },
     "passed_points": {
@@ -2942,14 +2942,14 @@
         ]
       },
       "naive": {
-        "best": 28.1135,
-        "mean_raw": 28.8061,
-        "std_raw": 0.5008,
-        "pts": 387.4,
-        "mean_pts": 385.28,
-        "std_pts": 1.53,
-        "mean_cot": 2.031,
-        "medal": "PARTICIPANT",
+        "best": 18.0633,
+        "mean_raw": 18.1573,
+        "std_raw": 0.0691,
+        "pts": 585.52,
+        "mean_pts": 582.58,
+        "std_pts": 2.16,
+        "mean_cot": 1.778,
+        "medal": "BRONZE",
         "valid": 5,
         "total": 5,
         "passed": false,
@@ -2963,8 +2963,8 @@
           {
             "seed": 0,
             "valid": true,
-            "raw": 28.376,
-            "pts": 386.6,
+            "raw": 18.252,
+            "pts": 579.62,
             "partial_progress": 1.0,
             "fouls": [],
             "integrity_ok": true,
@@ -2973,8 +2973,8 @@
           {
             "seed": 101,
             "valid": true,
-            "raw": 29.5133,
-            "pts": 383.12,
+            "raw": 18.0633,
+            "pts": 585.52,
             "partial_progress": 1.0,
             "fouls": [],
             "integrity_ok": true,
@@ -2983,8 +2983,8 @@
           {
             "seed": 202,
             "valid": true,
-            "raw": 28.9773,
-            "pts": 384.76,
+            "raw": 18.2153,
+            "pts": 580.77,
             "partial_progress": 1.0,
             "fouls": [],
             "integrity_ok": true,
@@ -2993,8 +2993,8 @@
           {
             "seed": 303,
             "valid": true,
-            "raw": 28.1135,
-            "pts": 387.4,
+            "raw": 18.1055,
+            "pts": 584.2,
             "partial_progress": 1.0,
             "fouls": [],
             "integrity_ok": true,
@@ -3003,8 +3003,8 @@
           {
             "seed": 404,
             "valid": true,
-            "raw": 29.0506,
-            "pts": 384.53,
+            "raw": 18.1506,
+            "pts": 582.79,
             "partial_progress": 1.0,
             "fouls": [],
             "integrity_ok": true,
@@ -3083,7 +3083,7 @@
           }
         ]
       },
-      "code_sha256": "fc6956bb51d9f3142739b775ac89c8104fc37a07ec6dd7f12f0c9e352437517d"
+      "code_sha256": "c4bd0cf907a32d4d9195b1da3f18c9597c5d5b304b6e8e600e7fa6a9377a1ea3"
     },
     "javelin_throw": {
       "event_id": "javelin_throw",

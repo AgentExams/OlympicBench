@@ -106,10 +106,6 @@ def _tiers():
     return null_res, naive_res, ref_res
 
 
-@pytest.mark.xfail(
-    strict=True, raises=AssertionError,
-    reason="The original medal calibration predates the revised contact and judging rules",
-)
 def test_hurdles_110m_historical_calibration(_tiers) -> None:
     _, naive_res, ref_res = _tiers
     assert ref_res.valid_attempts >= 4

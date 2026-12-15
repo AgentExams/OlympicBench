@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from olympics import __version__
+from olympics.core.base_event import EventMeta, derive_salted_seed
 from olympics.core.registry import discover_events, get_event_class
 from olympics.core.runner import evaluate_event
 from olympics.core.scoring import (
@@ -32,8 +33,20 @@ def cmd_list(_args: argparse.Namespace) -> int:
     return 0
 
 
+def _salt_collision(meta: EventMeta, seeds: tuple[int, ...]) -> bool:
+    """Reject distinct labels that map to fewer perturbations, as the Harbor grader does."""
+    effective = {derive_salted_seed(seed, meta.nominal_seed) for seed in seeds}
+    if len(effective) < len(set(seeds)):
+        print("Distinct seeds collide after salting. Choose a different schedule or salt.", file=sys.stderr)
+        return True
+    return False
+
+
 def cmd_eval(args: argparse.Namespace) -> int:
     seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else None
+    meta = get_event_class(args.event).META
+    if _salt_collision(meta, tuple(seeds) if seeds else meta.eval_seeds):
+        return 2
     res = evaluate_event(
         event_id=args.event,
         policy=args.policy,
@@ -42,7 +55,6 @@ def cmd_eval(args: argparse.Namespace) -> int:
         video_dir=args.video_dir,
         sensor_mode=args.sensor_mode,
     )
-    meta = get_event_class(args.event).META
     schedule = tuple(a.seed for a in res.attempts)
     payload = event_result_dict(res)
     payload["qualification_revision"] = QUALIFICATION_REVISION
@@ -57,6 +69,9 @@ def cmd_verify(args: argparse.Namespace) -> int:
     targets = list(events.keys()) if args.event == "all" else [args.event]
     ok = True
     for eid in targets:
+        meta = events[eid].META
+        if args.full and _salt_collision(meta, meta.eval_seeds):
+            return 2
         print(f"=== Verifying {eid} ===")
         base_pkg = f"olympics.events.{eid}.baselines"
         scores = {}
@@ -75,10 +90,10 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 sensor_mode=args.sensor_mode,
             )
             scores[tier] = res
-            metrics = qualification_metrics(res, events[eid].META)
+            metrics = qualification_metrics(res, meta)
             decision = f"passed={metrics['passed']}" if args.full else "nominal check only"
             print(
-                f"  [{tier:9s}] best={res.best_raw_score:8.3f} {events[eid].META.unit} | "
+                f"  [{tier:9s}] best={res.best_raw_score:8.3f} {meta.unit} | "
                 f"pts={res.normalized_score:6.1f} | medal={res.medal:12s} | "
                 f"valid={res.valid_attempts}/{res.total_attempts} | "
                 f"mean={res.mean_normalized_score:.2f} | "

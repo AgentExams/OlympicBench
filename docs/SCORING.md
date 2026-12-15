@@ -1,6 +1,6 @@
 # OlympicBench — Development calibration
 
-Generated: `2026-12-15 07:49:33Z`
+Generated: `2026-12-15 08:10:06Z`
 Total registered events: **19** (Unitree G1 43-DoF full-body humanoid, 5 seeds per event, standard mode, local in-process runs, public seeds).
 
 ## Per-Event 3-Tier Baseline Results vs. Historical Reference Marks
@@ -15,7 +15,7 @@ Total registered events: **19** (Unitree G1 43-DoF full-body humanoid, 5 seeds p
 | `golf_drive` *Golf Long Drive (carry on a 24 m wide fairway)* | precision | m | 0 pts | 32.58m (413, BRONZE, 5/5) | **87.38m** (**687**, SILVER, 5/5, μ=83.81±3.14m, CoT=6.30) | 390.4 m (427 yd) *(OR: 302.7 m (331 yd))* | 27.3% / 38.3% |
 | `hammer_throw` *Hammer Throw (Men 7.26 kg / Women 4 kg)* | throwing | m | 0 pts | 4.45m (432, BRONZE, 5/5) | **12.03m** (**883**, GOLD, 5/5, μ=11.34±0.44m, CoT=17.11) | 86.74 m *(OR: 84.80 m)* | 13.9% / 19.4% |
 | `high_jump` *High Jump* | jumping | m | 0 pts | 0.57m (511, BRONZE, 5/5) | **0.96m** (**903**, GOLD, 5/5, μ=0.89±0.05m, CoT=3.51) | 2.45 m *(OR: 2.39 m)* | 39.2% / 55.0% |
-| `hurdles_110m` *110m Hurdles (22m / 5 hurdles, G1-scaled)* | track | s | 0 pts | 28.11s (387, PARTICIPANT, 5/5) | **10.41s** (**889**, GOLD, 5/5, μ=10.46±0.04s, CoT=2.38) | 12.80 s *(OR: 12.91 s)* | 32.9% / 38.9% |
+| `hurdles_110m` *110m Hurdles (22m / 5 hurdles, G1-scaled)* | track | s | 0 pts | 18.06s (586, BRONZE, 5/5) | **10.41s** (**889**, GOLD, 5/5, μ=10.46±0.04s, CoT=2.38) | 12.80 s *(OR: 12.91 s)* | 32.9% / 38.9% |
 | `javelin_throw` *Javelin Throw (Men 800 g / Women 600 g)* | throwing | m | 0 pts | 2.13m (482, BRONZE, 5/5) | **4.93m** (**876**, GOLD, 5/5, μ=4.50±0.40m, CoT=8.28) | 98.48 m *(OR: 92.97 m)* | 5.0% / 7.0% |
 | `long_jump` *Long Jump* | jumping | m | 0 pts | 0.79m (488, BRONZE, 5/5) | **1.81m** (**886**, GOLD, 4/5, μ=1.71±0.10m, CoT=2.75) | 8.95 m *(OR: 8.90 m)* | 20.3% / 28.4% |
 | `pole_vault` *Pole Vault* | jumping | m | 0 pts | 0.88m (647, BRONZE, 4/5) | **1.01m** (**858**, GOLD, 5/5, μ=0.99±0.02m, CoT=3.90) | 6.31 m *(OR: 6.25 m)* | 15.9% / 22.3% |
@@ -34,7 +34,7 @@ These are sums of best scores, including below-pass scores. The archived v1 lead
 | Tier | 10-Event Athletics Decathlon Pts | 19-Event Full Olympics All-Around Pts |
 | :--- | :---: | :---: |
 | `NullPolicy` | 0.0 | 0.0 |
-| `NaivePolicy` | 4818.3 | 8973.3 |
+| `NaivePolicy` | 5016.4 | 9171.4 |
 | `ReferencePolicy` | **8799.3** | **16424.3** |
 
 ## Qualification and consistency
