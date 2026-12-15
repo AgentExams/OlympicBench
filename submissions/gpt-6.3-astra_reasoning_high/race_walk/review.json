@@ -1,0 +1,221 @@
+{
+  "metrics": {
+    "event_id": "race_walk",
+    "eligible": true,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 0.0,
+    "mean_normalized_score": 0.0,
+    "std_normalized_score": 0.0,
+    "raw_score": null,
+    "mean_raw_score": null,
+    "std_raw_score": null,
+    "mean_cost_of_transport": null,
+    "unit": "s",
+    "medal": "NONE",
+    "valid_attempts": 0,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "race_walk",
+    "policy_name": "race_walk_submission",
+    "attempts": [
+      {
+        "event_id": "race_walk",
+        "seed": 0,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.409999999999956,
+            "code": "LOSS_OF_CONTACT_DQ",
+            "message": "Disqualified with 3 red cards (loss_of_contact=3, bent_knee=0)"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.2,
+          "finish_time_s": null,
+          "avg_speed_mps": 0.0,
+          "max_x_m": 0.813,
+          "max_abs_y_m": 0.391,
+          "red_cards": 3,
+          "loss_of_contact_cards": 3,
+          "bent_knee_cards": 0,
+          "max_flight_s": 0.08,
+          "max_planted_knee_rad": 0.7353,
+          "mechanical_work_j": 1379.75,
+          "cost_of_transport": 5.263,
+          "action_jitter_rms": 0.0437,
+          "max_rigid_penetration_mm": 27.37,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.409999999999956,
+        "sim_steps": 121,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "race_walk",
+        "seed": 101,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.293999999999969,
+            "code": "LOSS_OF_CONTACT_DQ",
+            "message": "Disqualified with 3 red cards (loss_of_contact=3, bent_knee=0)"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.2,
+          "finish_time_s": null,
+          "avg_speed_mps": 0.0,
+          "max_x_m": 0.871,
+          "max_abs_y_m": 0.482,
+          "red_cards": 3,
+          "loss_of_contact_cards": 3,
+          "bent_knee_cards": 0,
+          "max_flight_s": 0.08,
+          "max_planted_knee_rad": 0.75,
+          "mechanical_work_j": 1263.62,
+          "cost_of_transport": 4.454,
+          "action_jitter_rms": 0.0339,
+          "max_rigid_penetration_mm": 19.13,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.293999999999969,
+        "sim_steps": 115,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "race_walk",
+        "seed": 202,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.865999999999906,
+            "code": "LOSS_OF_CONTACT_DQ",
+            "message": "Disqualified with 3 red cards (loss_of_contact=3, bent_knee=0)"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.2109,
+          "finish_time_s": null,
+          "avg_speed_mps": 0.0,
+          "max_x_m": 1.056,
+          "max_abs_y_m": 0.304,
+          "red_cards": 3,
+          "loss_of_contact_cards": 3,
+          "bent_knee_cards": 0,
+          "max_flight_s": 0.08,
+          "max_planted_knee_rad": 0.6962,
+          "mechanical_work_j": 1519.15,
+          "cost_of_transport": 4.631,
+          "action_jitter_rms": 0.0399,
+          "max_rigid_penetration_mm": 10.36,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.865999999999906,
+        "sim_steps": 144,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "race_walk",
+        "seed": 303,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 1.5740000000000012,
+            "code": "LOSS_OF_CONTACT_DQ",
+            "message": "Disqualified with 3 red cards (loss_of_contact=3, bent_knee=0)"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.1985,
+          "finish_time_s": null,
+          "avg_speed_mps": 0.0,
+          "max_x_m": 0.404,
+          "max_abs_y_m": 0.494,
+          "red_cards": 3,
+          "loss_of_contact_cards": 3,
+          "bent_knee_cards": 0,
+          "max_flight_s": 0.08,
+          "max_planted_knee_rad": 0.7678,
+          "mechanical_work_j": 1139.96,
+          "cost_of_transport": 6.757,
+          "action_jitter_rms": 0.0371,
+          "max_rigid_penetration_mm": 13.23,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.5740000000000012,
+        "sim_steps": 79,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "race_walk",
+        "seed": 404,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.2639999999999723,
+            "code": "LOSS_OF_CONTACT_DQ",
+            "message": "Disqualified with 3 red cards (loss_of_contact=3, bent_knee=0)"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.1661,
+          "finish_time_s": null,
+          "avg_speed_mps": 0.0,
+          "max_x_m": 0.799,
+          "max_abs_y_m": 0.344,
+          "red_cards": 3,
+          "loss_of_contact_cards": 3,
+          "bent_knee_cards": 0,
+          "max_flight_s": 0.08,
+          "max_planted_knee_rad": 0.7115,
+          "mechanical_work_j": 1224.97,
+          "cost_of_transport": 4.816,
+          "action_jitter_rms": 0.0322,
+          "max_rigid_penetration_mm": 30.65,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.2639999999999723,
+        "sim_steps": 114,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": Infinity,
+    "normalized_score": 0.0,
+    "medal": "NONE",
+    "valid_attempts": 0,
+    "total_attempts": 5,
+    "mean_raw_score": null,
+    "std_raw_score": null,
+    "mean_normalized_score": 0.0,
+    "std_normalized_score": 0.0,
+    "mean_cost_of_transport": null
+  }
+}
