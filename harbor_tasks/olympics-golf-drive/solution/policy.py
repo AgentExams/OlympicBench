@@ -1,4 +1,4 @@
-"""A timed golf drive with a pitch-rate-dependent recovery step."""
+"""Align the club on approach and shift weight using observed pitch rate."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import numpy as np
 from olympics.sdk import AthletePolicy, G1StandingHelper
 
 # The swing starts after a quiet half-second at address. The recovery step
-# uses only the body-frame pitch rate of the pelvis.
+# uses the body-frame pitch rate of the pelvis measured just after impact.
 ADDRESS_S = 0.50
 
 _STANCE = {
@@ -158,6 +158,48 @@ _BRACE_JOINTS = (
 )
 
 
+# Corrections in radians. The first four columns steer shoulder pitch,
+# shoulder yaw, elbow and wrist roll. The last six add waist yaw, waist
+# pitch and a second adjustment of the same four joints nearer impact.
+# These gains were fitted in the simulator. No seed information is used.
+_FAST_APPROACH = np.array(
+    [-0.03947, -0.00621, -0.02682, -0.01511, -0.00827, 0.00033, 0.02309, 0.00077, -0.01258, 0.01223]
+)
+_WIDE_APPROACH = np.array(
+    [-0.02572, 0.01502, -0.0344, -0.01613, 0.00018, -0.002, 0.04279, 0.0116, 0.00532, -0.02664]
+)
+_NARROW_APPROACH = np.array(
+    [
+        0.031889,
+        -0.015195,
+        0.039828,
+        0.010461,
+        -0.007542,
+        -0.008593,
+        -0.047791,
+        -0.024017,
+        -0.009077,
+        0.010773,
+    ]
+)
+
+
+def _club_alignment(obs: dict[str, np.ndarray]) -> np.ndarray:
+    """Infer the strike correction once from the early downswing."""
+    if "clubhead_pos" not in obs or "clubhead_vel" not in obs:
+        return np.zeros(10)
+    descent = -float(obs["clubhead_vel"][2])
+    lateral = float(obs["clubhead_pos"][1])
+    # A faster descent needs clearance. Wide and narrow approaches
+    # require opposite steering. Avoid stacking full corrections.
+    fast = float(np.clip((descent - 14.72) / 0.1, 0.0, 1.5))
+    wide = float(np.clip((lateral - 1.09) / 0.03, 0.0, 2.5))
+    narrow = float(np.clip((1.065 - lateral) / 0.055, 0.0, 1.25))
+    correction = fast * _FAST_APPROACH + wide * _WIDE_APPROACH
+    correction += _NARROW_APPROACH * narrow * max(0.0, 1.0 - fast)
+    return correction
+
+
 class ReferencePolicy(AthletePolicy):
     name = "golf_drive_reference"
 
@@ -166,7 +208,12 @@ class ReferencePolicy(AthletePolicy):
         self._swing_ids = [h.idx(n + "_joint") for n in _SWING_JOINTS]
         self._step_ids = [h.idx(n + "_joint") for n in _STEP_JOINTS]
         self._brace_ids = [h.idx(n + "_joint") for n in _BRACE_JOINTS]
-        self._recovery: tuple[float, ...] | None = None
+        swing = np.asarray(self._swing_ids)
+        self._arm_ids = swing[[3, 5, 6, 7]]
+        self._strike_ids = swing[[0, 2, 3, 5, 6, 7]]
+        self._align: np.ndarray | None = None
+        self._recovery: np.ndarray | None = None
+        self._shift = 0.0
         self._lead_ankle = h.idx("left_ankle_pitch_joint")
         self._plant = 0.0
         self.base = h.set_joints(
@@ -219,6 +266,12 @@ class ReferencePolicy(AthletePolicy):
             i = min(int(phase), 2)
             start = _SWING[i - 1] if i else 0.0
             a[self._swing_ids] += start + (phase - i) * (_SWING[i] - start)
+            if t >= 0.68:
+                if self._align is None:
+                    self._align = _club_alignment(obs)
+                a[self._arm_ids] += self._align[:4]
+                if t >= 0.72:
+                    a[self._strike_ids] += self._align[4:]
         elif 0.76 <= t < 1.44:
             times = [0.74, 0.80, 0.94, 1.12, 1.44]
             lead = np.interp(t, times, [0.0, 1.0, 0.60, 0.15, 0.0])
@@ -230,10 +283,17 @@ class ReferencePolicy(AthletePolicy):
             if self._recovery is None:
                 gyro = obs.get("root_angvel", obs.get("pelvis_gyro"))
                 backward_rate = -float(gyro[1]) if gyro is not None else 0.0
-                self._recovery = _BRACED if backward_rate > 1.75 else _BALANCED
+                # Blend through the transition instead of switching the
+                # whole stance when the pitch rate barely crosses a cutoff.
+                blend = float(np.clip((backward_rate - 0.95) / 1.5, 0.0, 1.0))
+                balanced = np.asarray(_BALANCED)
+                self._recovery = balanced + blend * (np.asarray(_BRACED) - balanced)
+                self._shift = -0.2 * float(np.clip((1.13 - backward_rate) / 0.5, 0.0, 1.5))
                 # Increase plantar flexion as backward pitch grows to
                 # keep the lead foot planted during the weight transfer.
-                self._plant = float(np.interp(backward_rate, [1.15, 1.65], [0.0, 0.225]))
+                self._plant = float(
+                    np.interp(backward_rate, [0.90, 1.10, 1.30, 1.65], [-0.10, -0.09, 0.07, 0.225])
+                )
             if t < 1.0:
                 yaw, bend, twist, pitch, exit_yaw, exit_bend, *legs = self._recovery
                 waist_yaw, _, waist_pitch, _, _, shoulder_yaw, elbow, *_ = self._swing_ids
@@ -251,6 +311,7 @@ class ReferencePolicy(AthletePolicy):
                 weight = np.interp(t, [0.80, 0.88, 1.0], [1.0, 0.5, 0.0])
                 a[self._brace_ids] += weight * np.asarray(legs)
                 a[self._lead_ankle] += weight * self._plant
+                a[self._brace_ids[1]] += weight * self._shift
         return np.clip(a, self.helper.low, self.helper.high)
 
 

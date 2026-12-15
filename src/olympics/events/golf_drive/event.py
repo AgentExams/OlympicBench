@@ -22,6 +22,12 @@ from olympics.core.robot_loader import (
     load_g1_spec,
     reset_g1_pose,
 )
+from olympics.events.golf_drive.turf import (
+    TURF_FRICTION,
+    TURF_TIME_S,
+    apply_turf_losses,
+    normal_damping,
+)
 
 # Official golf ball physical parameters (USGA / R&A regulation)
 BALL_RADIUS = 0.02135  # m (42.7 mm diameter)
@@ -271,14 +277,15 @@ class GolfDriveEvent(BaseOlympicEvent):
         ball_geom.contype = 25
         ball_geom.conaffinity = 25
 
-        # Soft-turf contact pair for ball landing (prevents unphysical rolling spin blowup)
+        # Keep the landing pair separate from foot and club contacts.
         fp = spec.add_pair()
+        fp.name = "ball_on_turf"
         fp.geomname1 = "fairway_turf"
         fp.geomname2 = "golf_ball_geom"
         fp.condim = 3
-        fp.solref = [0.008, 0.88]
+        fp.solref = [TURF_TIME_S, normal_damping(0.0)]
         fp.solimp = [0.92, 0.97, 0.002, 0.5, 2.0]
-        fp.friction = [0.005, 0.005, 0.001, 0.0001, 0.0001]
+        fp.friction = [TURF_FRICTION, TURF_FRICTION, 0.001, 0.0001, 0.0001]
 
         # G1-scaled 3D golf driver club (grip + graphite shaft + lofted titanium clubhead)
         club_body = spec.worldbody.add_body()
@@ -428,6 +435,11 @@ class GolfDriveEvent(BaseOlympicEvent):
         self._head_geom = model.geom("clubhead_geom").id
         self._ball_geom = model.geom("golf_ball_geom").id
         self._turf = model.geom("fairway_turf").id
+        self._turf_pair = model.pair("ball_on_turf").id
+        self._ball_vz = model.joint("ball_freejoint").dofadr[0] + 2
+        self._turf_load = 0.0
+        self._max_turf_depth = 0.0
+        self._descent_speed = None
         self._robot_root = model.body("pelvis").id
         self._feet = {model.body(name).id for name in G1_FOOT_BODY_NAMES}
         self._max_club_turf_mm = 0.0
@@ -450,8 +462,7 @@ class GolfDriveEvent(BaseOlympicEvent):
     # controller still holds its action for the full 20 ms control tick.
     impact_dt = 0.002 / 128
     # Locate first contact to within 1 mm at descent speeds up to 32 m/s.
-    # Keep the fine step through compression and rebound for four turf
-    # contact time constants. Slow roll-out resumes on the usual clock.
+    # Keep the fine step through compression and rebound for at least 32 ms.
     landing_dt = 0.002 / 64
 
     def physics_subdivisions(self, model: mujoco.MjModel, data: mujoco.MjData) -> int:
@@ -489,13 +500,18 @@ class GolfDriveEvent(BaseOlympicEvent):
             return
         in_flight = self.struck and self.impact_pos is None
         if in_flight:
+            ball = data.joint("ball_freejoint")
+            if ball.qpos[2] <= data.geom_xpos[self._turf, 2] + BALL_RADIUS:
+                self._descent_speed = max(0.0, -float(ball.qvel[2]))
+                model.pair_solref[self._turf_pair, 1] = normal_damping(self._descent_speed)
             self.aero.apply(model, data, active=True)
             # Replace ProjectileAeroHook's heavy-implement spin damping (-0.002*speed*omega)
             # with realistic dimpled golf ball aerodynamic spin decay (I = 8.37e-6 kg*m^2)
             omega = data.cvel[ball_bid, 0:3]
             data.xfrc_applied[ball_bid, 3:6] = -BALL_SPIN_DECAY_TORQUE_COEFF * omega
         elif self.impact_pos is not None:
-            # Realistic turf grass friction & spin damping after first fairway landing
+            # Retain post-landing drag. Grass deformation acts only under load.
+            apply_turf_losses(model, data, ball_bid, self._turf_load)
             vel = body_velocity(model, data, ball_bid)[3:]
             omega = data.cvel[ball_bid, 0:3]
             data.xfrc_applied[ball_bid, 0:3] += -0.15 * vel
@@ -547,8 +563,10 @@ class GolfDriveEvent(BaseOlympicEvent):
                 self._max_club_ball_mm = max(self._max_club_ball_mm, -1000 * contact.dist)
             elif other == self._turf:
                 landed = True
+                self._max_turf_depth = max(self._max_turf_depth, -float(contact.dist))
             elif not model.geom(other).name.startswith("tee_cup_"):
                 self.record_foul("ILLEGAL_STRIKE_FOUL", "Only the clubhead may strike the ball")
+        self._turf_load = max(0.0, float(data.qfrc_constraint[self._ball_vz])) if landed else 0.0
         if touching:
             self._contact_time_s += model.opt.timestep
             self._contact_substeps += 1
@@ -649,6 +667,8 @@ class GolfDriveEvent(BaseOlympicEvent):
             fouls=list(self.fouls),
             metrics={
                 "strike_time": self.strike_time,
+                "max_ball_turf_penetration_mm": round(self._max_turf_depth * 1000, 4),
+                "ball_descent_speed_mps": self._descent_speed,
                 "club_ball_contact_ms": round(1000 * self._contact_time_s, 5),
                 "club_ball_contact_steps": self._contact_substeps,
                 "max_club_turf_penetration_mm": round(float(self._max_club_turf_mm), 3),

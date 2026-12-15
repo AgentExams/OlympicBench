@@ -13,6 +13,7 @@ import numpy as np
 import pytest
 
 from olympics.core.base_event import AttemptResult
+from olympics.core.receipts import verify_receipt
 from olympics.core.registry import discover_events, get_event_class
 from olympics.core.scoring import (
     QUALIFICATION_REVISION,
@@ -96,6 +97,7 @@ def test_generated_grader_rewards_one_valid_silver_and_checks_all_five(
             (tmp_path / "review.json").read_bytes(), parse_constant=_reject_nonfinite
         )
         assert metrics == review["metrics"]
+        verify_receipt(review, event, tmp_path / "policy.py", tmp_path / "grade.py")
         rows = review["result"]["attempts"]
         assert rows[0]["raw_score"] == (0.0 if meta.higher_is_better else None)
         assert rows[2]["partial_progress"] == 0.5

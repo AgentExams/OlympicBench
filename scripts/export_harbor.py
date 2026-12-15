@@ -384,6 +384,7 @@ import os
 from pathlib import Path
 
 from olympics.core.base_event import derive_salted_seed
+from olympics.core.receipts import file_digest, grade_inputs, outcome_digest
 from olympics.core.registry import get_event_class
 from olympics.core.runner import evaluate_event
 from olympics.core.scoring import QUALIFICATION_REVISION, event_result_dict, qualification_metrics
@@ -441,6 +442,7 @@ def main() -> int:
         return 0
 
     try:
+        provenance = grade_inputs(EVENT_ID, policy_file, Path(__file__))
         res = evaluate_event(
             EVENT_ID,
             f"{{policy_file.resolve()}}:SubmittedPolicy",
@@ -448,6 +450,8 @@ def main() -> int:
             isolated=True,
             max_workers=1,
         )
+        if policy_file.is_symlink() or file_digest(policy_file) != provenance["policy_sha256"]:
+            raise ValueError("Policy changed during evaluation")
         if [a.seed for a in res.attempts] != eval_seeds:
             raise ValueError("Attempt order differs from the requested schedule")
         meta = get_event_class(EVENT_ID).META
@@ -479,6 +483,8 @@ def main() -> int:
         }}
         metrics = sanitize_json(metrics)
         review = {{"metrics": metrics, "result": event_result_dict(res)}}
+        provenance["outcome_sha256"] = outcome_digest(review)
+        review["provenance"] = provenance
     except Exception as exc:  # noqa: BLE001
         metrics = {{
             **criteria,

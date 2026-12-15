@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 
 from olympics.core.base_event import derive_salted_seed
+from olympics.core.receipts import verify_receipt
 from olympics.core.registry import get_event_class
 from olympics.core.scoring import (
     MIN_VALID_ATTEMPTS,
@@ -180,5 +181,15 @@ if __name__ == "__main__":
     parser.add_argument("schedule", choices=SCHEDULES)
     parser.add_argument("--silver", required=True, type=float)
     parser.add_argument("--directory", type=Path, default=Path("/logs/verifier"))
+    parser.add_argument(
+        "--verify-files",
+        nargs=2,
+        metavar=("POLICY", "GRADER"),
+        type=Path,
+        help="Check the review against the exact controller, grader and installed runtime.",
+    )
     args = parser.parse_args()
+    if args.verify_files:
+        review = json.loads((args.directory / "review.json").read_bytes(), parse_constant=_invalid_constant)
+        verify_receipt(review, args.event.replace("-", "_"), *args.verify_files)
     check_oracle(args.event, args.schedule, args.directory, args.silver)

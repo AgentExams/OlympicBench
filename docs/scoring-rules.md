@@ -79,7 +79,7 @@ The sprint and hurdles surfaces have a firm substrate 40 mm below the compliant 
 
 At 28 m/s a clubhead moves 56 mm during one nominal physics interval, farther than the ball diameter. The event checks the gap and relative speed, including rotation, and subdivides nearby steps to at most 15.625 μs. Control remains at 50 Hz. All contact, integrity and mechanical work checks run at the integration rate. The MuJoCo contact time constant and damping ratio are 0.0015 s and 0.08. These are simulation parameters, pending physical validation. The 1.48 launch speed ratio and 35/65 mm warning and disqualification thresholds are unchanged.
 
-The first turf contact sets the carry. The solver uses at most 31.25 μs per step near first contact and for 32 ms afterward. This distinguishes the depth at first contact from the peak compression during rebound. The latter can still trigger a warning.
+The first turf contact sets the carry. The solver uses at most 31.25 μs per step near first contact and for 32 ms afterward. This distinguishes the depth at first contact from the peak compression during rebound. The latter can still trigger a warning. The [landing calibration](golf-calibration.md) uses published bounce measurements from natural teeing turf and checks transfer to artificial turf. Contact parameters for the ball and fairway do not affect the club–ball contact pair.
 
 Run `python scripts/check_golf_resolution.py` to vary the outer integration interval around impact and early recovery, 720–800 ms after the initial half-second at address. An independent check halves the contact step. These diagnostics do not count toward the benchmark grade. Inspect both validity and landing position, since a golfer can lose balance after the ball has left the club.
 

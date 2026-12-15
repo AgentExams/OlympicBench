@@ -7,10 +7,10 @@
     "mujoco": "4.1.0",
     "numpy": "2.5.5"
   },
-  "generated_at_utc": "2026-12-15T08:10:06.475970+00:00",
+  "generated_at_utc": "2026-12-15T17:29:51.194157+00:00",
   "humanoid_model": "assets/menagerie/unitree_g1/g1_with_hands.xml",
   "menagerie_commit": "526cc497b73413ecd990200b926be9357c6e6b26",
-  "core_sha256": "353308e05323e7729f928aaa982c4c9738b0159a98f44207955bed970c27fac3",
+  "core_sha256": "c7484ba6bf9d8ba0d8c6d1cada45d395860c900c46ce9867dfb7c4efd1665e59",
   "sdk_sha256": "9d3d539d018f6e797390197abf03ad84967f05d7d48754310e6e75e73a85e0e1",
   "assets_sha256": "0d5c91433e0eccb76e7e62a463240fd773edee8968ba99436ea3f40a988daa0b",
   "event_count": 19,
@@ -2249,17 +2249,17 @@
       },
       "reference": {
         "best": 87.3792,
-        "mean_raw": 83.8075,
-        "std_raw": 3.1413,
+        "mean_raw": 85.5802,
+        "std_raw": 1.1475,
         "pts": 686.9,
-        "mean_pts": 669.04,
-        "std_pts": 15.71,
-        "mean_cot": 6.304,
+        "mean_pts": 677.9,
+        "std_pts": 5.74,
+        "mean_cot": 6.225,
         "medal": "SILVER",
         "valid": 5,
         "total": 5,
         "passed": true,
-        "silver_attempts": 4,
+        "silver_attempts": 5,
         "gold_attempts": 0,
         "passes_mean": true,
         "passes_repeated": true,
@@ -2289,8 +2289,8 @@
           {
             "seed": 202,
             "valid": true,
-            "raw": 78.2021,
-            "pts": 641.01,
+            "raw": 84.5083,
+            "pts": 672.54,
             "partial_progress": 0.0,
             "fouls": [],
             "integrity_ok": true,
@@ -2299,8 +2299,8 @@
           {
             "seed": 303,
             "valid": true,
-            "raw": 83.2885,
-            "pts": 666.44,
+            "raw": 85.8461,
+            "pts": 679.23,
             "partial_progress": 0.0,
             "fouls": [],
             "integrity_ok": true,
@@ -2318,7 +2318,7 @@
           }
         ]
       },
-      "code_sha256": "4b447b2184e73de49faff458b14d5005f12832b49f543770b08509222dd600a1"
+      "code_sha256": "b95426f8f5b6652bcbec8aaf320b4ea2b2b1f9bf601b6defa884fc20f770e707"
     },
     "hammer_throw": {
       "event_id": "hammer_throw",

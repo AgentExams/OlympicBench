@@ -48,6 +48,8 @@ jobs:
         run: .venv/bin/pytest -q tests/events/test_high_jump.py
       - name: Golf contact resolution and control clock
         run: .venv/bin/pytest -q tests/events/test_golf_drive.py -k 'resolution or refinement or refined'
+      - name: Golf landing response and observed swing corrections
+        run: .venv/bin/pytest -q tests/events/test_golf_turf.py
       - name: Track, ski and discus impact regressions
         run: .venv/bin/pytest -q tests/events/test_impact_regressions.py
       - name: Hammer impact regression on three nonzero seeds
@@ -130,6 +132,7 @@ jobs:
                 fi
                 echo "Verifier $schedule elapsed=$(($(date +%s) - start))s budget=${CI_LIMIT}s"
                 python -I /input/check_oracle.py "${{ matrix.event }}" "$schedule" \
+                  --verify-files /app/policy.py /tests/grade.py \
                   --directory "$OLYMPICS_VERIFIER_OUT" --silver "$CI_SILVER" || result=1
                 cp "$OLYMPICS_VERIFIER_OUT/review.json" "/input/receipts/$schedule.json" || result=1
               done
