@@ -24,11 +24,18 @@ from olympics.core.human_records import (
 )
 from olympics.core.registry import discover_events
 from olympics.core.runner import evaluate_event, load_policy_from_spec, run_attempt
-from olympics.core.scoring import aggregate_event_attempts, compute_normalized_score, passes_event
+from olympics.core.scoring import (
+    QUALIFICATION_REVISION,
+    aggregate_event_attempts,
+    attempt_points,
+    qualification_metrics,
+)
 from olympics.replay.format import write_olyr
 from olympics.replay.recorder import TrajectoryRecorder
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+TIERS = ("null", "naive", "reference")
+PASS_COMPARISONS = ("passed", "passes_three_valid", "passes_mean", "passes_repeated", "passes_gold")
 DECATHLON_IDS = {
     "shot_put",
     "javelin_throw",
@@ -165,7 +172,38 @@ def render_scoring_markdown(
             "",
         ]
     )
-    return "\n".join(lines)
+    lines.extend(
+        [
+            "## Qualification and consistency",
+            "",
+            (
+                "All five attempts must pass integrity checks. One valid silver mark earns a pass. "
+                "The other columns compare rules on the same attempts without changing the reward."
+            ),
+            "",
+            "| Policy | Passed | Silver with ≥3 valid | Mean ≥650 | ≥3 silver marks | Best ≥gold |",
+            "| :--- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for tier in TIERS:
+        counts = (totals["qualification_counts"][key][tier] for key in PASS_COMPARISONS)
+        lines.append(f"| {tier} | " + " | ".join(f"{n}/{len(rows)}" for n in counts) + " |")
+    lines.extend(
+        [
+            "",
+            "The five-attempt mean includes DNF progress. Medal counts include higher medals.",
+            "",
+            "| Reference event | Best points | Mean points | Valid | Silver or better | Gold or better |",
+            "| :--- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for row in rows:
+        ref = row["reference"]
+        lines.append(
+            f"| `{row['event_id']}` | {ref['pts']:.2f} | {ref['mean_pts']:.2f} "
+            f"| {ref['valid']}/5 | {ref['silver_attempts']}/5 | {ref['gold_attempts']}/5 |"
+        )
+    return "\n".join(lines) + "\n"
 
 
 def render_html_leaderboard(rows: list[dict[str, Any]], totals: dict[str, Any]) -> str:
@@ -182,6 +220,8 @@ def render_html_leaderboard(rows: list[dict[str, Any]], totals: dict[str, Any]) 
             f"<td>{r['category']}</td>"
             f"<td>{r['naive']['best']:.2f} {u} ({r['naive']['pts']:.0f} pts, {r['naive']['medal']})</td>"
             f"<td><b>{r['reference']['best']:.2f} {u}</b> (<b>{r['reference']['pts']:.0f} pts</b>, {r['reference']['medal']})</td>"
+            f"<td>{r['reference']['mean_pts']:.2f}</td>"
+            f"<td>{r['reference']['silver_attempts']}/5</td>"
             f"<td>{hcmp.get('human_wr_display', '—')}<br/><small style='color:#64748b'>{hcmp.get('human_wr_athlete', '')}</small></td>"
             + (
                 f"<td>{hcmp.get('pct_of_human_wr', 0.0):.1f}% raw / <b>{hcmp.get('stature_scaled_pct', 0.0):.1f}%</b> scaled</td>"
@@ -221,7 +261,7 @@ def render_html_leaderboard(rows: list[dict[str, Any]], totals: dict[str, Any]) 
   </div>
   <table>
     <thead>
-      <tr><th>Event ID</th><th>Name</th><th>Category</th><th>Naive Baseline</th><th>Reference Baseline</th><th>Historical mark</th><th>Course index</th></tr>
+      <tr><th>Event ID</th><th>Name</th><th>Category</th><th>Naive Baseline</th><th>Reference Baseline</th><th>Reference mean points</th><th>Reference silver or better</th><th>Historical mark</th><th>Course index</th></tr>
     </thead>
     <tbody>
       {"".join(table_rows)}
@@ -230,9 +270,6 @@ def render_html_leaderboard(rows: list[dict[str, Any]], totals: dict[str, Any]) 
 </body>
 </html>
 """
-
-
-TIERS = ("null", "naive", "reference")
 
 
 def _evaluate_tier(job: tuple[str, str, bool]):
@@ -302,8 +339,8 @@ def main() -> int:
         for tier in TIERS:
             vdir = (video_root / eid) if (tier == "reference" and not args.skip_videos) else None
             res = results[eid, tier].result()
-            passed = passes_event(res)
-            if passed:
+            diagnostics = qualification_metrics(res, m)
+            if diagnostics["passed"]:
                 totals["passed_points"][tier] += res.normalized_score
                 totals["passed_events"][tier] += 1
             tier_data[tier] = {
@@ -317,18 +354,16 @@ def main() -> int:
                 "medal": res.medal,
                 "valid": int(res.valid_attempts),
                 "total": int(res.total_attempts),
-                "passed": passed,
+                **diagnostics,
                 "attempts": [
                     {
                         "seed": a.seed,
                         "valid": a.valid,
                         "raw": a.raw_score if a.valid else None,
-                        "pts": round(
-                            compute_normalized_score(a.raw_score, m, a.valid, a.partial_progress), 2
-                        )
-                        if a.integrity_ok
-                        else 0.0,
+                        "pts": round(attempt_points(a, m), 2),
+                        "partial_progress": a.partial_progress,
                         "fouls": [f.code for f in a.fouls],
+                        "integrity_ok": a.integrity_ok,
                         "integrity_errors": a.integrity_errors,
                     }
                     for a in res.attempts
@@ -368,6 +403,10 @@ def main() -> int:
 
     for bucket in ("all", "decathlon", "passed_points"):
         totals[bucket] = {tier: round(v, 2) for tier, v in totals[bucket].items()}
+    totals["qualification_counts"] = {
+        key: {tier: sum(row[tier][key] for row in rows) for tier in TIERS}
+        for key in PASS_COMPARISONS
+    }
 
     # Write docs/SCORING.md
     generated_at = datetime.now(UTC)
@@ -396,6 +435,7 @@ def main() -> int:
         "benchmark": "olympicbench",
         "version": __version__,
         "scoring_revision": "course-anchors-v2",
+        "qualification_revision": QUALIFICATION_REVISION,
         "runtime": {"mujoco": mujoco.__version__, "numpy": np.__version__},
         "generated_at_utc": generated_at.isoformat(),
         "humanoid_model": "assets/menagerie/unitree_g1/g1_with_hands.xml",

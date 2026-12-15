@@ -130,6 +130,9 @@ def test_hurdles_110m_three_tier_differentiation(_tiers) -> None:
         if attempt.valid:
             metric = attempt.metrics
             assert metric["hurdles_passed"] == 5
+            assert metric["clearance_rate"] == metric["hurdles_cleared"] / 5
+            assert metric["contact_free_rate"] == metric["hurdles_contact_free"] / 5
+            assert metric["contact_free_rate"] <= metric["clearance_rate"]
             assert metric["knock_penalty_s"] == KNOCK_PENALTY_S * metric["hurdles_knocked"]
             expected = metric["race_time_s"] + metric["knock_penalty_s"]
             assert abs(attempt.raw_score - expected) < 1e-4
@@ -189,11 +192,18 @@ def test_hurdles_110m_isolated_subprocess_eval(monkeypatch, salt: str) -> None:
     assert res.valid_attempts >= 4
     assert all(a.integrity_ok for a in res.attempts)
     assert passes_event(res)
+    # Oracle quality is independent of the one-mark participant qualification rule.
+    assert sum(
+        a.valid and a.raw_score <= Hurdles110mEvent.META.silver_threshold
+        for a in res.attempts if a.seed != 0
+    ) >= 3
+    assert sum(a.valid and a.metrics["hurdles_knocked"] == 0 for a in res.attempts) >= 3
     assert res.best_raw_score <= Hurdles110mEvent.META.silver_threshold
     if not salt:
         assert any(
             a.valid
             and a.metrics["hurdles_cleared"] == len(HURDLE_XS)
+            and a.metrics["hurdles_touched"] == 0
             and a.metrics["hurdles_knocked"] == 0
             for a in res.attempts
         )
@@ -216,10 +226,10 @@ def test_hurdles_110m_video_render(tmp_path: Path) -> None:
 
 
 def test_hurdle_takeoff_accounts_for_heading_and_lateral_momentum():
-    from olympics.events.hurdles_110m.baselines import reference_policy as ref
+    from olympics.events.hurdles_110m.baselines import stride_policy as ref
 
     _, meta = Hurdles110mEvent().reset(seed=0)
-    policy = ref.ReferencePolicy()
+    policy = ref.StridePolicy()
     # The same world-frame velocity produces different lateral slip as the
     # runner turns. The lead leg needs less extension when sliding sideways.
     for yaw, expected in [(0.0, ref._FULL_FRAMES), (-0.20, ref._SHORT_FRAMES)]:
@@ -241,11 +251,11 @@ def test_hurdle_takeoff_accounts_for_heading_and_lateral_momentum():
 
 
 def test_short_landing_accelerates_after_settling_and_resets():
-    from olympics.events.hurdles_110m.baselines import reference_policy as ref
+    from olympics.events.hurdles_110m.baselines import stride_policy as ref
 
     obs, meta = Hurdles110mEvent().reset(seed=0)
     obs["gun_fired"][0] = 1.0
-    policy = ref.ReferencePolicy()
+    policy = ref.StridePolicy()
     actions = []
     for elapsed in [0.0, 0.20, 0.55]:
         policy.reset(meta)
@@ -256,3 +266,98 @@ def test_short_landing_accelerates_after_settling_and_resets():
         actions.append(policy.act(obs))
     np.testing.assert_array_equal(actions[0], actions[1])
     assert not np.allclose(actions[0], actions[2])
+
+
+def test_feedback_tracks_motion_with_an_unknown_start_time():
+    obs, meta = Hurdles110mEvent().reset(seed=0)
+    # Isolated submissions never receive the seed identifier.
+    meta.pop("seed", None)
+    policy = ReferencePolicy()
+    policy.reset(meta)
+    step = policy._start
+    assert step > 0
+    for _ in range(step + 7):
+        policy.act(obs)
+    assert policy._step == step
+    obs["gun_fired"][0] = 1
+    action = policy.act(obs)
+    assert policy._step == step + 1
+    assert np.all(np.isfinite(action))
+    np.testing.assert_array_less(meta["action_low"] - 1e-9, action)
+    np.testing.assert_array_less(action, meta["action_high"] + 1e-9)
+    policy.reset(meta)
+    assert policy._step == 0
+    before = policy.act(obs)
+    policy.reset(meta)
+    obs["root_pos"][:2] += [0.015, -0.025]
+    np.testing.assert_allclose(before, policy.act(obs), atol=1e-12)
+    policy.reset(meta)
+    obs["root_linvel"][1] += 0.5
+    corrected = policy.act(obs)
+    assert not np.allclose(before, corrected)
+    assert np.max(np.abs(corrected - policy._target[0])) <= policy._limit + 1e-12
+
+
+def test_hurdles_solution_is_standalone_and_checks_the_weights(tmp_path, monkeypatch):
+    import runpy
+
+    from olympics.events.hurdles_110m.baselines import reference_policy
+
+    root = Path(__file__).resolve().parents[2]
+    source = root / "harbor_tasks/olympics-hurdles-110m/solution/policy.py"
+    destination = tmp_path / "policy.py"
+    destination.write_bytes(source.read_bytes())
+    exported = runpy.run_path(str(destination))["SubmittedPolicy"]()
+    controller = ReferencePolicy()
+    obs, meta = Hurdles110mEvent().reset(seed=0)
+    controller.reset(meta)
+    exported.reset(meta)
+    np.testing.assert_array_equal(controller._feedback, exported._feedback)
+    for step in range(len(controller._target)):
+        obs["gun_fired"][0] = float(step >= 34)
+        obs["root_linvel"][0] = 2.5 * np.sin(0.1 * step)
+        np.testing.assert_array_equal(controller.act(obs), exported.act(obs))
+    monkeypatch.setattr(reference_policy, "_WEIGHTS", b"YWJj")
+    with pytest.raises(ValueError, match="checksum"):
+        ReferencePolicy().reset(meta)
+
+def test_glancing_touch_is_distinct_from_knockdown():
+    event = Hurdles110mEvent()
+    event.reset(seed=0)
+    model, data = event.model, event.data
+    # Put the foot against the first hurdle, without moving the upright.
+    data.qpos[0] = HURDLE_XS[0]
+    data.time = 1.0
+    mujoco.mj_forward(model, data)
+    event.post_substep(model, data)
+    assert event.hurdle_touched == [True, False, False, False, False]
+    assert not any(event.hurdle_knocked)
+    # Synthesize a finish to isolate the scoring distinction.
+    event.hurdle_passed = [True] * len(HURDLE_XS)
+    event.race_time = 12.0
+    event.finished = True
+    result = event.judge(model, data)
+    assert result.valid and result.raw_score == 12
+    assert result.metrics["clearance_rate"] == 1.0
+    assert result.metrics["contact_free_rate"] == 0.8
+    assert result.metrics["hurdles_touched"] == 1
+    event.reset(seed=0)
+    assert not any(event.hurdle_touched)
+
+
+def test_falling_runner_does_not_extend_legs_into_track():
+    obs, meta = Hurdles110mEvent().reset(seed=0)
+    policy = ReferencePolicy()
+    policy.reset(meta)
+    obs["root_pos"][2] = 0.54
+    obs["root_linvel"][2] = -0.2
+    np.testing.assert_array_equal(policy.act(obs), obs["joint_pos"])
+    obs["root_linvel"][2] = 0.2
+    assert not np.array_equal(policy.act(obs), obs["joint_pos"])
+
+    # This landing previously exceeded 65 mm. The runner still fails the
+    # attempt under the same rules, but no longer trips the integrity check.
+    result = run_attempt(Hurdles110mEvent(), ReferencePolicy(), seed=39531)
+    assert result.integrity_ok and not result.valid
+    assert any(f.code == "FALL_DNF" for f in result.fouls)
+    assert result.metrics["max_rigid_penetration_mm"] < 50

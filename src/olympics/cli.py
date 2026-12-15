@@ -5,12 +5,17 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import asdict
 from pathlib import Path
 
 from olympics import __version__
-from olympics.core.registry import discover_events
+from olympics.core.registry import discover_events, get_event_class
 from olympics.core.runner import evaluate_event
+from olympics.core.scoring import (
+    QUALIFICATION_ATTEMPTS,
+    QUALIFICATION_REVISION,
+    event_result_dict,
+    qualification_metrics,
+)
 from olympics.core.sensor_wrapper import VALID_SENSOR_MODES
 
 
@@ -37,7 +42,13 @@ def cmd_eval(args: argparse.Namespace) -> int:
         video_dir=args.video_dir,
         sensor_mode=args.sensor_mode,
     )
-    print(json.dumps(asdict(res), indent=2, default=str))
+    meta = get_event_class(args.event).META
+    schedule = tuple(a.seed for a in res.attempts)
+    payload = event_result_dict(res)
+    payload["qualification_revision"] = QUALIFICATION_REVISION
+    payload["diagnostic_only"] = schedule != meta.eval_seeds or len(schedule) != QUALIFICATION_ATTEMPTS
+    payload.update(qualification_metrics(res, meta))
+    print(json.dumps(payload, indent=2, default=str, allow_nan=False))
     return 0
 
 
@@ -64,10 +75,14 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 sensor_mode=args.sensor_mode,
             )
             scores[tier] = res
+            metrics = qualification_metrics(res, events[eid].META)
+            decision = f"passed={metrics['passed']}" if args.full else "nominal check only"
             print(
                 f"  [{tier:9s}] best={res.best_raw_score:8.3f} {events[eid].META.unit} | "
                 f"pts={res.normalized_score:6.1f} | medal={res.medal:12s} | "
-                f"valid={res.valid_attempts}/{res.total_attempts}"
+                f"valid={res.valid_attempts}/{res.total_attempts} | "
+                f"mean={res.mean_normalized_score:.2f} | "
+                f"silver+={metrics['silver_attempts']}/{res.total_attempts} | {decision}"
             )
         if not (scores["reference"].normalized_score > scores["naive"].normalized_score):
             print(f"  [FAIL] {eid}: reference score must exceed naive score!")
@@ -94,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
     p_eval = sub.add_parser("eval", help="Evaluate a policy on an event")
     p_eval.add_argument("--event", required=True)
     p_eval.add_argument("--policy", required=True, help="module_or_file:ClassName")
-    p_eval.add_argument("--seeds", default=None, help="Comma-separated seeds")
+    p_eval.add_argument("--seeds", default=None, help="Comma-separated seeds for a diagnostic run")
     p_eval.add_argument("--isolated", action="store_true", help="Run policy in isolated subprocess")
     p_eval.add_argument("--video-dir", default=None)
     p_eval.add_argument(
@@ -107,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_ver = sub.add_parser("verify", help="Verify null/naive/reference baselines for event(s)")
     p_ver.add_argument("--event", default="all")
-    p_ver.add_argument("--full", action="store_true", help="Run all configured seeds")
+    p_ver.add_argument("--full", action="store_true", help="Run all five seeds and show pass decisions")
     p_ver.add_argument("--video-dir", default=None)
     p_ver.add_argument(
         "--sensor-mode",

@@ -8,13 +8,32 @@ from pathlib import Path
 import numpy as np
 
 from olympics import __version__
+from olympics.core.base_event import AttemptResult
 from olympics.core.registry import discover_events
+from olympics.core.scoring import (
+    QUALIFICATION_REVISION,
+    aggregate_event_attempts,
+    attempt_points,
+    qualification_metrics,
+)
 from olympics.replay.format import read_olyr
 
 if __package__:
-    from .build_report import DECATHLON_IDS, TIERS, render_scoring_markdown, sha256_tree
+    from .build_report import (
+        DECATHLON_IDS,
+        PASS_COMPARISONS,
+        TIERS,
+        render_scoring_markdown,
+        sha256_tree,
+    )
 else:
-    from build_report import DECATHLON_IDS, TIERS, render_scoring_markdown, sha256_tree
+    from build_report import (
+        DECATHLON_IDS,
+        PASS_COMPARISONS,
+        TIERS,
+        render_scoring_markdown,
+        sha256_tree,
+    )
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,6 +44,7 @@ def verify(with_replays: bool) -> None:
     manifest = json.loads((ROOT / "benchmark_manifest.json").read_text())
     source = ROOT / "src/olympics"
     assert manifest["version"] == __version__
+    assert manifest["qualification_revision"] == QUALIFICATION_REVISION
     assert manifest["assets_sha256"] == sha256_tree(ROOT / "assets/menagerie/unitree_g1")
     hashes = {key: sha256_tree(source / key) for key in ("core", "sdk")}
     for key, digest in hashes.items():
@@ -41,6 +61,8 @@ def verify(with_replays: bool) -> None:
         assert totals["decathlon"][tier] == round(sum(points[e] for e in DECATHLON_IDS), 2)
         assert totals["passed_points"][tier] == round(sum(passed), 2)
         assert totals["passed_events"][tier] == len(passed)
+        for key in PASS_COMPARISONS:
+            assert totals["qualification_counts"][key][tier] == sum(row[tier][key] for row in rows)
     expected = render_scoring_markdown(
         rows, totals, datetime.fromisoformat(manifest["generated_at_utc"])
     )
@@ -56,11 +78,40 @@ def verify(with_replays: bool) -> None:
             scores = row[tier]
             tries = scores["attempts"]
             assert [a["seed"] for a in tries] == row["eval_seeds"], (eid, tier)
-            assert sum(a["valid"] for a in tries) == scores["valid"], (eid, tier)
-            points = [a["pts"] for a in tries]
-            assert max(points) == scores["pts"], (eid, tier)
-            assert abs(np.mean(points) - scores["mean_pts"]) < 0.011, (eid, tier)
-            assert abs(np.std(points) - scores["std_pts"]) < 0.011, (eid, tier)
+            attempts = []
+            for a in tries:
+                assert a["integrity_ok"] == (not a["integrity_errors"]), (eid, tier, a["seed"])
+                assert a["valid"] == (a["raw"] is not None), (eid, tier, a["seed"])
+                attempt = AttemptResult(
+                    event_id=eid,
+                    seed=a["seed"],
+                    valid=a["valid"],
+                    raw_score=a["raw"] if a["valid"] else 0.0,
+                    unit=cls.META.unit,
+                    higher_is_better=cls.META.higher_is_better,
+                    partial_progress=a["partial_progress"],
+                    integrity_ok=a["integrity_ok"],
+                    integrity_errors=a["integrity_errors"],
+                )
+                assert round(attempt_points(attempt, cls.META), 2) == a["pts"], (
+                    eid,
+                    tier,
+                    a["seed"],
+                )
+                attempts.append(attempt)
+            result = aggregate_event_attempts(cls.META, tier, attempts)
+            assert scores["total"] == result.total_attempts, (eid, tier)
+            assert scores["valid"] == result.valid_attempts, (eid, tier)
+            assert scores["medal"] == result.medal, (eid, tier)
+            assert scores["best"] == (result.best_raw_score if result.valid_attempts else 0.0), (
+                eid,
+                tier,
+            )
+            assert scores["pts"] == result.normalized_score, (eid, tier)
+            assert scores["mean_pts"] == result.mean_normalized_score, (eid, tier)
+            assert scores["std_pts"] == result.std_normalized_score, (eid, tier)
+            for key, value in qualification_metrics(result, cls.META).items():
+                assert scores[key] == value, (eid, tier, key)
         if not with_replays:
             continue
         for attempt in row["reference"]["attempts"]:
@@ -73,6 +124,7 @@ def verify(with_replays: bool) -> None:
             assert header["event"]["id"] == eid and header["seed"] == attempt["seed"], path
             assert np.isfinite(frames).all() and len(frames) == header["timing"]["n_frames"], path
             assert result["valid"] == attempt["valid"], path
+            assert result["integrity_ok"] == attempt["integrity_ok"], path
             assert result["normalized_score"] == attempt["pts"], path
             assert [f["code"] for f in result["fouls"]] == attempt["fouls"], path
             finish = [m for m in header["marks"] if m["kind"] == "finish"]

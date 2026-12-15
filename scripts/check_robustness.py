@@ -16,7 +16,13 @@ from pathlib import Path
 from olympics.core.base_event import derive_salted_seed
 from olympics.core.registry import discover_events
 from olympics.core.runner import evaluate_event
-from olympics.core.scoring import aggregate_event_attempts, passes_event
+from olympics.core.scoring import (
+    QUALIFICATION_REVISION,
+    aggregate_event_attempts,
+    attempt_points,
+    qualification_metrics,
+)
+from olympics.core.serialization import sanitize_json
 
 
 def schedule(label: str = "20261214") -> list[int]:
@@ -76,10 +82,12 @@ def check(
                     "seed": a.seed,
                     "valid": a.valid,
                     "mark": a.raw_score if a.valid else None,
+                    "points": round(attempt_points(a, meta), 2),
+                    "partial_progress": a.partial_progress,
                     "integrity_ok": a.integrity_ok,
                     "errors": a.integrity_errors,
                     "fouls": [f.code for f in a.fouls],
-                    "metrics": a.metrics,
+                    "metrics": sanitize_json(a.metrics),
                 }
             )
         for i in (0, 5):
@@ -88,27 +96,24 @@ def check(
                 {
                     "valid": batch.valid_attempts,
                     "points": batch.normalized_score,
-                    "passed": passes_event(batch),
+                    "mean_points": batch.mean_normalized_score,
+                    **qualification_metrics(batch, meta),
                 }
             )
         if digest != hashlib.sha256(policy.read_bytes()).hexdigest():
             raise RuntimeError("Reference policy changed during evaluation")
-    qualified = sum(
-        a["valid"]
-        and a["integrity_ok"]
-        and (
-            a["mark"] >= meta.silver_threshold
-            if meta.higher_is_better
-            else a["mark"] <= meta.silver_threshold
-        )
-        for a in attempts
-    )
     return {
         "event": event,
+        "qualification_revision": QUALIFICATION_REVISION,
         "schedule_run_id": run_id,
-        "valid_attempts": sum(a["valid"] for a in attempts),
-        "silver_attempts": qualified,
+        "valid_attempts": sum(b["valid"] for b in batches),
+        "silver_attempts": sum(b["silver_attempts"] for b in batches),
+        "gold_attempts": sum(b["gold_attempts"] for b in batches),
         "qualified_groups": sum(batch["passed"] for batch in batches),
+        "mean_groups": sum(b["passes_mean"] for b in batches),
+        "repeated_groups": sum(b["passes_repeated"] for b in batches),
+        "gold_groups": sum(b["passes_gold"] for b in batches),
+        "three_valid_groups": sum(b["passes_three_valid"] for b in batches),
         "schedule_sha256": hashlib.sha256((json.dumps(seeds) + "\n").encode()).hexdigest(),
         "policy_sha256": digest,
         "schedule": seeds,

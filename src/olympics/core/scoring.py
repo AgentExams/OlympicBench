@@ -4,22 +4,48 @@ from __future__ import annotations
 
 import itertools
 import math
+from dataclasses import asdict
 from functools import lru_cache
+from typing import Any
 
 import numpy as np
 
 from olympics.core.base_event import AttemptResult, EventMeta, EventResult
+from olympics.core.serialization import sanitize_json
 
 DNF_MAX_POINTS = 350.0  # Strictly below Bronze (400 pts) and Silver pass gate (650 pts)
+QUALIFICATION_REVISION = "best-of-five-v1"
+QUALIFICATION_ATTEMPTS = 5
+MIN_VALID_ATTEMPTS = 1
+PASS_POINTS_THRESHOLD = 650.0
+REPEAT_SILVER_ATTEMPTS = 3
 
 
-def passes_event(result: EventResult, min_valid: int = 3, threshold: float = 650.0) -> bool:
-    """Require the actual silver mark, even when display rounding reaches 650."""
+def event_result_dict(result: EventResult) -> dict[str, Any]:
+    """Preserve finite marks and encode missing timed results as JSON null."""
+    return sanitize_json(asdict(result))
+
+
+def _eligible(result: EventResult, min_valid: int) -> bool:
+    """A diagnostic run on a short or repeated seed list cannot earn a pass."""
+    return (
+        result.total_attempts == len(result.attempts) == QUALIFICATION_ATTEMPTS
+        and len({a.seed for a in result.attempts}) == QUALIFICATION_ATTEMPTS
+        and all(a.integrity_ok and not a.integrity_errors for a in result.attempts)
+        and sum(a.valid for a in result.attempts) == result.valid_attempts >= min_valid
+    )
+
+
+def passes_event(
+    result: EventResult,
+    min_valid: int = MIN_VALID_ATTEMPTS,
+    threshold: float = PASS_POINTS_THRESHOLD,
+) -> bool:
+    """One valid silver mark suffices. All five attempts must pass integrity checks."""
     return (
         result.medal in {"SILVER", "GOLD", "WORLD_RECORD"}
         and result.normalized_score >= threshold
-        and result.valid_attempts >= min_valid
-        and all(attempt.integrity_ok for attempt in result.attempts)
+        and _eligible(result, min_valid)
     )
 
 
@@ -121,25 +147,50 @@ def compute_medal(raw_score: float, meta: EventMeta, valid: bool) -> str:
         return "PARTICIPANT"
 
 
+def attempt_points(attempt: AttemptResult, meta: EventMeta) -> float:
+    """Include DNF progress but award no points for an integrity failure."""
+    if not attempt.integrity_ok or attempt.integrity_errors:
+        return 0.0
+    return compute_normalized_score(attempt.raw_score, meta, attempt.valid, attempt.partial_progress)
+
+
+def qualification_metrics(result: EventResult, meta: EventMeta) -> dict[str, bool | int]:
+    """Report independent comparisons without changing the best-of-five reward.
+
+    Count medals from raw marks so display rounding never creates an extra
+    qualifying attempt. The mean includes every attempt, including DNFs.
+    """
+    if result.event_id != meta.event_id:
+        raise ValueError("Mismatched event and qualification thresholds")
+    medals = [
+        compute_medal(a.raw_score, meta, a.valid)
+        for a in result.attempts
+        if a.integrity_ok and not a.integrity_errors
+    ]
+    gold = sum(m in {"GOLD", "WORLD_RECORD"} for m in medals)
+    silver = gold + medals.count("SILVER")
+    eligible = _eligible(result, MIN_VALID_ATTEMPTS)
+    total = math.fsum(attempt_points(a, meta) for a in result.attempts)
+    return {
+        "passed": passes_event(result),
+        "silver_attempts": silver,
+        "gold_attempts": gold,
+        "passes_mean": eligible and total >= QUALIFICATION_ATTEMPTS * PASS_POINTS_THRESHOLD,
+        "passes_repeated": eligible and silver >= REPEAT_SILVER_ATTEMPTS,
+        "passes_gold": eligible and gold >= 1,
+        "passes_three_valid": passes_event(result, min_valid=3),
+    }
+
+
 def aggregate_event_attempts(
     meta: EventMeta,
     policy_name: str,
     attempts: list[AttemptResult],
 ) -> EventResult:
-    valid_attempts = [a for a in attempts if a.valid and a.integrity_ok]
-    per_attempt_pts = [
-        (
-            compute_normalized_score(
-                a.raw_score,
-                meta,
-                valid=a.valid,
-                partial_progress=a.partial_progress,
-            )
-            if a.integrity_ok
-            else 0.0
-        )
-        for a in attempts
+    valid_attempts = [
+        a for a in attempts if a.valid and a.integrity_ok and not a.integrity_errors
     ]
+    per_attempt_pts = [attempt_points(a, meta) for a in attempts]
     mean_norm = round(float(np.mean(per_attempt_pts)), 2) if per_attempt_pts else 0.0
     std_norm = round(float(np.std(per_attempt_pts)), 2) if per_attempt_pts else 0.0
 
@@ -153,13 +204,7 @@ def aggregate_event_attempts(
 
     if not valid_attempts:
         best_raw = 0.0 if meta.higher_is_better else float("inf")
-        best_partial = max((a.partial_progress for a in attempts if a.integrity_ok), default=0.0)
-        dnf_pts = compute_normalized_score(
-            best_raw,
-            meta,
-            valid=False,
-            partial_progress=best_partial,
-        )
+        dnf_pts = max(per_attempt_pts, default=0.0)
         return EventResult(
             event_id=meta.event_id,
             policy_name=policy_name,

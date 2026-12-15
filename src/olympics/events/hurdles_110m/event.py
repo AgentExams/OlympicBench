@@ -323,6 +323,11 @@ class Hurdles110mEvent(BaseOlympicEvent):
         self.race_time = None
         self.hurdle_passed = [False] * len(HURDLE_XS)
         self.hurdle_knocked = [False] * len(HURDLE_XS)
+        self.hurdle_touched = [False] * len(HURDLE_XS)
+        # A glancing touch can leave a bar upright. Count it separately
+        # from a knockdown and never apply an extra penalty for contact.
+        self._geom_root = model.body_rootid[model.geom_bodyid].tolist()
+        self._bar_index = {bid: i for i, bid in enumerate(self._hurdle_body_ids)}
         self._max_speed = 0.0
         self._max_x_reached = float(data.xpos[self._torso_id][0])
 
@@ -356,6 +361,13 @@ class Hurdles110mEvent(BaseOlympicEvent):
                 "FALSE_START",
                 f"Moved > {FALSE_START_DIST:.2f}m before gun at t={t:.3f}s (gun={self.gun_time:.3f}s)",
             )
+
+        for contact in data.contact:
+            a, b = self._geom_root[contact.geom1], self._geom_root[contact.geom2]
+            if b == self._pelvis_id:
+                a, b = b, a
+            if a == self._pelvis_id and b in self._bar_index and contact.dist <= 0:
+                self.hurdle_touched[self._bar_index[b]] = True
 
         # Track knocked hurdles (tilted > ~37 deg or pushed far out of place)
         for i, bid in enumerate(self._hurdle_body_ids):
@@ -491,6 +503,12 @@ class Hurdles110mEvent(BaseOlympicEvent):
         n_knocked = sum(self.hurdle_knocked)
         n_cleared = sum(p and not k for p, k in zip(self.hurdle_passed, self.hurdle_knocked, strict=True))
 
+        untouched = sum(
+            passed and not knocked and not touched
+            for passed, knocked, touched in zip(
+                self.hurdle_passed, self.hurdle_knocked, self.hurdle_touched, strict=True
+            )
+        )
         valid = (not self.has_foul()) and self.finished and (self.race_time is not None)
         penalty = KNOCK_PENALTY_S * n_knocked
         raw_score = (
@@ -524,6 +542,10 @@ class Hurdles110mEvent(BaseOlympicEvent):
                 "hurdles_passed": int(n_passed),
                 "hurdles_cleared": int(n_cleared),
                 "hurdles_knocked": int(n_knocked),
+                "hurdles_touched": sum(self.hurdle_touched),
+                "hurdles_contact_free": untouched,
+                "clearance_rate": n_cleared / len(HURDLE_XS),
+                "contact_free_rate": untouched / len(HURDLE_XS),
             },
         )
 

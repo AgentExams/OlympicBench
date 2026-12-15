@@ -40,7 +40,7 @@ The Linux verifier starts as root in the disposable grading container. Its launc
 
 The serial verifier budget covers all five attempts. It allows twice the full episode count of 25 ms actions plus 90 seconds, with a 300 second minimum. Triathlon allows 902.5 seconds for 16,250 actions and simulation overhead. Linux CI enforces each exported timeout separately on the public and salted runs.
 
-The verifier writes `metrics.json`, `reward.json`, `instance_details.json` and `review.json` under `/logs/verifier`. The task ranks by success, then normalized points, then the best physical mark.
+The verifier writes `metrics.json`, `reward.json`, `instance_details.json` and `review.json` under `/logs/verifier`. In the development package a single valid silver-or-better mark earns a pass if all five attempts pass the integrity checks. The task ranks by success, then normalized points, then the best physical mark. The [scoring rules](scoring-rules.md) describe the additional consistency metrics.
 
 For a private evaluation, set `OLYMPICS_SEED_SALT` only in the verifier and retain it privately for reproducible reruns. Without it the perturbations follow the public, deterministic seed schedule. Seed 0 always stays nominal. `OLYMPICS_EVAL_SEEDS` overrides the schedule for diagnostics. Do not include either variable in the agent environment or image.
 

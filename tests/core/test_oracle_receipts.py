@@ -12,7 +12,11 @@ import pytest
 
 from olympics.core.base_event import AttemptResult
 from olympics.core.registry import get_event_class
-from olympics.core.scoring import aggregate_event_attempts
+from olympics.core.scoring import (
+    QUALIFICATION_REVISION,
+    aggregate_event_attempts,
+    qualification_metrics,
+)
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/check_oracle.py"
 
@@ -26,24 +30,30 @@ def checker(monkeypatch):
     return check_oracle
 
 
-def _review(event="sprint_100m", mark=15.0):
+def _review(event="sprint_100m", mark=15.0, valid=5):
     meta = get_event_class(event).META
     attempts = [
-        AttemptResult(event, seed, True, mark, meta.unit, meta.higher_is_better)
-        for seed in (0, 101, 202, 303, 404)
+        AttemptResult(event, seed, i < valid, mark, meta.unit, meta.higher_is_better)
+        for i, seed in enumerate((0, 101, 202, 303, 404))
     ]
-    result = asdict(aggregate_event_attempts(meta, "reference", attempts))
+    aggregate = aggregate_event_attempts(meta, "reference", attempts)
+    result = asdict(aggregate)
     metrics = {
+        **qualification_metrics(aggregate, meta),
+        "qualification_revision": QUALIFICATION_REVISION,
+        "min_valid_attempts": 1,
+        "pass_points_threshold": 650,
         "event_id": event,
         "unit": meta.unit,
         "eligible": True,
         "integrity_ok": True,
         "reward": 1.0,
         "success": True,
-        "valid_attempts": 5,
+        "valid_attempts": valid,
         "total_attempts": 5,
         "medal": result["medal"],
         "normalized_score": result["normalized_score"],
+        "mean_normalized_score": result["mean_normalized_score"],
         "raw_score": result["best_raw_score"],
     }
     return {"metrics": metrics, "result": result}
@@ -91,6 +101,55 @@ def test_isolated_cli_from_unrelated_directory(tmp_path):
         == hashlib.sha256((tmp_path / "review.json").read_bytes()).hexdigest()
     )
     assert report["success"] and report["valid"] == 5 and report["points"] == 650
+    assert report["silver_attempts"] == 5 and report["passes_repeated"]
+    assert report["mean_points"] == 650 and report["passes_mean"]
+    assert report["gold_attempts"] == 0 and not report["passes_gold"]
+
+
+@pytest.mark.parametrize("valid", [1, 2])
+def test_oracle_keeps_stricter_reference_minimum(tmp_path, checker, valid):
+    review = _review(valid=valid)
+    assert review["metrics"]["passed"]
+    _write(tmp_path, review)
+    with pytest.raises(AssertionError, match="three valid attempts"):
+        checker("sprint-100m", "public", tmp_path, 15.0)
+
+
+def test_oracle_recomputes_progress_for_missing_finish_times(tmp_path, checker):
+    review = _review(valid=3)
+    for attempt in review["result"]["attempts"][3:]:
+        attempt["raw_score"] = None
+        attempt["partial_progress"] = 0.5
+    # Three finishes at 650 plus two 175-point DNFs.
+    for block in ("metrics", "result"):
+        review[block]["mean_normalized_score"] = 460.0
+    _write(tmp_path, review)
+    checker("sprint-100m", "public", tmp_path, 15.0)
+    review["result"]["attempts"][-1]["partial_progress"] = 0.0
+    _write(tmp_path, review)
+    with pytest.raises(AssertionError):
+        checker("sprint-100m", "public", tmp_path, 15.0)
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "silver_attempts",
+        "gold_attempts",
+        "passes_repeated",
+        "passes_mean",
+        "passes_gold",
+        "passes_three_valid",
+        "min_valid_attempts",
+        "mean_normalized_score",
+    ],
+)
+def test_receipt_recomputes_qualification_comparisons(tmp_path, checker, key):
+    review = _review()
+    review["metrics"][key] = not review["metrics"][key]
+    _write(tmp_path, review)
+    with pytest.raises(AssertionError):
+        checker("sprint-100m", "public", tmp_path, 15.0)
 
 
 @pytest.mark.parametrize(
@@ -121,6 +180,14 @@ def test_other_outputs_must_match(tmp_path, checker, filename):
     _write(tmp_path, _review())
     (tmp_path / filename).write_text('{"reward":0}')
     with pytest.raises(AssertionError, match=filename):
+        checker("sprint-100m", "public", tmp_path, 15.0)
+
+
+def test_nonfinite_attempt_metrics_are_rejected(tmp_path, checker):
+    review = _review()
+    review["result"]["attempts"][0]["metrics"]["unavailable"] = float("inf")
+    _write(tmp_path, review)
+    with pytest.raises(ValueError, match="Non-standard JSON number"):
         checker("sprint-100m", "public", tmp_path, 15.0)
 
 

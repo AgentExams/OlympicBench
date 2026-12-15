@@ -2,7 +2,9 @@
 
 **Can Agents Win Olympic Events?**
 
-OlympicBench (`1.4.0.dev0`) is a 3D full-body humanoid physics benchmark for coding agents built on [MuJoCo](https://mujoco.org) and the 43-DoF Unitree G1 humanoid (with Dex3 hands). Coding agents write a Python controller (`SubmittedPolicy`) for each of **19 Olympic events** (15 Summer + 4 Winter), graded in an isolated subprocess across **5 seeds** and calibrated against historical reference marks (1000 pts).
+OlympicBench (`1.4.0.dev0`) is a 3D full-body humanoid physics benchmark for coding agents built on [MuJoCo](https://mujoco.org) and the 43-DoF Unitree G1 humanoid (with Dex3 hands). Coding agents write a Python controller (`SubmittedPolicy`) for each of **19 Olympic events** (15 Summer + 4 Winter), graded in an isolated subprocess across **5 seeds** and calibrated against event-specific targets (1000 pts).
+
+In this development version, one valid silver-or-better attempt qualifies the controller if all five attempts pass the integrity checks. Use the mean score and silver count to compare consistency. The historical v1 standings below retain their original rules.
 
 [![100m sprint in the broadcast replay viewer](https://raw.githubusercontent.com/reacher-z/OlympicBench/main/docs/replay/gallery/hero_sprint.jpg)](https://olympicbench.com/watch/)
 
@@ -19,8 +21,9 @@ uv pip install olympicbench
 olympics --version
 olympics list
 
-# Verify Null / Naive / Reference baselines on an event
+# Verify all three baselines on the nominal seed, then on the full schedule
 olympics verify --event long_jump
+olympics verify --event long_jump --full
 
 # Evaluate a SubmittedPolicy in an isolated subprocess (as in grading)
 olympics eval --event long_jump --policy path/to/policy.py:SubmittedPolicy --isolated

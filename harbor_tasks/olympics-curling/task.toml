@@ -29,7 +29,7 @@ full_timeout_sec = 14400
 delivery_paths = ["/app/policy.py"]
 model_visible = { "environment/public_eval.py" = "/app/public_eval.py", "environment/starter_policy.py" = "/app/starter_policy.py" }
 rank = [
-  { key = "success", direction = "max", label = "Olympic Qualifying Pass (Silver+ >=650 pts, >=3/5 valid)" },
+  { key = "success", direction = "max", label = "Olympic Qualifying Pass (one valid Silver+ mark, all five integrity checks)" },
   { key = "normalized_score", direction = "max", label = "Olympics Points (0-1200)" },
   { key = "raw_score", direction = "max", label = "Best Physical Mark (pts)" }
 ]

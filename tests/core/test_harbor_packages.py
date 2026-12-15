@@ -145,6 +145,9 @@ def test_harbor_package_schema_fingerprint_and_isolation(event_id: str) -> None:
     # Verify instruction.{md,zh.md} pass gate & medal thresholds match grade.py and EventMeta with zero conflicts
     grade_txt = (task_dir / "tests" / "grade.py").read_text(encoding="utf-8")
     assert "max_workers=1" in grade_txt
+    assert "MIN_VALID_ATTEMPTS = 1\n" in grade_txt
+    assert "qualification_metrics(res, meta)" in grade_txt
+    assert "one valid Silver+ mark" in cfg["metadata"]["rank"][0]["label"]
     assert "chmod 700 /logs/verifier /tests" in (task_dir / "tests/test.sh").read_text()
     m_pass = re.search(r"PASS_POINTS_THRESHOLD\s*=\s*([0-9.]+)", grade_txt)
     assert m_pass is not None, f"{event_id}: PASS_POINTS_THRESHOLD missing in grade.py"
@@ -155,6 +158,9 @@ def test_harbor_package_schema_fingerprint_and_isolation(event_id: str) -> None:
     en_txt = (task_dir / "instruction.md").read_text(encoding="utf-8")
     zh_txt = (task_dir / "instruction.zh.md").read_text(encoding="utf-8")
     assert "101, 202, 303, 404" not in en_txt + zh_txt
+    assert "**one valid attempt**" in en_txt
+    assert "**一次有效成绩**" in zh_txt
+    assert "3/5" not in en_txt + zh_txt
     assert f">= {pass_pts}" in en_txt, f"{event_id}: instruction.md missing '>={pass_pts}'"
     assert f">= {pass_pts}" in zh_txt, f"{event_id}: instruction.zh.md missing '>={pass_pts}'"
     assert ">= 400" not in en_txt, f"{event_id}: stale '>= 400' pass threshold in instruction.md"

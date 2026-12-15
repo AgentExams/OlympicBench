@@ -32,7 +32,7 @@ OlympicBench (`1.4.0.dev0`, unpublished) is a 3D full-body humanoid physics benc
 
 > **Historical v1 results.** The table and 80 bundled replays predate this development scoring revision. A v1 WR means a benchmark target. The published Hub and PyPI commands run released software. For this checkout, use `pip install -e .` and the [local calibration](docs/SCORING.md). See the [replay audit](docs/leaderboard.md).
 
-Frontier coding agents wrote a controller for each of the 13 v1 events and were graded over 5 seeds (pass: 650+ pts & ≥3/5 valid seeds). **Elo (0–100%)** is the Bradley-Terry win rate vs. a 1500-Elo field average ([formula & per-event scores](docs/leaderboard.md)).
+Frontier coding agents wrote a controller for each of the 13 v1 events. The archived v1 results used a minimum of three valid attempts in five and a best score of at least 650 points. **Elo (0–100%)** is the Bradley-Terry win rate vs. a 1500-Elo field average ([formula & per-event scores](docs/leaderboard.md)).
 
 | Model | Passed | WR | Gold | Silver | Bronze | Decathlon (10) | All-Around (13) | Elo (0–100%) | Highlight replay |
 | :--- | :---: | :---: | :---: | :---: | :---: | ---: | ---: | ---: | :--- |
@@ -67,7 +67,9 @@ To grade your own `SubmittedPolicy`, run `olympics eval --event long_jump --poli
 
 ## Scoring
 
-Bronze earns 400 points, Silver 650, Gold 850 and the course target 1000, with a cap of 1200. A valid timed finish earns at least 351. Above Gold, long intervals use a logarithmic curve. Each event scores its best valid attempt across 5 seeds and passes (`reward = 1`) at 650+ points with ≥3/5 valid seeds and zero integrity violations. Full rules: [docs/scoring-rules.md](docs/scoring-rules.md); 19-event calibration vs. human records: [docs/SCORING.md](docs/SCORING.md).
+In this development version, **one valid silver-or-better attempt is enough** for an event pass (`reward = 1`). The verifier runs all five seeds and checks integrity on every attempt. Any integrity failure disqualifies the event, even if another attempt wins gold.
+
+Bronze earns 400 points, silver 650, gold 850 and the course target 1000, with a cap of 1200. A valid timed finish earns at least 351. Above gold, long intervals use a logarithmic curve. To assess consistency, compare the best score with the five-attempt mean and the number of valid silver-or-better attempts. See the [scoring rules](docs/scoring-rules.md) and [19-event calibration](docs/SCORING.md).
 
 ## Watch replays
 

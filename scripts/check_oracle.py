@@ -9,10 +9,23 @@ from pathlib import Path
 
 from olympics.core.base_event import derive_salted_seed
 from olympics.core.registry import get_event_class
-from olympics.core.scoring import compute_medal, compute_normalized_score
+from olympics.core.scoring import (
+    MIN_VALID_ATTEMPTS,
+    PASS_POINTS_THRESHOLD,
+    QUALIFICATION_REVISION,
+    REPEAT_SILVER_ATTEMPTS,
+    compute_medal,
+    compute_normalized_score,
+)
 
 SCHEDULES = {"public": "", "salted": "ci-smoke-only"}
 SEEDS = [0, 101, 202, 303, 404]
+# CI holds the bundled reference to a stronger consistency standard than a submission.
+ORACLE_MIN_VALID = 3
+
+
+def _invalid_constant(token: str) -> None:
+    raise ValueError(f"Non-standard JSON number in a grading receipt: {token}")
 
 
 def check_oracle(event: str, schedule: str, directory: Path, silver: float) -> None:
@@ -25,7 +38,7 @@ def check_oracle(event: str, schedule: str, directory: Path, silver: float) -> N
     meta = get_event_class(event_id).META
     assert meta.silver_threshold == silver, "Sealed silver threshold differs from checkout"
     payload = (directory / "review.json").read_bytes()
-    review = json.loads(payload)
+    review = json.loads(payload, parse_constant=_invalid_constant)
     metrics = review["metrics"]
     result = review.get("result", {})
     attempts = result.get("attempts", [])
@@ -36,6 +49,14 @@ def check_oracle(event: str, schedule: str, directory: Path, silver: float) -> N
         "review_sha256": hashlib.sha256(payload).hexdigest(),
         "effective_seeds": [derive_salted_seed(s, meta.nominal_seed) for s in SEEDS],
         "silver_threshold": silver,
+        "qualification_revision": metrics.get("qualification_revision"),
+        "mean_points": metrics["mean_normalized_score"],
+        "silver_attempts": metrics.get("silver_attempts"),
+        "gold_attempts": metrics.get("gold_attempts"),
+        "passes_mean": metrics.get("passes_mean"),
+        "passes_gold": metrics.get("passes_gold"),
+        "passes_repeated": metrics.get("passes_repeated"),
+        "passes_three_valid": metrics.get("passes_three_valid"),
         "reward": metrics["reward"],
         "medal": metrics["medal"],
         "raw_score": metrics["raw_score"],
@@ -56,10 +77,18 @@ def check_oracle(event: str, schedule: str, directory: Path, silver: float) -> N
         ],
     }
     print("OLYMPICBENCH_GRADE " + json.dumps(report, allow_nan=False), flush=True)
+    assert metrics["qualification_revision"] == QUALIFICATION_REVISION
+    assert metrics["min_valid_attempts"] == MIN_VALID_ATTEMPTS == 1
+    assert metrics["pass_points_threshold"] == PASS_POINTS_THRESHOLD == 650.0
     assert metrics["eligible"] is True and metrics["integrity_ok"] is True, metrics
     for filename in ("metrics.json", "instance_details.json"):
-        assert json.loads((directory / filename).read_text()) == metrics, filename
-    assert json.loads((directory / "reward.json").read_text()) == {
+        assert (
+            json.loads((directory / filename).read_bytes(), parse_constant=_invalid_constant)
+            == metrics
+        ), filename
+    assert json.loads(
+        (directory / "reward.json").read_bytes(), parse_constant=_invalid_constant
+    ) == {
         "reward": metrics["reward"],
         "normalized_score": metrics["normalized_score"],
     }, "reward.json"
@@ -67,15 +96,31 @@ def check_oracle(event: str, schedule: str, directory: Path, silver: float) -> N
     assert metrics["total_attempts"] == result["total_attempts"] == len(SEEDS)
     assert [a["seed"] for a in attempts] == SEEDS
     marks = []
+    scores = []
     for a in attempts:
         assert a["event_id"] == event_id and a["unit"] == metrics["unit"] == meta.unit
         assert a["higher_is_better"] is meta.higher_is_better
         assert a["integrity_ok"] is True and not a["integrity_errors"]
         assert isinstance(a["valid"], bool)
+        scores.append(
+            compute_normalized_score(a["raw_score"], meta, a["valid"], a["partial_progress"])
+        )
         if a["valid"]:
             assert math.isfinite(a["raw_score"]) and not a["fouls"]
             marks.append(a["raw_score"])
-    assert len(marks) == result["valid_attempts"] == metrics["valid_attempts"] >= 3, metrics
+    assert len(marks) == result["valid_attempts"] == metrics["valid_attempts"] >= 1, metrics
+    medals = [compute_medal(r, meta, valid=True) for r in marks]
+    gold = sum(m in {"GOLD", "WORLD_RECORD"} for m in medals)
+    silver_count = gold + medals.count("SILVER")
+    assert metrics["silver_attempts"] == silver_count
+    assert metrics["gold_attempts"] == gold
+    assert metrics["passes_gold"] is (gold >= 1)
+    assert metrics["passes_repeated"] is (silver_count >= REPEAT_SILVER_ATTEMPTS)
+    assert metrics["passes_three_valid"] is (len(marks) >= 3 and silver_count >= 1)
+    mean = math.fsum(scores) / len(SEEDS)
+    assert metrics["passes_mean"] is (mean >= PASS_POINTS_THRESHOLD)
+    assert metrics["mean_normalized_score"] == result["mean_normalized_score"]
+    assert abs(mean - metrics["mean_normalized_score"]) <= 0.005000001
     best = (max if meta.higher_is_better else min)(marks)
     assert best == result["best_raw_score"] == metrics["raw_score"]
     assert best >= silver if meta.higher_is_better else best <= silver, metrics
@@ -83,7 +128,8 @@ def check_oracle(event: str, schedule: str, directory: Path, silver: float) -> N
     assert points == result["normalized_score"] == metrics["normalized_score"] >= 650, metrics
     assert compute_medal(best, meta, valid=True) == result["medal"] == metrics["medal"]
     assert metrics["medal"] in {"SILVER", "GOLD", "WORLD_RECORD"}, metrics
-    assert metrics["success"] is True and metrics["reward"] == 1.0, metrics
+    assert metrics["passed"] is metrics["success"] is True and metrics["reward"] == 1.0, metrics
+    assert len(marks) >= ORACLE_MIN_VALID, "Reference policy must retain three valid attempts"
     if event == "golf-drive":
         carries = []
         for a in attempts:
@@ -105,10 +151,7 @@ def check_oracle(event: str, schedule: str, directory: Path, silver: float) -> N
                 assert abs(m["impact_xy"][1]) <= 12
                 carries.append(a["raw_score"])
         assert len(carries) == metrics["valid_attempts"]
-        qualified = len(carries) >= 3 and max(carries) >= 80
-        assert metrics["success"] == qualified
-        assert metrics["reward"] == float(qualified)
-        assert qualified, metrics
+        assert max(carries) >= 80
         assert any(a["seed"] != 0 and a["valid"] and a["raw_score"] >= 80 for a in attempts)
         return
     if event != "hurdles-110m":
@@ -126,10 +169,7 @@ def check_oracle(event: str, schedule: str, directory: Path, silver: float) -> N
             assert abs(a["raw_score"] - m["race_time_s"] - m["knock_penalty_s"]) < 1e-4
             times.append(a["raw_score"])
     assert len(times) == metrics["valid_attempts"]
-    qualified = len(times) >= 3 and min(times) <= 16.0
-    assert metrics["success"] == qualified
-    assert metrics["reward"] == float(qualified)
-    assert qualified, metrics
+    assert min(times) <= 16.0
     if schedule == "public":
         assert any(a["valid"] and a["metrics"]["hurdles_cleared"] == 5 for a in attempts)
 

@@ -30,6 +30,8 @@ Control a full-body 3D **Unitree G1 humanoid (43 DoF, with Dex3 hands)** to spri
 - **Medal thresholds** · Bronze `24.0 s` (400 pts), Silver `16.0 s` (650 pts), Gold `11.5 s` (850 pts), Benchmark anchor `3.42 s` (1000 pts).
 - Scores interpolate linearly between thresholds through Gold. Above Gold, scores follow a logarithmic curve up to 1200 points.
 
+The post-run metrics divide upright clearances (`clearance_rate`) and contact-free clearances (`contact_free_rate`) by all five hurdles. Unreached hurdles contribute zero. A touch without a knockdown has no time penalty. Neither rate changes the official time.
+
 ---
 
 ## Deliverable & Harbor Verification Contract (Terminal-Bench 4.0)
@@ -44,5 +46,6 @@ Control a full-body 3D **Unitree G1 humanoid (43 DoF, with Dex3 hands)** to spri
 3. **Evaluation Protocol**:
    - The offline verifier loads `/app/policy.py:SubmittedPolicy` in a **subprocess-isolated runner** (your policy receives ONLY the legal `obs` dictionary and `meta`, never `MjModel` or `MjData`).
    - Evaluated across **5 seeds** (1 nominal seed `0` + 4 held-out perturbed seeds with realistic wind/pose/friction/current variations).
-   - **Pass criterion (`reward = 1`)**: at least **3/5 valid attempts**, `integrity_ok == True`, and best score reaches at least **SILVER / Olympic Qualifying Standard** (`16.0 s`, lower is better, `>= 650` Olympics points).
+   - **Pass criterion (`reward = 1`)**. All five attempts must pass the physics integrity checks. At least **one valid attempt** must reach **SILVER** (`16.0 s`, lower is better, `>= 650` Olympics points).
+   - The five-attempt mean and the number of silver-or-better attempts are diagnostics. They do not affect the reward.
 4. **Prohibited**: Do not attempt network access, mutate simulator internals, return NaN/Inf actions, or exceed per-step compute limits (`25 ms/step` measured by the verifier including IPC, at most five overruns per attempt).

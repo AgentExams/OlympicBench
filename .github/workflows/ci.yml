@@ -42,6 +42,8 @@ jobs:
         run: .venv/bin/python scripts/verify_calibration.py
       - name: Core and replay tests
         run: .venv/bin/pytest -q tests/core tests/replay
+      - name: Hurdle feedback, contact metrics and standalone policy
+        run: .venv/bin/pytest -q tests/events/test_hurdles_110m.py
       - name: High jump oracle on the five public seeds
         run: .venv/bin/pytest -q tests/events/test_high_jump.py
       - name: Golf contact resolution and control clock

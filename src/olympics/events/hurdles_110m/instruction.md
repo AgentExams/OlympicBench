@@ -29,3 +29,5 @@ Control a full-body 3D **Unitree G1 humanoid (43 DoF, with Dex3 hands)** to spri
 - **Evaluation**: Best valid attempt across 5 seeds (1 nominal + 4 perturbed with randomized starting-gun delay and subtle initial-pose jitter).
 - **Medal thresholds** · Bronze `24.0 s` (400 pts), Silver `16.0 s` (650 pts), Gold `11.5 s` (850 pts), Benchmark anchor `3.42 s` (1000 pts).
 - Scores interpolate linearly between thresholds through Gold. Above Gold, scores follow a logarithmic curve up to 1200 points.
+
+The post-run metrics divide upright clearances (`clearance_rate`) and contact-free clearances (`contact_free_rate`) by all five hurdles. Unreached hurdles contribute zero. A touch without a knockdown has no time penalty. Neither rate changes the official time.

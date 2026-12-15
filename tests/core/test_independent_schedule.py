@@ -55,3 +55,40 @@ def test_two_linux_draws_are_disjoint_and_match_receipts():
         (second, "269c5dfbf9ee8af784ff54504edde73ef3d13337d81fd23d90e652bf1c0945c2"),
     ):
         assert hashlib.sha256((json.dumps(seeds) + "\n").encode()).hexdigest() == digest
+
+
+def test_reports_best_and_repeatability_per_group(monkeypatch):
+    from olympics.core.base_event import AttemptResult
+    from olympics.core.registry import get_event_class
+    from olympics.core.scoring import QUALIFICATION_REVISION, aggregate_event_attempts
+
+    meta = get_event_class("long_jump").META
+
+    def evaluate(event, policy, *, seeds, **kwargs):
+        # The first five have one silver. The next five have five golds.
+        attempts = [
+            AttemptResult(
+                event,
+                seed,
+                i == 0 or i >= 5,
+                meta.silver_threshold if i < 5 else meta.gold_threshold,
+                meta.unit,
+                True,
+            )
+            for i, seed in enumerate(seeds)
+        ]
+        return aggregate_event_attempts(meta, policy, attempts)
+
+    check = _runner["check"]
+    monkeypatch.setitem(check.__globals__, "evaluate_event", evaluate)
+    result = check("long_jump", workers=1)
+    assert result["qualification_revision"] == QUALIFICATION_REVISION
+    assert result["qualified_groups"] == 10
+    assert result["mean_groups"] == result["repeated_groups"] == 5
+    assert result["three_valid_groups"] == result["gold_groups"] == 5
+    assert result["valid_attempts"] == result["silver_attempts"] == 30
+    assert result["gold_attempts"] == 25
+    assert result["batches"][0]["mean_points"] == 130
+    assert result["batches"][0]["silver_attempts"] == 1
+    assert result["batches"][1]["mean_points"] == 850
+    assert result["batches"][1]["silver_attempts"] == 5

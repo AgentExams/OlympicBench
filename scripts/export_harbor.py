@@ -23,6 +23,7 @@ schema_version = "1.4":
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import os
 import re
@@ -33,6 +34,7 @@ from pathlib import Path
 from olympics import __version__
 from olympics.core.base_event import BaseOlympicEvent
 from olympics.core.registry import discover_events
+from olympics.core.scoring import MIN_VALID_ATTEMPTS, PASS_POINTS_THRESHOLD
 
 if __package__:
     from .build_sealed_package import write_sealed_archive
@@ -115,7 +117,7 @@ full_timeout_sec = 14400
 delivery_paths = ["/app/policy.py"]
 model_visible = {{ "environment/public_eval.py" = "/app/public_eval.py", "environment/starter_policy.py" = "/app/starter_policy.py" }}
 rank = [
-  {{ key = "success", direction = "max", label = "Olympic Qualifying Pass (Silver+ >=650 pts, >=3/5 valid)" }},
+  {{ key = "success", direction = "max", label = "Olympic Qualifying Pass (one valid Silver+ mark, all five integrity checks)" }},
   {{ key = "normalized_score", direction = "max", label = "Olympics Points (0-1200)" }},
   {{ key = "raw_score", direction = "{unit_dir}", label = "Best Physical Mark ({m.unit})" }}
 ]
@@ -170,7 +172,8 @@ def _render_instruction_en(cls: type[BaseOlympicEvent], event_dir: Path) -> str:
 3. **Evaluation Protocol**:
    - The offline verifier loads `/app/policy.py:SubmittedPolicy` in a **subprocess-isolated runner** (your policy receives ONLY the legal `obs` dictionary and `meta`, never `MjModel` or `MjData`).
    - Evaluated across **5 seeds** (1 nominal seed `0` + 4 held-out perturbed seeds with realistic wind/pose/friction/current variations).
-   - **Pass criterion (`reward = 1`)**: at least **3/5 valid attempts**, `integrity_ok == True`, and best score reaches at least **SILVER / Olympic Qualifying Standard** (`{m.silver_threshold} {m.unit}`, {direction}, `>= 650` Olympics points).
+   - **Pass criterion (`reward = 1`)**. All five attempts must pass the physics integrity checks. At least **one valid attempt** must reach **SILVER** (`{m.silver_threshold} {m.unit}`, {direction}, `>= {PASS_POINTS_THRESHOLD:g}` Olympics points).
+   - The five-attempt mean and the number of silver-or-better attempts are diagnostics. They do not affect the reward.
 4. **Prohibited**: Do not attempt network access, mutate simulator internals, return NaN/Inf actions, or exceed per-step compute limits (`25 ms/step` measured by the verifier including IPC, at most five overruns per attempt).
 """
 
@@ -195,7 +198,8 @@ def _render_instruction_zh(cls: type[BaseOlympicEvent], event_dir: Path) -> str:
 3. **评测标准**：
    - 离线验证器在**独立隔离进程**中加载 `/app/policy.py:SubmittedPolicy`，只传入合法观测 `obs` 和 `meta`。
    - 共评测 **5 组种子**（1 组名义种子 `0` + 4 组留出扰动种子）。
-   - **通过门槛（`reward = 1`）**：至少 **3/5 次有效成绩**、无物理完整性异常，且最佳成绩达到 **银牌奥运达标线**（`{m.silver_threshold} {m.unit}`，{direction}，`>= 650` 奥运分）。
+   - 五次均须通过物理完整性检查，其中至少**一次有效成绩**达到**银牌线**（`{m.silver_threshold} {m.unit}`，{direction}，`>= {PASS_POINTS_THRESHOLD:g}` 奥运分）即可通过（`reward = 1`）。
+   - 另报五次均分和达到银牌线的有效次数，供评估稳定性，不影响奖励。
 4. 验证器按每步往返时间计时，含进程间通信。每次试跑允许最多 5 步超过 25 ms。
 """
 
@@ -253,13 +257,12 @@ from __future__ import annotations
 
 import argparse
 import json
-from dataclasses import asdict
 from pathlib import Path
 
 from olympics.core.recorder import ReplayRecorder
 from olympics.core.registry import make_event
 from olympics.core.runner import evaluate_event, run_attempt_isolated
-from olympics.core.scoring import aggregate_event_attempts
+from olympics.core.scoring import aggregate_event_attempts, event_result_dict
 
 EVENT_ID = "{event_id}"
 
@@ -287,7 +290,7 @@ def main() -> int:
         try:
             pname, attempt = run_attempt_isolated(ev, spec, seed=0, recorder=rec)
             res = aggregate_event_attempts(ev.META, pname, [attempt])
-            out_payload = asdict(res)
+            out_payload = event_result_dict(res)
             if args.keyframes:
                 kf_paths = rec.save_keyframes(args.keyframes, n_frames=args.n_frames)
                 out_payload["keyframes"] = [str(p) for p in kf_paths]
@@ -296,11 +299,11 @@ def main() -> int:
                 out_payload["video"] = str(vid_path)
         finally:
             rec.close()
-        print(json.dumps(out_payload, indent=2, default=str))
+        print(json.dumps(out_payload, indent=2, default=str, allow_nan=False))
         return 0
 
     res = evaluate_event(EVENT_ID, spec, seeds=[0], isolated=True)
-    print(json.dumps(asdict(res), indent=2, default=str))
+    print(json.dumps(event_result_dict(res), indent=2, default=str, allow_nan=False))
     return 0
 
 
@@ -339,6 +342,13 @@ class SubmittedPolicy(AthletePolicy):
 
 def _render_solution_policy(event_dir: Path) -> str:
     ref_src = (event_dir / "baselines" / "reference_policy.py").read_text(encoding="utf-8")
+    # Only the solution carries the fitted coefficients. The agent image
+    # and its sealed package do not have any baseline modules or weights.
+    weights = event_dir / "baselines" / "tracking.npz"
+    if weights.is_file():
+        encoded = base64.b64encode(weights.read_bytes()).decode("ascii")
+        lines = (f'    b"{encoded[i:i+96]}"' for i in range(0, len(encoded), 96))
+        ref_src += "\n\n_WEIGHTS = (\n" + "\n".join(lines) + "\n)\n"
     return ref_src + "\n\nSubmittedPolicy = ReferencePolicy\n"
 
 
@@ -371,16 +381,18 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import asdict
 from pathlib import Path
 
+from olympics.core.base_event import derive_salted_seed
+from olympics.core.registry import get_event_class
 from olympics.core.runner import evaluate_event
-from olympics.core.scoring import passes_event
+from olympics.core.scoring import QUALIFICATION_REVISION, event_result_dict, qualification_metrics
+from olympics.core.serialization import sanitize_json
 
 EVENT_ID = "{m.event_id}"
 DEFAULT_EVAL_SEEDS = {list(m.eval_seeds)!r}
-MIN_VALID_ATTEMPTS = 3
-PASS_POINTS_THRESHOLD = 650.0  # Olympic Qualifying Standard (Silver+ medal threshold, v1.2.0)
+MIN_VALID_ATTEMPTS = {MIN_VALID_ATTEMPTS}
+PASS_POINTS_THRESHOLD = {PASS_POINTS_THRESHOLD}
 
 
 def _resolve_eval_seeds() -> list[int]:
@@ -395,10 +407,16 @@ def main() -> int:
     app_dir = Path(os.environ.get("OLYMPICS_APP_DIR", "/app"))
     out_dir = Path(os.environ.get("OLYMPICS_VERIFIER_OUT", "/logs/verifier"))
     out_dir.mkdir(parents=True, exist_ok=True)
+    criteria = {{
+        "qualification_revision": QUALIFICATION_REVISION,
+        "min_valid_attempts": MIN_VALID_ATTEMPTS,
+        "pass_points_threshold": PASS_POINTS_THRESHOLD,
+    }}
 
     policy_file = app_dir / "policy.py"
     if policy_file.is_symlink() or not policy_file.is_file():
         metrics = {{
+            **criteria,
             "event_id": EVENT_ID,
             "eligible": False,
             "success": False,
@@ -415,11 +433,11 @@ def main() -> int:
             "total_attempts": len(eval_seeds),
             "detail": f"Missing or invalid deliverable: {{policy_file}}",
         }}
-        (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\\n")
-        (out_dir / "instance_details.json").write_text(json.dumps(metrics, indent=2) + "\\n")
-        (out_dir / "review.json").write_text(json.dumps(metrics, indent=2) + "\\n")
-        (out_dir / "reward.json").write_text(json.dumps({{"reward": 0.0, "normalized_score": 0.0}}) + "\\n")
-        print(json.dumps(metrics))
+        (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\\n")
+        (out_dir / "instance_details.json").write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\\n")
+        (out_dir / "review.json").write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\\n")
+        (out_dir / "reward.json").write_text(json.dumps({{"reward": 0.0, "normalized_score": 0.0}}, allow_nan=False) + "\\n")
+        print(json.dumps(metrics, allow_nan=False))
         return 0
 
     try:
@@ -430,10 +448,18 @@ def main() -> int:
             isolated=True,
             max_workers=1,
         )
-        all_integrity_ok = all(a.integrity_ok for a in res.attempts)
-        passed = passes_event(res, MIN_VALID_ATTEMPTS, PASS_POINTS_THRESHOLD)
+        if [a.seed for a in res.attempts] != eval_seeds:
+            raise ValueError("Attempt order differs from the requested schedule")
+        meta = get_event_class(EVENT_ID).META
+        if len({{derive_salted_seed(s, meta.nominal_seed) for s in eval_seeds}}) != len(eval_seeds):
+            raise ValueError("Evaluation seeds must be distinct after salting")
+        all_integrity_ok = all(a.integrity_ok and not a.integrity_errors for a in res.attempts)
+        diagnostics = qualification_metrics(res, meta)
+        passed = diagnostics["passed"]
         raw_val = res.best_raw_score if (res.valid_attempts > 0) else (0.0 if {m.higher_is_better!r} else None)
         metrics = {{
+            **criteria,
+            **diagnostics,
             "event_id": EVENT_ID,
             "eligible": True,
             "success": bool(passed),
@@ -451,9 +477,11 @@ def main() -> int:
             "total_attempts": int(res.total_attempts),
             "integrity_ok": bool(all_integrity_ok),
         }}
-        review = {{"metrics": metrics, "result": asdict(res)}}
+        metrics = sanitize_json(metrics)
+        review = {{"metrics": metrics, "result": event_result_dict(res)}}
     except Exception as exc:  # noqa: BLE001
         metrics = {{
+            **criteria,
             "event_id": EVENT_ID,
             "eligible": False,
             "success": False,
@@ -472,9 +500,9 @@ def main() -> int:
         }}
         review = {{"metrics": metrics}}
 
-    (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, default=str) + "\\n")
-    (out_dir / "instance_details.json").write_text(json.dumps(metrics, indent=2, default=str) + "\\n")
-    (out_dir / "review.json").write_text(json.dumps(review, indent=2, default=str) + "\\n")
+    (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, default=str, allow_nan=False) + "\\n")
+    (out_dir / "instance_details.json").write_text(json.dumps(metrics, indent=2, default=str, allow_nan=False) + "\\n")
+    (out_dir / "review.json").write_text(json.dumps(review, indent=2, default=str, allow_nan=False) + "\\n")
     (out_dir / "reward.json").write_text(
         json.dumps(
             {{
@@ -482,10 +510,11 @@ def main() -> int:
                 "normalized_score": float(metrics["normalized_score"]),
             }},
             indent=2,
+            allow_nan=False,
         )
         + "\\n"
     )
-    print(json.dumps(metrics, default=str))
+    print(json.dumps(metrics, default=str, allow_nan=False))
     return 0
 
 

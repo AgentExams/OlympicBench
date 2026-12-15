@@ -125,8 +125,8 @@ def test_rounding_does_not_grant_a_pass():
     from olympics.core.scoring import passes_event
 
     meta = make_event("sprint_100m").META
-    late = AttemptResult("sprint_100m", 0, True, 15.0001, "s", False)
-    rounded = aggregate_event_attempts(meta, "late", [late] * 5)
+    runs = [AttemptResult("sprint_100m", s, True, 15.0001, "s", False) for s in meta.eval_seeds]
+    rounded = aggregate_event_attempts(meta, "late", runs)
     assert rounded.normalized_score == 650 and not passes_event(rounded)
-    late.raw_score = 15
-    assert passes_event(aggregate_event_attempts(meta, "silver", [late] * 5))
+    runs[0].raw_score = 15
+    assert passes_event(aggregate_event_attempts(meta, "silver", runs))
