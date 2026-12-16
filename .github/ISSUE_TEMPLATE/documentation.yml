@@ -1,0 +1,21 @@
+name: Documentation feedback
+description: Flag a broken link, a confusing instruction, or an outdated example.
+labels: [documentation, "待开发"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL, file path, or topic
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What was unclear, missing, or incorrect?
+      description: Include the section or example you were reading.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction

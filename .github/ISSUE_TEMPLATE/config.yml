@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/AgentExams/OlympicBench/security/advisories/new
+    about: Report security problems and grading bypasses here to keep the details private.
   - name: Documentation
     url: https://olympicbench.com/docs/
     about: Getting started, writing a policy, scoring, Harbor packages and replays.
