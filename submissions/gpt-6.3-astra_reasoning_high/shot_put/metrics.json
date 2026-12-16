@@ -1,0 +1,18 @@
+{
+  "event_id": "shot_put",
+  "eligible": true,
+  "success": true,
+  "reward": 1.0,
+  "normalized_score": 878.44,
+  "mean_normalized_score": 869.86,
+  "std_normalized_score": 6.1,
+  "raw_score": 7.0184,
+  "mean_raw_score": 6.3491,
+  "std_raw_score": 0.4755,
+  "mean_cost_of_transport": 6.149,
+  "unit": "m",
+  "medal": "GOLD",
+  "valid_attempts": 5,
+  "total_attempts": 5,
+  "integrity_ok": true
+}

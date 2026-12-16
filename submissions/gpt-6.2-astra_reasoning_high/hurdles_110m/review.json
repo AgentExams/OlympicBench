@@ -1,0 +1,206 @@
+{
+  "metrics": {
+    "event_id": "hurdles_110m",
+    "eligible": true,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 21.32,
+    "mean_normalized_score": 11.77,
+    "std_normalized_score": 9.67,
+    "raw_score": null,
+    "mean_raw_score": null,
+    "std_raw_score": null,
+    "mean_cost_of_transport": null,
+    "unit": "s",
+    "medal": "NONE",
+    "valid_attempts": 0,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "hurdles_110m",
+    "policy_name": "Hurdler",
+    "attempts": [
+      {
+        "event_id": "hurdles_110m",
+        "seed": 0,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 1.8800000000000014,
+            "code": "FALL_DNF",
+            "message": "Non-foot body 'torso_link' contacted track surface at x=1.08m"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.5,
+          "race_time_s": null,
+          "final_x_m": 1.089,
+          "max_speed_mps": 1.696,
+          "hurdles_passed": 0,
+          "hurdles_cleared": 0,
+          "hurdles_knocked": 0,
+          "mechanical_work_j": 2610.35,
+          "cost_of_transport": 7.097,
+          "action_jitter_rms": 0.0949,
+          "max_rigid_penetration_mm": 18.08,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.8800000000000014,
+        "sim_steps": 94,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0514
+      },
+      {
+        "event_id": "hurdles_110m",
+        "seed": 101,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.183999999999981,
+            "code": "FALL_DNF",
+            "message": "Non-foot body 'torso_link' contacted track surface at x=1.34m"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.583,
+          "race_time_s": null,
+          "final_x_m": 1.34,
+          "max_speed_mps": 2.129,
+          "hurdles_passed": 0,
+          "hurdles_cleared": 0,
+          "hurdles_knocked": 0,
+          "mechanical_work_j": 2204.97,
+          "cost_of_transport": 4.802,
+          "action_jitter_rms": 0.0549,
+          "max_rigid_penetration_mm": 15.36,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.183999999999981,
+        "sim_steps": 110,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0609
+      },
+      {
+        "event_id": "hurdles_110m",
+        "seed": 202,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.183999999999981,
+            "code": "FALL_DNF",
+            "message": "Non-foot body 'torso_link' contacted track surface at x=1.22m"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.597,
+          "race_time_s": null,
+          "final_x_m": 1.22,
+          "max_speed_mps": 1.668,
+          "hurdles_passed": 0,
+          "hurdles_cleared": 0,
+          "hurdles_knocked": 0,
+          "mechanical_work_j": 2337.45,
+          "cost_of_transport": 5.439,
+          "action_jitter_rms": 0.0614,
+          "max_rigid_penetration_mm": 19.68,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.183999999999981,
+        "sim_steps": 110,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0558
+      },
+      {
+        "event_id": "hurdles_110m",
+        "seed": 303,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.3599999999999617,
+            "code": "FALL_DNF",
+            "message": "Non-foot body 'torso_link' contacted track surface at x=-0.02m"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.807,
+          "race_time_s": null,
+          "final_x_m": -0.004,
+          "max_speed_mps": 1.003,
+          "hurdles_passed": 0,
+          "hurdles_cleared": 0,
+          "hurdles_knocked": 0,
+          "mechanical_work_j": 1236.88,
+          "cost_of_transport": 7.332,
+          "action_jitter_rms": 0.0335,
+          "max_rigid_penetration_mm": 10.05,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.3599999999999617,
+        "sim_steps": 118,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hurdles_110m",
+        "seed": 404,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.6179999999999333,
+            "code": "LANE_FOUL",
+            "message": "Pelvis exited lane at x=0.40m, y=0.65m"
+          }
+        ],
+        "metrics": {
+          "gun_time_s": 0.703,
+          "race_time_s": null,
+          "final_x_m": 0.395,
+          "max_speed_mps": 1.137,
+          "hurdles_passed": 0,
+          "hurdles_cleared": 0,
+          "hurdles_knocked": 0,
+          "mechanical_work_j": 2127.56,
+          "cost_of_transport": 8.229,
+          "action_jitter_rms": 0.0469,
+          "max_rigid_penetration_mm": 21.85,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.6179999999999333,
+        "sim_steps": 131,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": Infinity,
+    "normalized_score": 21.32,
+    "medal": "NONE",
+    "valid_attempts": 0,
+    "total_attempts": 5,
+    "mean_raw_score": null,
+    "std_raw_score": null,
+    "mean_normalized_score": 11.77,
+    "std_normalized_score": 9.67,
+    "mean_cost_of_transport": null
+  }
+}

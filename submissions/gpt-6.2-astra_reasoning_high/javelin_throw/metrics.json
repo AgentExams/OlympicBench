@@ -1,0 +1,18 @@
+{
+  "event_id": "javelin_throw",
+  "eligible": true,
+  "success": false,
+  "reward": 0.0,
+  "normalized_score": 405.48,
+  "mean_normalized_score": 157.44,
+  "std_normalized_score": 192.97,
+  "raw_score": 1.6351,
+  "mean_raw_score": 1.581,
+  "std_raw_score": 0.0541,
+  "mean_cost_of_transport": 1.941,
+  "unit": "m",
+  "medal": "BRONZE",
+  "valid_attempts": 2,
+  "total_attempts": 5,
+  "integrity_ok": true
+}

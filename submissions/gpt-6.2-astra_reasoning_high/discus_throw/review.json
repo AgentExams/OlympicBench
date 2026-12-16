@@ -1,0 +1,210 @@
+{
+  "metrics": {
+    "event_id": "discus_throw",
+    "eligible": true,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 698.72,
+    "mean_normalized_score": 139.74,
+    "std_normalized_score": 279.49,
+    "raw_score": 7.3399,
+    "mean_raw_score": 7.3399,
+    "std_raw_score": 0.0,
+    "mean_cost_of_transport": 5.973,
+    "unit": "m",
+    "medal": "SILVER",
+    "valid_attempts": 1,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "discus_throw",
+    "policy_name": "discus_throw_submission",
+    "attempts": [
+      {
+        "event_id": "discus_throw",
+        "seed": 0,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.7820000000000014,
+            "code": "SECTOR_FOUL",
+            "message": "Discus landed outside 34.92-deg sector at (-1.35, 0.94)"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.9000000000000007,
+          "release_speed_mps": 4.451,
+          "release_spin_rad_s": 21.74,
+          "release_angle_deg": 51.63,
+          "max_discus_height_m": 1.587,
+          "impact_xy": [
+            -1.3540036578315813,
+            0.9410012986841909
+          ],
+          "mechanical_work_j": 1152.23,
+          "cost_of_transport": 5.954,
+          "action_jitter_rms": 0.1138,
+          "max_rigid_penetration_mm": 27.14,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.2339999999999756,
+        "sim_steps": 112,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "discus_throw",
+        "seed": 101,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.7840000000000014,
+            "code": "SECTOR_FOUL",
+            "message": "Discus landed outside 34.92-deg sector at (-1.44, 0.77)"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.9000000000000007,
+          "release_speed_mps": 4.458,
+          "release_spin_rad_s": 22.777,
+          "release_angle_deg": 51.59,
+          "max_discus_height_m": 1.596,
+          "impact_xy": [
+            -1.4429371524590637,
+            0.7709259340400296
+          ],
+          "mechanical_work_j": 1155.1,
+          "cost_of_transport": 5.917,
+          "action_jitter_rms": 0.1138,
+          "max_rigid_penetration_mm": 27.59,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.2359999999999753,
+        "sim_steps": 112,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "discus_throw",
+        "seed": 202,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 2.012,
+            "code": "SECTOR_FOUL",
+            "message": "Discus landed outside 34.92-deg sector at (-2.61, 1.62)"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.9000000000000007,
+          "release_speed_mps": 5.696,
+          "release_spin_rad_s": 25.369,
+          "release_angle_deg": 53.21,
+          "max_discus_height_m": 2.143,
+          "impact_xy": [
+            -2.6129411756554237,
+            1.6186092084683557
+          ],
+          "mechanical_work_j": 1154.21,
+          "cost_of_transport": 5.971,
+          "action_jitter_rms": 0.1081,
+          "max_rigid_penetration_mm": 31.07,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.4639999999999502,
+        "sim_steps": 124,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "discus_throw",
+        "seed": 303,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.7240000000000013,
+            "code": "SECTOR_FOUL",
+            "message": "Discus landed outside 34.92-deg sector at (-3.08, 1.05)"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.9000000000000007,
+          "release_speed_mps": 5.759,
+          "release_spin_rad_s": 28.698,
+          "release_angle_deg": 33.4,
+          "max_discus_height_m": 1.515,
+          "impact_xy": [
+            -3.0792333569176145,
+            1.0458700579836118
+          ],
+          "mechanical_work_j": 1102.99,
+          "cost_of_transport": 5.551,
+          "action_jitter_rms": 0.1153,
+          "max_rigid_penetration_mm": 26.64,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.175999999999982,
+        "sim_steps": 109,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "discus_throw",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 7.3399,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.8200000000000006,
+          "release_speed_mps": 8.392,
+          "release_spin_rad_s": 17.472,
+          "release_angle_deg": 29.46,
+          "max_discus_height_m": 1.647,
+          "impact_xy": [
+            8.100357483131777,
+            1.9845282342219868
+          ],
+          "mechanical_work_j": 1125.77,
+          "cost_of_transport": 5.973,
+          "action_jitter_rms": 0.1108,
+          "max_rigid_penetration_mm": 25.81,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.349999999999963,
+        "sim_steps": 118,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 7.3399,
+    "normalized_score": 698.72,
+    "medal": "SILVER",
+    "valid_attempts": 1,
+    "total_attempts": 5,
+    "mean_raw_score": 7.3399,
+    "std_raw_score": 0.0,
+    "mean_normalized_score": 139.74,
+    "std_normalized_score": 279.49,
+    "mean_cost_of_transport": 5.973
+  }
+}

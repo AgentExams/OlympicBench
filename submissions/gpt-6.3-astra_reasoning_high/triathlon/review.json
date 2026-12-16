@@ -1,0 +1,291 @@
+{
+  "metrics": {
+    "event_id": "triathlon",
+    "eligible": true,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 411.91,
+    "mean_normalized_score": 253.05,
+    "std_normalized_score": 135.86,
+    "raw_score": 34.5713,
+    "mean_raw_score": 34.5713,
+    "std_raw_score": 0.0,
+    "mean_cost_of_transport": 1.572,
+    "unit": "s",
+    "medal": "BRONZE",
+    "valid_attempts": 1,
+    "total_attempts": 5,
+    "integrity_ok": false
+  },
+  "result": {
+    "event_id": "triathlon",
+    "policy_name": "triathlon_sprint",
+    "attempts": [
+      {
+        "event_id": "triathlon",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 34.5713,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [],
+        "metrics": {
+          "finish_time_s": 34.5713,
+          "t1_time_s": 9.8149,
+          "t2_time_s": 15.2011,
+          "swim_split_s": 9.8149,
+          "bike_split_s": 5.3862,
+          "run_split_s": 19.3701,
+          "stage_reached": "RUN",
+          "max_x_m": 56.159,
+          "max_abs_y_m": 0.391,
+          "min_swim_z_m": 0.684,
+          "max_bike_speed_mps": 9.766,
+          "max_bike_roll_deg": 1.93,
+          "max_run_speed_mps": 1.081,
+          "pool_current": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_base": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mechanical_work_j": 29354.8,
+          "cost_of_transport": 1.572,
+          "action_jitter_rms": 0.0766,
+          "max_rigid_penetration_mm": 8.85,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 34.82199999999659,
+        "sim_steps": 1742,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 1.0
+      },
+      {
+        "event_id": "triathlon",
+        "seed": 101,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 18.524000000000612,
+            "code": "RUN_FALL_DNF",
+            "message": "Fell during run leg (torso_z=0.360m < 0.36m)"
+          }
+        ],
+        "metrics": {
+          "finish_time_s": null,
+          "t1_time_s": 9.5926,
+          "t2_time_s": 14.8218,
+          "swim_split_s": 9.5926,
+          "bike_split_s": 5.2292,
+          "run_split_s": null,
+          "stage_reached": "RUN",
+          "max_x_m": 46.115,
+          "max_abs_y_m": 0.644,
+          "min_swim_z_m": 0.685,
+          "max_bike_speed_mps": 9.986,
+          "max_bike_roll_deg": 2.59,
+          "max_run_speed_mps": 1.435,
+          "pool_current": [
+            0.0285,
+            -0.02,
+            0.0
+          ],
+          "wind_base": [
+            0.636,
+            0.577,
+            0.0
+          ],
+          "mechanical_work_j": 26434.64,
+          "cost_of_transport": 1.729,
+          "action_jitter_rms": 0.1057,
+          "max_rigid_penetration_mm": 31.75,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 18.776000000000472,
+        "sim_steps": 939,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.8192
+      },
+      {
+        "event_id": "triathlon",
+        "seed": 202,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 19.927999999999834,
+            "code": "RUN_FALL_DNF",
+            "message": "Fell during run leg (torso_z=0.357m < 0.36m)"
+          }
+        ],
+        "metrics": {
+          "finish_time_s": null,
+          "t1_time_s": 9.2863,
+          "t2_time_s": 14.9395,
+          "swim_split_s": 9.2863,
+          "bike_split_s": 5.6532,
+          "run_split_s": null,
+          "stage_reached": "RUN",
+          "max_x_m": 46.443,
+          "max_abs_y_m": 0.981,
+          "min_swim_z_m": 0.697,
+          "max_bike_speed_mps": 9.291,
+          "max_bike_roll_deg": 3.22,
+          "max_run_speed_mps": 1.701,
+          "pool_current": [
+            0.0647,
+            0.0152,
+            0.0
+          ],
+          "wind_base": [
+            -1.255,
+            -0.957,
+            0.0
+          ],
+          "mechanical_work_j": 28247.35,
+          "cost_of_transport": 1.86,
+          "action_jitter_rms": 0.1065,
+          "max_rigid_penetration_mm": 52.29,
+          "integrity_warnings": [
+            "Elevated rigid ground penetration: 38.6 mm (> 35.0 mm) at t=20.078s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 20.179999999999694,
+        "sim_steps": 1009,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.8252
+      },
+      {
+        "event_id": "triathlon",
+        "seed": 303,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 28.43199999999512,
+            "code": "RUN_FALL_DNF",
+            "message": "Fell during run leg (torso_z=0.359m < 0.36m)"
+          }
+        ],
+        "metrics": {
+          "finish_time_s": null,
+          "t1_time_s": 9.3751,
+          "t2_time_s": 14.5001,
+          "swim_split_s": 9.3751,
+          "bike_split_s": 5.125,
+          "run_split_s": null,
+          "stage_reached": "RUN",
+          "max_x_m": 52.409,
+          "max_abs_y_m": 0.568,
+          "min_swim_z_m": 0.692,
+          "max_bike_speed_mps": 10.27,
+          "max_bike_roll_deg": 2.51,
+          "max_run_speed_mps": 2.114,
+          "pool_current": [
+            0.0531,
+            -0.0062,
+            0.0
+          ],
+          "wind_base": [
+            1.714,
+            0.878,
+            0.0
+          ],
+          "mechanical_work_j": 32281.1,
+          "cost_of_transport": 1.852,
+          "action_jitter_rms": 0.089,
+          "max_rigid_penetration_mm": 75.38,
+          "integrity_warnings": [
+            "Elevated rigid ground penetration: 43.7 mm (> 35.0 mm) at t=28.540s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 28.54399999999506,
+        "sim_steps": 1428,
+        "integrity_ok": false,
+        "integrity_errors": [
+          "Rigid penetration exploit: 75.4 mm > 65.0 mm at t=28.544s"
+        ],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "triathlon",
+        "seed": 404,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 16.916000000001503,
+            "code": "RUN_FALL_DNF",
+            "message": "Fell during run leg (torso_z=0.356m < 0.36m)"
+          }
+        ],
+        "metrics": {
+          "finish_time_s": null,
+          "t1_time_s": 10.0264,
+          "t2_time_s": 15.4547,
+          "swim_split_s": 10.0264,
+          "bike_split_s": 5.4284,
+          "run_split_s": null,
+          "stage_reached": "RUN",
+          "max_x_m": 44.718,
+          "max_abs_y_m": 0.509,
+          "min_swim_z_m": 0.691,
+          "max_bike_speed_mps": 10.156,
+          "max_bike_roll_deg": 1.98,
+          "max_run_speed_mps": 1.425,
+          "pool_current": [
+            -0.0266,
+            0.0032,
+            0.0
+          ],
+          "wind_base": [
+            1.157,
+            -0.209,
+            0.0
+          ],
+          "mechanical_work_j": 25041.0,
+          "cost_of_transport": 1.692,
+          "action_jitter_rms": 0.1112,
+          "max_rigid_penetration_mm": 44.31,
+          "integrity_warnings": [
+            "Elevated rigid ground penetration: 36.0 mm (> 35.0 mm) at t=17.020s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 17.168000000001364,
+        "sim_steps": 859,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.7937
+      }
+    ],
+    "best_raw_score": 34.5713,
+    "normalized_score": 411.91,
+    "medal": "BRONZE",
+    "valid_attempts": 1,
+    "total_attempts": 5,
+    "mean_raw_score": 34.5713,
+    "std_raw_score": 0.0,
+    "mean_normalized_score": 253.05,
+    "std_normalized_score": 135.86,
+    "mean_cost_of_transport": 1.572
+  }
+}

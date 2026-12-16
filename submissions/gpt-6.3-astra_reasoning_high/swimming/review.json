@@ -1,0 +1,191 @@
+{
+  "metrics": {
+    "event_id": "swimming",
+    "eligible": true,
+    "success": true,
+    "reward": 1.0,
+    "normalized_score": 897.68,
+    "mean_normalized_score": 889.42,
+    "std_normalized_score": 9.82,
+    "raw_score": 15.256,
+    "mean_raw_score": 15.6448,
+    "std_raw_score": 0.4624,
+    "mean_cost_of_transport": 3.763,
+    "unit": "s",
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "swimming",
+    "policy_name": "swimming_submission",
+    "attempts": [
+      {
+        "event_id": "swimming",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 15.614,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [],
+        "metrics": {
+          "finish_time_s": 15.614,
+          "max_x_m": 25.077,
+          "avg_speed_mps": 1.55,
+          "max_abs_y_m": 0.345,
+          "min_body_z_m": 0.882,
+          "pool_current": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mechanical_work_j": 30087.03,
+          "cost_of_transport": 3.751,
+          "action_jitter_rms": 0.102,
+          "max_rigid_penetration_mm": 0.0,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 15.864000000001967,
+        "sim_steps": 794,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 1.0
+      },
+      {
+        "event_id": "swimming",
+        "seed": 101,
+        "valid": true,
+        "raw_score": 16.54,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [],
+        "metrics": {
+          "finish_time_s": 16.54,
+          "max_x_m": 25.082,
+          "avg_speed_mps": 1.463,
+          "max_abs_y_m": 0.316,
+          "min_body_z_m": 0.815,
+          "pool_current": [
+            -0.0784,
+            -0.0099,
+            0.0
+          ],
+          "mechanical_work_j": 31829.28,
+          "cost_of_transport": 3.969,
+          "action_jitter_rms": 0.102,
+          "max_rigid_penetration_mm": 0.0,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 16.792000000001572,
+        "sim_steps": 840,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 1.0
+      },
+      {
+        "event_id": "swimming",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 15.442,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [],
+        "metrics": {
+          "finish_time_s": 15.442,
+          "max_x_m": 25.081,
+          "avg_speed_mps": 1.567,
+          "max_abs_y_m": 0.331,
+          "min_body_z_m": 0.884,
+          "pool_current": [
+            0.0142,
+            0.0176,
+            0.0
+          ],
+          "mechanical_work_j": 29738.06,
+          "cost_of_transport": 3.713,
+          "action_jitter_rms": 0.102,
+          "max_rigid_penetration_mm": 0.0,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 15.69200000000191,
+        "sim_steps": 785,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 1.0
+      },
+      {
+        "event_id": "swimming",
+        "seed": 303,
+        "valid": true,
+        "raw_score": 15.256,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [],
+        "metrics": {
+          "finish_time_s": 15.256,
+          "max_x_m": 25.085,
+          "avg_speed_mps": 1.586,
+          "max_abs_y_m": 0.325,
+          "min_body_z_m": 0.82,
+          "pool_current": [
+            0.0521,
+            -0.029,
+            0.0
+          ],
+          "mechanical_work_j": 29431.51,
+          "cost_of_transport": 3.669,
+          "action_jitter_rms": 0.102,
+          "max_rigid_penetration_mm": 0.0,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 15.506000000001848,
+        "sim_steps": 776,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 1.0
+      },
+      {
+        "event_id": "swimming",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 15.372,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [],
+        "metrics": {
+          "finish_time_s": 15.372,
+          "max_x_m": 25.087,
+          "avg_speed_mps": 1.574,
+          "max_abs_y_m": 0.331,
+          "min_body_z_m": 0.86,
+          "pool_current": [
+            0.0265,
+            0.0054,
+            0.0
+          ],
+          "mechanical_work_j": 29672.59,
+          "cost_of_transport": 3.713,
+          "action_jitter_rms": 0.102,
+          "max_rigid_penetration_mm": 0.0,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 15.622000000001886,
+        "sim_steps": 782,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 1.0
+      }
+    ],
+    "best_raw_score": 15.256,
+    "normalized_score": 897.68,
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "mean_raw_score": 15.6448,
+    "std_raw_score": 0.4624,
+    "mean_normalized_score": 889.42,
+    "std_normalized_score": 9.82,
+    "mean_cost_of_transport": 3.763
+  }
+}

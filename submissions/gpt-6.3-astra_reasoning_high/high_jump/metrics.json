@@ -1,0 +1,18 @@
+{
+  "event_id": "high_jump",
+  "eligible": true,
+  "success": true,
+  "reward": 1.0,
+  "normalized_score": 917.43,
+  "mean_normalized_score": 906.07,
+  "std_normalized_score": 10.64,
+  "raw_score": 1.2466,
+  "mean_raw_score": 1.1815,
+  "std_raw_score": 0.061,
+  "mean_cost_of_transport": 4.233,
+  "unit": "m",
+  "medal": "GOLD",
+  "valid_attempts": 5,
+  "total_attempts": 5,
+  "integrity_ok": true
+}

@@ -1,0 +1,18 @@
+{
+  "event_id": "triathlon",
+  "eligible": true,
+  "success": false,
+  "reward": 0.0,
+  "normalized_score": 411.91,
+  "mean_normalized_score": 253.05,
+  "std_normalized_score": 135.86,
+  "raw_score": 34.5713,
+  "mean_raw_score": 34.5713,
+  "std_raw_score": 0.0,
+  "mean_cost_of_transport": 1.572,
+  "unit": "s",
+  "medal": "BRONZE",
+  "valid_attempts": 1,
+  "total_attempts": 5,
+  "integrity_ok": false
+}
