@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import shutil
 import stat
 import sys
 from pathlib import Path
@@ -53,6 +54,8 @@ def _render_task_toml(
     m = cls.META
     slug = _slug(m.event_id)
     unit_dir = "max" if m.higher_is_better else "min"
+    bundled = (REPO_ROOT / "src/olympics/events" / m.event_id / "harbor/Dockerfile").is_file()
+    offline = "allow_internet = false\n" if bundled else ""
     env_img_line = f'docker_image = "{docker_image}"\n' if docker_image else ""
     env_net_line = 'network_mode = "no-network"\n' if docker_image else ""
     agent_net_line = 'network_mode = "no-network"\n' if docker_image else ""
@@ -106,7 +109,7 @@ rank = [
 timeout_sec = {float(agent_timeout_sec):.1f}
 {agent_net_line}
 [environment]
-{env_img_line}build_timeout_sec = 600.0
+{offline}{env_img_line}build_timeout_sec = 600.0
 cpus = 2
 memory_mb = 4096
 storage_mb = 10240
@@ -490,10 +493,25 @@ def export_event(
     (task_dir / "instruction.md").write_text(_render_instruction_en(cls, event_dir), encoding="utf-8")
     (task_dir / "instruction.zh.md").write_text(_render_instruction_zh(cls, event_dir), encoding="utf-8")
 
-    (task_dir / "environment" / "Dockerfile").write_text(_render_dockerfile(), encoding="utf-8")
-    (task_dir / "environment" / "docker-compose.yaml").write_text(_render_compose(), encoding="utf-8")
-    (task_dir / "environment" / "public_eval.py").write_text(_render_public_eval(event_id), encoding="utf-8")
-    (task_dir / "environment" / "starter_policy.py").write_text(_render_starter_policy(event_id), encoding="utf-8")
+    env = task_dir / "environment"
+    (env / "docker-compose.yaml").write_text(_render_compose(), encoding="utf-8")
+    (env / "public_eval.py").write_text(_render_public_eval(event_id), encoding="utf-8")
+    templates = event_dir / "harbor"
+    if (templates / "Dockerfile").is_file():
+        # A new event may not exist on the upstream default branch yet. Bundle
+        # only its public modules, never the baselines or verifier.
+        shutil.copyfile(templates / "Dockerfile", env / "Dockerfile")
+        shutil.copyfile(templates / "starter_policy.py", env / "starter_policy.py")
+        package = env / event_id
+        package.mkdir(exist_ok=True)
+        for source in event_dir.glob("*.py"):
+            text = source.read_text(encoding="utf-8")
+            if source.name == "event.py":
+                text = text.replace(repr(cls.META.eval_seeds), repr((cls.META.nominal_seed,)))
+            (package / source.name).write_text(text, encoding="utf-8")
+    else:
+        (env / "Dockerfile").write_text(_render_dockerfile(), encoding="utf-8")
+        (env / "starter_policy.py").write_text(_render_starter_policy(event_id), encoding="utf-8")
 
     solve_sh = task_dir / "solution" / "solve.sh"
     solve_sh.write_text(_render_solve_sh(), encoding="utf-8")

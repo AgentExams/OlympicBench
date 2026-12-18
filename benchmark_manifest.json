@@ -1,18 +1,18 @@
 {
   "benchmark": "olympicbench",
   "version": "1.3.0",
-  "generated_at_utc": "2026-12-07T15:23:18.549284+00:00",
+  "generated_at_utc": "2026-12-18T09:40:29.459084+00:00",
   "humanoid_model": "assets/menagerie/unitree_g1/g1_with_hands.xml",
   "menagerie_commit": "526cc497b73413ecd990200b926be9357c6e6b26",
-  "core_sha256": "163a4188b5109c90f5312871ef29be23f8eadd1e79253fea872fc8ca110d72b0",
+  "core_sha256": "8239a99feda59495dd70cf9b0739c0618fcba5003c7d70a6c72528e9ac2e2c96",
   "sdk_sha256": "e229ccfddac3601d66765e27ceb26b2e9312c340f425b4ee808ee2e976c6dcc0",
   "assets_sha256": "0d5c91433e0eccb76e7e62a463240fd773edee8968ba99436ea3f40a988daa0b",
-  "event_count": 19,
+  "event_count": 20,
   "totals": {
     "all": {
-      "null": 0.0,
-      "naive": 9616.49,
-      "reference": 17067.39
+      "null": 0.42,
+      "naive": 10255.96,
+      "reference": 17922.43
     },
     "decathlon": {
       "null": 0.0,
@@ -172,6 +172,44 @@
       "course_equiv_human_wr": 86.74,
       "course_equiv_note": "Direct distance comparison (G1 throws 1.10 kg / 0.65 m chain scaled hammer)",
       "scaled_course_label": ""
+    },
+    "relay_4x100m": {
+      "event_id": "relay_4x100m",
+      "official_event_name": "4x100 Metres Relay",
+      "governing_body": "World Athletics",
+      "unit": "s",
+      "higher_is_better": false,
+      "mens_wr": {
+        "value": 36.84,
+        "display": "36.84 s",
+        "athlete": "Jamaica",
+        "year": 2012,
+        "venue": "London"
+      },
+      "mens_or": {
+        "value": 36.84,
+        "display": "36.84 s",
+        "athlete": "Jamaica",
+        "year": 2012,
+        "venue": "London Olympics"
+      },
+      "womens_wr": {
+        "value": 40.82,
+        "display": "40.82 s",
+        "athlete": "United States",
+        "year": 2012,
+        "venue": "London"
+      },
+      "paris_2024_mens_gold": {
+        "value": 37.5,
+        "display": "37.50 s",
+        "athlete": "Canada",
+        "year": 2024,
+        "venue": "Paris Olympics"
+      },
+      "course_equiv_human_wr": 1.41834,
+      "course_equiv_note": "Mean relay speed mapped to 15.4 m (36.84 x 15.4 / 400). No start adjustment.",
+      "scaled_course_label": "4x100 m relay (15.4 m middle-leg drill)"
     },
     "sprint_100m": {
       "event_id": "sprint_100m",
@@ -1615,6 +1653,73 @@
         "total": 5
       },
       "code_sha256": "00168f401b019afeb56023d4048cf7445a825ef47e9a0f0b4defc7c6d499db97"
+    },
+    "relay_4x100m": {
+      "event_id": "relay_4x100m",
+      "name": "4x100m Relay - Flying Exchanges",
+      "category": "track",
+      "unit": "s",
+      "higher_is_better": false,
+      "bronze": 15.0,
+      "silver": 9.0,
+      "gold": 7.6,
+      "wr": 1.41834,
+      "eval_seeds": [
+        0,
+        101,
+        202,
+        303,
+        404
+      ],
+      "human_comparison": {
+        "known": true,
+        "scaled_course_label": "4x100 m relay (15.4 m middle-leg drill)",
+        "human_wr_display": "36.84 s",
+        "human_wr_athlete": "Jamaica",
+        "human_or_display": "36.84 s",
+        "paris_2024_gold": "37.50 s",
+        "course_equiv_wr": 1.41834,
+        "pct_of_human_wr": 19.2,
+        "stature_scaled_pct": 22.7,
+        "beats_human_course_wr": false
+      },
+      "null": {
+        "best": 0.0,
+        "mean_raw": null,
+        "std_raw": null,
+        "pts": 0.42,
+        "mean_pts": 0.39,
+        "std_pts": 0.02,
+        "mean_cot": null,
+        "medal": "NONE",
+        "valid": 0,
+        "total": 5
+      },
+      "naive": {
+        "best": 9.252679899617066,
+        "mean_raw": 9.4276,
+        "std_raw": 0.1239,
+        "pts": 639.47,
+        "mean_pts": 404.68,
+        "std_pts": 279.48,
+        "mean_cot": 2.015,
+        "medal": "BRONZE",
+        "valid": 3,
+        "total": 5
+      },
+      "reference": {
+        "best": 7.392320902674012,
+        "mean_raw": 7.4451,
+        "std_raw": 0.0469,
+        "pts": 855.04,
+        "mean_pts": 853.76,
+        "std_pts": 1.14,
+        "mean_cot": 1.791,
+        "medal": "GOLD",
+        "valid": 5,
+        "total": 5
+      },
+      "code_sha256": "de957331a49d4187eee5edec6ded09ba38f1da2298dd0eff701428ae56bbae28"
     },
     "shooting_pistol": {
       "event_id": "shooting_pistol",

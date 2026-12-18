@@ -16,6 +16,7 @@ from .fk_reference import forward_kinematics, quat_angle
 
 EXPECTED_EQUIPMENT: dict[str, set[str]] = {
     "sprint_100m": set(),
+    "relay_4x100m": {"donor", "receiver", "baton"},
     "long_jump": set(),
     "race_walk": set(),
     "swimming": set(),
@@ -51,7 +52,7 @@ def _model(event_id: str) -> mujoco.MjModel:
 
 def test_expected_equipment_covers_all_events() -> None:
     assert set(EXPECTED_EQUIPMENT) == set(ALL_EVENTS)
-    assert len(ALL_EVENTS) == 19
+    assert len(ALL_EVENTS) == 20
 
 
 @pytest.mark.parametrize("event_id", ALL_EVENTS)
