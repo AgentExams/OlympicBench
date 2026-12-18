@@ -1,4 +1,4 @@
-"""Null baseline for relay: stands still at the start line (DNF / 0 pts)."""
+"""Null baseline for relay: holds a standing pose until the incoming partner leaves."""
 
 from __future__ import annotations
 

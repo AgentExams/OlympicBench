@@ -9,7 +9,8 @@ Mark vocabulary (``kind``): ``gun``, ``takeoff``, ``plant``, ``release``, ``land
 (measured distance, ``value`` == ``raw_score`` for a valid attempt), ``clearance`` (min body
 height over the bar plane, ``value`` == ``raw_score`` when valid), ``under_bar`` (the lowest
 crossing of the bar plane was below the bar), ``bar_knock``, ``landing``,
-``hurdle_pass``, ``hurdle_knock``, ``split`` (triathlon legs), ``finish`` (timed events,
+``hurdle_pass``, ``hurdle_knock``, ``split`` (triathlon legs and relay exchanges),
+``finish`` (timed events,
 ``value`` == ``raw_score`` when valid), ``foul`` (one per ``result.fouls`` entry, ``label`` =
 foul code), ``result`` (fallback for events without an adapter). ``t`` is simulation time on the
 frame timeline; ``pos`` is in the event's MuJoCo world frame.
@@ -192,6 +193,22 @@ def _sprint_100m(ctx: AnnotationContext) -> None:
         lane_foul_limit=mod.LANE_FOUL_LIMIT,
         track_friction=float(ev.track_friction),
     )
+
+
+def _relay_4x100m(ctx: AnnotationContext) -> None:
+    ev, mod = ctx.event, ctx.module
+    _gun(ctx, ev.go)
+    for label, exchange in zip(("Receive", "Pass"), ev.exchanges, strict=False):
+        t = exchange["t"]
+        pos = ctx.kin.site_at("left_palm", t)
+        pos[0] = exchange["x"]
+        ctx.mark(t, "split", pos=pos, value=t - ev.go, label=label)
+    if ev.call is not None:
+        ctx.mark(ev.call, "split", value=ev.call - ev.go, label="Call")
+    if ev.finish is not None and ctx.result.valid:
+        y = ctx.kin.body_at("torso_link", ev.finish)[1]
+        _finish(ctx, ev.finish, ctx.result.raw_score, [mod.FINISH, y, 0.0])
+    ctx.physics.update(finish_x=mod.FINISH, exchange_zones=mod.ZONES, dwell_s=mod.DWELL)
 
 
 def _hurdles_110m(ctx: AnnotationContext) -> None:
@@ -656,6 +673,7 @@ def _shooting_pistol(ctx: AnnotationContext) -> None:
 
 ADAPTERS: dict[str, Adapter] = {
     "sprint_100m": _sprint_100m,
+    "relay_4x100m": _relay_4x100m,
     "hurdles_110m": _hurdles_110m,
     "race_walk": _race_walk,
     "long_jump": _long_jump,

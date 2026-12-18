@@ -1,7 +1,7 @@
 {
   "benchmark": "olympicbench",
   "version": "1.3.0",
-  "generated_at_utc": "2026-12-18T09:34:05.133880+00:00",
+  "generated_at_utc": "2026-12-18T09:40:29.459084+00:00",
   "humanoid_model": "assets/menagerie/unitree_g1/g1_with_hands.xml",
   "menagerie_commit": "526cc497b73413ecd990200b926be9357c6e6b26",
   "core_sha256": "8239a99feda59495dd70cf9b0739c0618fcba5003c7d70a6c72528e9ac2e2c96",
@@ -1719,7 +1719,7 @@
         "valid": 5,
         "total": 5
       },
-      "code_sha256": "2e8b9f81f58540a4d953ecad71044c1a6aef46fde57d8a063ef70665fbc14ea7"
+      "code_sha256": "de957331a49d4187eee5edec6ded09ba38f1da2298dd0eff701428ae56bbae28"
     },
     "shooting_pistol": {
       "event_id": "shooting_pistol",

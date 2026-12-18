@@ -13,6 +13,7 @@ from .conftest import ALL_EVENTS, record_baseline
 
 TIMED = {
     "sprint_100m",
+    "relay_4x100m",
     "hurdles_110m",
     "race_walk",
     "swimming",
@@ -24,7 +25,12 @@ CIRCLE_THROWS = {"discus_throw": 1.00, "hammer_throw": 0.85, "shot_put": 0.85}
 DISTANCE = {"long_jump", "javelin_throw", "ski_jumping", "golf_drive", *CIRCLE_THROWS}
 HEIGHT = {"high_jump", "pole_vault"}
 POINTS = {"freestyle_skiing", "curling", "shooting_pistol"}
-GUN_ATTR = {"sprint_100m": "go_time", "hurdles_110m": "gun_time", "race_walk": "gun_time"}
+GUN_ATTR = {
+    "sprint_100m": "go_time",
+    "relay_4x100m": "go",
+    "hurdles_110m": "gun_time",
+    "race_walk": "gun_time",
+}
 
 
 def _ann(event_id: str, kind: str = "reference", seed: int = 0) -> tuple[dict, object]:
@@ -183,3 +189,19 @@ def test_crossing_below_bar_is_not_a_clearance() -> None:
     assert under["value"] < ann["physics"]["bar_height"]
     assert under["value"] == round(rec.result.metrics["clearance_height_m"], 4)
     assert _marks(ann, "bar_knock")[0]["t"] == pytest.approx(rec.event.bar_knock_time)
+
+
+def test_relay_marks_and_moving_equipment() -> None:
+    ann, rec = _ann("relay_4x100m")
+    assert [m["kind"] for m in ann["marks"]] == ["gun", "split", "split", "split", "finish"]
+    splits = _marks(ann, "split")
+    assert [m["label"] for m in splits] == ["Receive", "Call", "Pass"]
+    assert splits[1]["t"] == rec.event.call
+    for mark, exchange in zip((splits[0], splits[2]), rec.event.exchanges, strict=True):
+        assert mark["t"] == exchange["t"]
+        assert mark["pos"][0] == exchange["x"]
+    for name in ("donor", "receiver", "baton"):
+        positions = rec.frames[:, rec.event.visual_xyz[name]]
+        assert positions[-1, 0] > positions[0, 0] + 1.0
+    missed, _ = _ann("relay_4x100m", "null")
+    assert not _marks(missed, "split") and not _marks(missed, "finish")

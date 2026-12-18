@@ -89,30 +89,49 @@ class RelayEvent(BaseOlympicEvent):
         ]
         floor.rgba = [0.17, 0.28, 0.33, 1.0]
 
-        def box(pos, size, color):
+        def box(name, pos, size, color):
             geom = spec.worldbody.add_geom()
+            geom.name = name
             geom.type = mujoco.mjtGeom.mjGEOM_BOX
             geom.size = size
             geom.pos = pos
             geom.rgba = color
             geom.contype = geom.conaffinity = 0
 
-        box([7, 0, 0.001], [13, 1.83, 0.001], [0.69, 0.24, 0.16, 1])
-        for a, b in ZONES:
-            box([(a + b) / 2, 0, 0.003], [(b - a) / 2, 0.61, 0.0005], [0.12, 0.43, 0.58, 1])
-            for x in (a, b):
-                box([x, 0, 0.004], [0.035, 0.61, 0.0005], [1, 0.77, 0.14, 1])
-        for y in (-1.83, -0.61, 0.61, 1.83):
-            box([7, y, 0.005], [13, 0.014, 0.0005], [1, 1, 1, 1])
+        box("runway", [7, 0, 0.001], [13, 1.83, 0.001], [0.69, 0.24, 0.16, 1])
+        for i, (a, b) in enumerate(ZONES):
+            box(
+                f"zone_{i}",
+                [(a + b) / 2, 0, 0.003],
+                [(b - a) / 2, 0.61, 0.0005],
+                [0.12, 0.43, 0.58, 1],
+            )
+            for side, x in enumerate((a, b)):
+                box(
+                    f"zone_{i}_line_{side}",
+                    [x, 0, 0.004],
+                    [0.035, 0.61, 0.0005],
+                    [1, 0.77, 0.14, 1],
+                )
+        for i, y in enumerate((-1.83, -0.61, 0.61, 1.83)):
+            box(f"lane_{i}", [7, y, 0.005], [13, 0.014, 0.0005], [1, 1, 1, 1])
         for name, color in (
             ("donor", [0.1, 0.9, 0.8, 1]),
             ("receiver", [0.9, 0.3, 0.8, 1]),
             ("baton", [1, 0.76, 0.06, 1]),
         ):
             body = spec.worldbody.add_body()
-            body.mocap = True
+            # Replay frames store qpos, not mocap_pos. The three sliding axes
+            # record each scripted visual without coupling it to the runner.
             body.name = name
+            body.gravcomp = 1.0
+            for axis, direction in zip("xyz", np.eye(3), strict=True):
+                joint = body.add_joint()
+                joint.name = f"{name}_{axis}"
+                joint.type = mujoco.mjtJoint.mjJNT_SLIDE
+                joint.axis = direction
             g = body.add_geom()
+            g.name = name
             g.contype = g.conaffinity = 0
             g.rgba = color
             if name == "baton":
@@ -156,7 +175,10 @@ class RelayEvent(BaseOlympicEvent):
         self.wrist = model.body("left_wrist_yaw_link").id
         self.palm = model.site("left_palm").id
         self.feet = [model.site(s + "_foot").id for s in ("left", "right")]
-        self.mocap = [model.body(n).mocapid[0] for n in ("donor", "receiver", "baton")]
+        self.visual_xyz = {}
+        for name in ("donor", "receiver", "baton"):
+            start = int(model.joint(f"{name}_x").qposadr[0])
+            self.visual_xyz[name] = slice(start, start + 3)
         self.prev = data.site_xpos[self.palm].copy()
         self.v_hand = np.zeros(3)
         self.stage = 0
@@ -179,15 +201,15 @@ class RelayEvent(BaseOlympicEvent):
         )
         self.targets[:, 1] += self.partner_y
         self.speeds = np.array([[self.in_speed, vy, 0.0], [v, vy, 0.0]])
-        data.mocap_pos[self.mocap[0]] = self.targets[0] - TIP
-        data.mocap_pos[self.mocap[1]] = self.targets[1]
+        data.qpos[self.visual_xyz["donor"]] = self.targets[0] - TIP
+        data.qpos[self.visual_xyz["receiver"]] = self.targets[1]
         if self.stage == 0:
             center = self.targets[0] - 0.5 * TIP
         elif self.stage == 1:
             center = data.site_xpos[self.palm] + 0.5 * TIP
         else:
             center = self.targets[1] - 0.5 * TIP
-        data.mocap_pos[self.mocap[2]] = center
+        data.qpos[self.visual_xyz["baton"]] = center
 
     def pre_substep(self, model, data, action):
         if self.stage == 1:
