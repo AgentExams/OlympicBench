@@ -1,7 +1,8 @@
 # OlympicBench — Scoring & Calibration Report (v1.3.0)
 
-Generated: `2026-12-07 14:00:28Z`  
-Total registered events: **19** (Unitree G1 43-DoF full-body humanoid, 5 seeds per event, v1.3.0 integrity guard, Cost of Transport (CoT) metric and DNF partial-progress scoring).
+The 19 published rows retain their v1.3.0 marks. The local relay candidate was evaluated on 2026-12-18 with MuJoCo 4.2.0.
+
+Total registered events: **20** (Unitree G1 43-DoF full-body humanoid, 5 seeds per event, v1.3.0 integrity guard, Cost of Transport (CoT) metric and DNF partial-progress scoring).
 
 ## Per-Event 3-Tier Baseline Results vs. Certified Human Records
 
@@ -20,6 +21,7 @@ Total registered events: **19** (Unitree G1 43-DoF full-body humanoid, 5 seeds p
 | `long_jump` *Long Jump* | jumping | m | 0.00m (0) | 0.83m (503, BRONZE, 5/5) | **2.04m** (**927**, GOLD, 5/5, μ=1.84±0.15m, CoT=2.71) | 8.95 m *(OR: 8.90 m)* | 22.8% / 31.9% |
 | `pole_vault` *Pole Vault* | jumping | m | 0.00m (0) | 0.83m (594, BRONZE, 4/5) | **1.06m** (**892**, GOLD, 4/5, μ=0.99±0.07m, CoT=3.89) | 6.31 m *(OR: 6.25 m)* | 16.7% / 23.5% |
 | `race_walk` *Race Walk (20m G1-scaled)* | track | s | 0.00s (0) | 23.21s (540, BRONZE, 5/5) | **17.41s** (**875**, GOLD, 5/5, μ=17.48±0.10s, CoT=1.81) | 1:16:10 (4.38 m/s) *(OR: 1:18:46 (4.23 m/s))* | 26.2% / 31.1% |
+| `relay_4x100m` *4x100 m relay (15.4 m middle-leg drill)* | track | s | 0.00s (0) | 9.25s (639, BRONZE, 3/5) | **7.39s** (**855**, GOLD, 5/5, μ=7.45±0.05s, CoT=1.79) | 36.84 s *(OR: 36.84 s)* | 19.2% / 22.7% |
 | `shooting_pistol` *10m Air Pistol (5-shot ISSF decimal series)* | precision | pts | 0.00pts (0) | 26.00pts (471, BRONZE, 5/5) | **51.20pts** (**950**, GOLD, 5/5, μ=50.66±0.45pts, CoT=0.30) | 246.5 pts (24-shot final) *(OR: 244.8 pts (24-shot final))* | 99.7% / 139.7% |
 | `shot_put` *Shot Put (Men 7.26 kg / Women 4 kg)* | throwing | m | 0.00m (0) | 1.82m (453, BRONZE, 5/5) | **4.83m** (**850**, GOLD, 4/5, μ=3.37±0.86m, CoT=7.60) | 23.56 m *(OR: 23.30 m)* | 20.5% / 28.7% |
 | `ski_jumping` *Ski Jumping (HS26.5 / K20.5 G1-scaled)* | winter | m | 0.00m (0) | 10.77m (495, BRONZE, 5/5) | **22.32m** (**896**, GOLD, 4/5, μ=21.90±0.52m, CoT=0.11) | 253.5 m (Ski Flying) *(OR: 142.0 m (Large Hill))* | 84.2% / 118.1% |
@@ -34,12 +36,12 @@ Total registered events: **19** (Unitree G1 43-DoF full-body humanoid, 5 seeds p
 
 ## Aggregate All-Around & Decathlon Totals
 
-| Tier | 10-Event Athletics Decathlon Pts | 19-Event Full Olympics All-Around Pts |
+| Tier | 10-Event Athletics Decathlon Pts | 20-Event Local All-Around Pts |
 | :--- | :---: | :---: |
-| `NullPolicy` | 0.0 | 0.0 |
-| `NaivePolicy` | 5094.3 | 9616.5 |
-| `ReferencePolicy` | **8915.6** | **17067.4** |
+| `NullPolicy` | 0.0 | 0.4 |
+| `NaivePolicy` | 5094.3 | 10256.0 |
+| `ReferencePolicy` | **8915.6** | **17922.4** |
 
-The 10-event Athletics Decathlon sums the four throws, the three track events and the three jumps; the All-Around sums all 19 events.
+The Decathlon keeps its original ten events. The local All-Around includes the relay. The published dataset keeps its original 19 events.
 
 Regenerate this report with `PYTHONPATH=src .venv/bin/python scripts/build_report.py` (`--skip-videos` skips MP4 rendering).
