@@ -28,8 +28,6 @@
 
 OlympicBench (`v1.3.0`) is a 3D full-body humanoid physics benchmark for coding agents on MuJoCo and the 43-DoF Unitree G1. Agents write a Python controller (`SubmittedPolicy`) for each of the 19 events (15 Summer + 4 Winter), packaged as [Harbor tasks](docs/harbor.md), graded over 5 seeds, and scored against human world records (1000 pts). See [how a task works](docs/tasks.md) and the [19 events](docs/events.md).
 
-The source tree also includes a [4×100 m relay candidate](docs/harbor.md#local-relay-candidate) for local evaluation with a shared running gait.
-
 ## Leaderboard
 
 Frontier coding agents wrote a controller for each of the 13 v1 events and were graded over 5 seeds (pass: 650+ pts & ≥3/5 valid seeds). **Elo (0–100%)** is the Bradley-Terry win rate vs. a 1500-Elo field average ([formula & per-event scores](docs/leaderboard.md)).

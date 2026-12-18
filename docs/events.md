@@ -1,6 +1,6 @@
 # Events
 
-The published v1.3.0 dataset has 19 events, 15 Summer and 4 Winter. Each card opens the event's page on [olympicbench.com/events](https://olympicbench.com/events/).
+OlympicBench has 19 events, 15 Summer and 4 Winter. Each card opens the event's page on [olympicbench.com/events](https://olympicbench.com/events/).
 
 <table>
 <tr>
@@ -34,12 +34,6 @@ The published v1.3.0 dataset has 19 events, 15 Summer and 4 Winter. Each card op
 </table>
 
 Courses are scaled to the 1.32 m G1 (for example, the sprint is 25 m and the hurdles race is 22 m over 5 hurdles). Every event has three calibrated baselines (`NullPolicy`, `NaivePolicy`, `ReferencePolicy`), a pytest suite (`tests/events/`), and an exported [Harbor task package](harbor.md) under `harbor_tasks/` with a SHA-256 fingerprint (published on Harbor Hub as [`olympicbench/OlympicBench`](https://hub.harborframework.com/orgs/olympicbench/datasets/OlympicBench)). The first 13 events (Throwing, Track, Jumping, and Aquatics/Cycling/Multisport) form the 13-event v1 scored [leaderboard](leaderboard.md) ([olympicbench.com/leaderboard](https://olympicbench.com/leaderboard/)).
-
-## 4×100 m relay candidate
-
-The source checkout also includes [a 15.4 m middle-leg drill](../src/olympics/events/relay_4x100m/instruction.md). Start from a public running gait, receive the baton, call an accelerating partner, pass and run through the line. The runner is a fully simulated G1. Scripted hand targets represent the two partners. The baton applies its weight and moment to the left wrist while held.
-
-The 1000-point anchor scales [Jamaica’s 36.84 s relay](https://www.worldathletics.org/competitions/olympic-games/thexxx-olympic-games-6999193/results/men/4x100-metres-relay/final/result) by distance (36.84 × 15.4 / 400 = 1.41834 s). This uses the team's mean speed and makes no adjustment for the standing start. [Run the local Harbor task](harbor.md#local-relay-candidate) to inspect the five-seed result. The published dataset and v1 leaderboard retain their original event lists.
 
 ## 19-event full Olympic program
 

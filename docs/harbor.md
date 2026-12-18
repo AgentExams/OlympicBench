@@ -21,16 +21,6 @@ harbor_tasks/
 - `OLYMPICS_EVAL_SEEDS` overrides the seed list, and `OLYMPICS_SEED_SALT` salts every non-nominal seed so held-out perturbations cannot be overfitted. The nominal seed `0` is shared by public debugging and grading.
 - `scripts/build_sealed_package.py --event <event> --out <dir>` builds the agent-visible copy of the `olympics` package for one event: `core`, `sdk` and that event without baselines or tests, with the held-out `eval_seeds` rewritten to `(0,)`, plus the G1 assets.
 
-## Local relay candidate
-
-Run the [4×100 m middle leg](../src/olympics/events/relay_4x100m/instruction.md) directly from the checkout.
-
-```bash
-harbor run -p harbor_tasks/olympics-relay-4x100m -a oracle
-```
-
-The build takes the SDK, core and G1 assets from the pinned 1.3.0 wheel. The exported task supplies the new event and public running gait. The runtime image contains no baseline controllers. To edit the task, change the files under `src/olympics/events/relay_4x100m/` and run `PYTHONPATH=src python scripts/export_harbor.py --event relay_4x100m` to refresh its fingerprint.
-
 ## Harbor registry
 
 The 19 tasks and the dataset are publicly published as [`olympicbench/OlympicBench`](https://hub.harborframework.com/orgs/olympicbench/datasets/OlympicBench) (no login required to download or run):
