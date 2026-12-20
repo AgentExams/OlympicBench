@@ -1,0 +1,18 @@
+{
+  "event_id": "long_jump",
+  "eligible": true,
+  "success": true,
+  "reward": 1.0,
+  "normalized_score": 801.76,
+  "mean_normalized_score": 785.18,
+  "std_normalized_score": 22.02,
+  "raw_score": 1.5294,
+  "mean_raw_score": 1.4879,
+  "std_raw_score": 0.0551,
+  "mean_cost_of_transport": 4.865,
+  "unit": "m",
+  "medal": "SILVER",
+  "valid_attempts": 5,
+  "total_attempts": 5,
+  "integrity_ok": true
+}

@@ -1,0 +1,18 @@
+{
+  "event_id": "pole_vault",
+  "eligible": true,
+  "success": true,
+  "reward": 1.0,
+  "normalized_score": 855.55,
+  "mean_normalized_score": 808.24,
+  "std_normalized_score": 39.06,
+  "raw_score": 1.0074,
+  "mean_raw_score": 0.976,
+  "std_raw_score": 0.0247,
+  "mean_cost_of_transport": 4.267,
+  "unit": "m",
+  "medal": "GOLD",
+  "valid_attempts": 5,
+  "total_attempts": 5,
+  "integrity_ok": true
+}

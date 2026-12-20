@@ -20,7 +20,7 @@ def rows():
 
 
 def test_v1_archive_inventory_and_discrepancies(rows):
-    assert len(archive.archived_marks()) == 13 * 5
+    assert len(archive.archived_marks()) == 13 * 7
     assert sum(row["frames"] for row in rows) == 30019
     assert Counter(row["finding"] for row in rows) == {
         "baseline": 38,
@@ -57,6 +57,11 @@ def test_saved_export_must_match_every_model_score_and_recording(rows):
         for item in index["entries"]
         if item["source"] == "agent_submission"
     }
+    # These entries were graded without publishing a replay.
+    agents.update({
+        "gpt-6.2-astra_reasoning_high": "GPT 6.2 Astra",
+        "gpt-6.3-astra_reasoning_high": "GPT 6.3 Astra",
+    })
     scores = archive.archived_marks()
     links = {
         (item["event"], item["agent_id"]): "/watch/replays/" + item["path"]
@@ -79,6 +84,12 @@ def test_saved_export_must_match_every_model_score_and_recording(rows):
         ],
     }
     archive.check_export(rows, export)
+    unrecorded = export["events"][0]["results"]["gpt-6.3-astra_reasoning_high"]
+    assert unrecorded == {"points": 218.8, "replay": None}
+    unrecorded["replay"] = "/watch/replays/unrelated.olyr"
+    with pytest.raises(ValueError, match="replay link mismatch"):
+        archive.check_export(rows, export)
+    unrecorded["replay"] = None
     sprint = export["events"][0]["results"]["gpt-6.1-sol_reasoning_high"]
     sprint["points"] = 591.61
     with pytest.raises(ValueError, match="points mismatch"):

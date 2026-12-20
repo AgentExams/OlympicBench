@@ -1,0 +1,208 @@
+{
+  "metrics": {
+    "event_id": "sprint_100m",
+    "eligible": true,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 218.75,
+    "mean_normalized_score": 57.21,
+    "std_normalized_score": 81.01,
+    "raw_score": 27.9812,
+    "mean_raw_score": 27.9812,
+    "std_raw_score": 0.0,
+    "mean_cost_of_transport": 1.423,
+    "unit": "s",
+    "medal": "PARTICIPANT",
+    "valid_attempts": 1,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "sprint_100m",
+    "policy_name": "Strider",
+    "attempts": [
+      {
+        "event_id": "sprint_100m",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 27.9812,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [],
+        "metrics": {
+          "go_time_s": 0.35,
+          "finish_time_s": 28.3312,
+          "sprint_time_s": 27.9812,
+          "avg_speed_mps": 0.893,
+          "max_speed_mps": 1.254,
+          "max_x_reached_m": 25.325,
+          "max_abs_lane_y_m": 0.127,
+          "track_friction": 1.05,
+          "mechanical_work_j": 12160.4,
+          "cost_of_transport": 1.423,
+          "action_jitter_rms": 0.0312,
+          "max_rigid_penetration_mm": 10.92,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 28.681999999994982,
+        "sim_steps": 1435,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 1.0
+      },
+      {
+        "event_id": "sprint_100m",
+        "seed": 101,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.065999999999994,
+            "code": "FALL_DNF",
+            "message": "Non-foot body 'torso_link' contacted track surface"
+          }
+        ],
+        "metrics": {
+          "go_time_s": 0.5249,
+          "finish_time_s": null,
+          "sprint_time_s": null,
+          "avg_speed_mps": 0.0,
+          "max_speed_mps": 1.333,
+          "max_x_reached_m": 0.882,
+          "max_abs_lane_y_m": 0.509,
+          "track_friction": 0.943,
+          "mechanical_work_j": 2466.56,
+          "cost_of_transport": 9.126,
+          "action_jitter_rms": 0.0967,
+          "max_rigid_penetration_mm": 36.39,
+          "integrity_warnings": [
+            "Elevated rigid ground penetration: 35.3 mm (> 35.0 mm) at t=1.764s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.065999999999994,
+        "sim_steps": 104,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0353
+      },
+      {
+        "event_id": "sprint_100m",
+        "seed": 202,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 2.7519999999999185,
+            "code": "FALL_DNF",
+            "message": "Non-foot body 'torso_link' contacted track surface"
+          }
+        ],
+        "metrics": {
+          "go_time_s": 0.3506,
+          "finish_time_s": null,
+          "sprint_time_s": null,
+          "avg_speed_mps": 0.0,
+          "max_speed_mps": 1.346,
+          "max_x_reached_m": 1.619,
+          "max_abs_lane_y_m": 0.407,
+          "track_friction": 0.948,
+          "mechanical_work_j": 2020.59,
+          "cost_of_transport": 3.801,
+          "action_jitter_rms": 0.0562,
+          "max_rigid_penetration_mm": 18.73,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.7519999999999185,
+        "sim_steps": 138,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0648
+      },
+      {
+        "event_id": "sprint_100m",
+        "seed": 303,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 3.00999999999989,
+            "code": "FALL_DNF",
+            "message": "Non-foot body 'torso_link' contacted track surface"
+          }
+        ],
+        "metrics": {
+          "go_time_s": 0.488,
+          "finish_time_s": null,
+          "sprint_time_s": null,
+          "avg_speed_mps": 0.0,
+          "max_speed_mps": 1.689,
+          "max_x_reached_m": 1.747,
+          "max_abs_lane_y_m": 0.47,
+          "track_friction": 1.068,
+          "mechanical_work_j": 2454.88,
+          "cost_of_transport": 4.215,
+          "action_jitter_rms": 0.0918,
+          "max_rigid_penetration_mm": 28.95,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.00999999999989,
+        "sim_steps": 151,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0699
+      },
+      {
+        "event_id": "sprint_100m",
+        "seed": 404,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 1.376000000000001,
+            "code": "FALL_DNF",
+            "message": "Torso fell to ground (z=0.379m < 0.38m)"
+          }
+        ],
+        "metrics": {
+          "go_time_s": 0.2548,
+          "finish_time_s": null,
+          "sprint_time_s": null,
+          "avg_speed_mps": 0.0,
+          "max_speed_mps": 1.111,
+          "max_x_reached_m": 0.558,
+          "max_abs_lane_y_m": 0.405,
+          "track_friction": 1.118,
+          "mechanical_work_j": 1568.27,
+          "cost_of_transport": 9.296,
+          "action_jitter_rms": 0.0731,
+          "max_rigid_penetration_mm": 10.9,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.376000000000001,
+        "sim_steps": 69,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0223
+      }
+    ],
+    "best_raw_score": 27.9812,
+    "normalized_score": 218.75,
+    "medal": "PARTICIPANT",
+    "valid_attempts": 1,
+    "total_attempts": 5,
+    "mean_raw_score": 27.9812,
+    "std_raw_score": 0.0,
+    "mean_normalized_score": 57.21,
+    "std_normalized_score": 81.01,
+    "mean_cost_of_transport": 1.423
+  }
+}

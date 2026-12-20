@@ -1,0 +1,286 @@
+{
+  "metrics": {
+    "event_id": "triathlon",
+    "eligible": true,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 281.12,
+    "mean_normalized_score": 278.07,
+    "std_normalized_score": 2.67,
+    "raw_score": null,
+    "mean_raw_score": null,
+    "std_raw_score": null,
+    "mean_cost_of_transport": null,
+    "unit": "s",
+    "medal": "NONE",
+    "valid_attempts": 0,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "triathlon",
+    "policy_name": "triathlon_sprint",
+    "attempts": [
+      {
+        "event_id": "triathlon",
+        "seed": 0,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 22.215999999998566,
+            "code": "RUN_FALL_DNF",
+            "message": "Fell during run leg (torso_z=0.358m < 0.36m)"
+          }
+        ],
+        "metrics": {
+          "finish_time_s": null,
+          "t1_time_s": 10.2245,
+          "t2_time_s": 15.0101,
+          "swim_split_s": 10.2245,
+          "bike_split_s": 4.7856,
+          "run_split_s": null,
+          "stage_reached": "RUN",
+          "max_x_m": 45.239,
+          "max_abs_y_m": 0.863,
+          "min_swim_z_m": 0.765,
+          "max_bike_speed_mps": 11.014,
+          "max_bike_roll_deg": 1.66,
+          "max_run_speed_mps": 1.382,
+          "pool_current": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_base": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mechanical_work_j": 26807.68,
+          "cost_of_transport": 1.787,
+          "action_jitter_rms": 0.0714,
+          "max_rigid_penetration_mm": 20.7,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 22.467999999998426,
+        "sim_steps": 1124,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.8032
+      },
+      {
+        "event_id": "triathlon",
+        "seed": 101,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 15.198000000001745,
+            "code": "RUN_FALL_DNF",
+            "message": "Fell during run leg (torso_z=0.359m < 0.36m)"
+          }
+        ],
+        "metrics": {
+          "finish_time_s": null,
+          "t1_time_s": 9.3098,
+          "t2_time_s": 13.9873,
+          "swim_split_s": 9.3098,
+          "bike_split_s": 4.6774,
+          "run_split_s": null,
+          "stage_reached": "RUN",
+          "max_x_m": 44.0,
+          "max_abs_y_m": 1.075,
+          "min_swim_z_m": 0.835,
+          "max_bike_speed_mps": 11.23,
+          "max_bike_roll_deg": 1.94,
+          "max_run_speed_mps": 0.306,
+          "pool_current": [
+            0.0285,
+            -0.02,
+            0.0
+          ],
+          "wind_base": [
+            0.636,
+            0.577,
+            0.0
+          ],
+          "mechanical_work_j": 22509.09,
+          "cost_of_transport": 1.563,
+          "action_jitter_rms": 0.0803,
+          "max_rigid_penetration_mm": 16.29,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 15.448000000001828,
+        "sim_steps": 773,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.7805
+      },
+      {
+        "event_id": "triathlon",
+        "seed": 202,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 18.464000000000645,
+            "code": "RUN_FALL_DNF",
+            "message": "Fell during run leg (torso_z=0.359m < 0.36m)"
+          }
+        ],
+        "metrics": {
+          "finish_time_s": null,
+          "t1_time_s": 9.7464,
+          "t2_time_s": 14.752,
+          "swim_split_s": 9.7464,
+          "bike_split_s": 5.0057,
+          "run_split_s": null,
+          "stage_reached": "RUN",
+          "max_x_m": 44.837,
+          "max_abs_y_m": 1.033,
+          "min_swim_z_m": 0.803,
+          "max_bike_speed_mps": 10.537,
+          "max_bike_roll_deg": 4.3,
+          "max_run_speed_mps": 1.638,
+          "pool_current": [
+            0.0647,
+            0.0152,
+            0.0
+          ],
+          "wind_base": [
+            -1.255,
+            -0.957,
+            0.0
+          ],
+          "mechanical_work_j": 24057.44,
+          "cost_of_transport": 1.619,
+          "action_jitter_rms": 0.0747,
+          "max_rigid_penetration_mm": 20.34,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 18.716000000000506,
+        "sim_steps": 936,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.7958
+      },
+      {
+        "event_id": "triathlon",
+        "seed": 303,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 20.353999999999598,
+            "code": "RUN_FALL_DNF",
+            "message": "Fell during run leg (torso_z=0.358m < 0.36m)"
+          }
+        ],
+        "metrics": {
+          "finish_time_s": null,
+          "t1_time_s": 9.2493,
+          "t2_time_s": 13.8308,
+          "swim_split_s": 9.2493,
+          "bike_split_s": 4.5815,
+          "run_split_s": null,
+          "stage_reached": "RUN",
+          "max_x_m": 44.994,
+          "max_abs_y_m": 1.414,
+          "min_swim_z_m": 0.836,
+          "max_bike_speed_mps": 11.514,
+          "max_bike_roll_deg": 1.74,
+          "max_run_speed_mps": 1.623,
+          "pool_current": [
+            0.0531,
+            -0.0062,
+            0.0
+          ],
+          "wind_base": [
+            1.714,
+            0.878,
+            0.0
+          ],
+          "mechanical_work_j": 24769.13,
+          "cost_of_transport": 1.66,
+          "action_jitter_rms": 0.0705,
+          "max_rigid_penetration_mm": 23.63,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 20.605999999999458,
+        "sim_steps": 1031,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.7987
+      },
+      {
+        "event_id": "triathlon",
+        "seed": 404,
+        "valid": false,
+        "raw_score": Infinity,
+        "unit": "s",
+        "higher_is_better": false,
+        "fouls": [
+          {
+            "time": 20.00999999999979,
+            "code": "RUN_FALL_DNF",
+            "message": "Fell during run leg (torso_z=0.359m < 0.36m)"
+          }
+        ],
+        "metrics": {
+          "finish_time_s": null,
+          "t1_time_s": 10.7256,
+          "t2_time_s": 15.5499,
+          "swim_split_s": 10.7256,
+          "bike_split_s": 4.8244,
+          "run_split_s": null,
+          "stage_reached": "RUN",
+          "max_x_m": 44.748,
+          "max_abs_y_m": 1.114,
+          "min_swim_z_m": 0.808,
+          "max_bike_speed_mps": 11.402,
+          "max_bike_roll_deg": 0.74,
+          "max_run_speed_mps": 1.548,
+          "pool_current": [
+            -0.0266,
+            0.0032,
+            0.0
+          ],
+          "wind_base": [
+            1.157,
+            -0.209,
+            0.0
+          ],
+          "mechanical_work_j": 25994.42,
+          "cost_of_transport": 1.752,
+          "action_jitter_rms": 0.0774,
+          "max_rigid_penetration_mm": 22.63,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 20.26199999999965,
+        "sim_steps": 1014,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.7942
+      }
+    ],
+    "best_raw_score": Infinity,
+    "normalized_score": 281.12,
+    "medal": "NONE",
+    "valid_attempts": 0,
+    "total_attempts": 5,
+    "mean_raw_score": null,
+    "std_raw_score": null,
+    "mean_normalized_score": 278.07,
+    "std_normalized_score": 2.67,
+    "mean_cost_of_transport": null
+  }
+}

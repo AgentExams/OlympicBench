@@ -1,0 +1,209 @@
+{
+  "metrics": {
+    "event_id": "javelin_throw",
+    "eligible": true,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 405.48,
+    "mean_normalized_score": 157.44,
+    "std_normalized_score": 192.97,
+    "raw_score": 1.6351,
+    "mean_raw_score": 1.581,
+    "std_raw_score": 0.0541,
+    "mean_cost_of_transport": 1.941,
+    "unit": "m",
+    "medal": "BRONZE",
+    "valid_attempts": 2,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "javelin_throw",
+    "policy_name": "javelin_throw_submission",
+    "attempts": [
+      {
+        "event_id": "javelin_throw",
+        "seed": 0,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.384000000000001,
+            "code": "SECTOR_FOUL",
+            "message": "Javelin landed outside 28.96-deg sector at (1.62, -0.55)"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.5800000000000004,
+          "release_speed_mps": 4.823,
+          "release_pitch_deg": -34.23,
+          "impact_pitch_deg": -50.78,
+          "max_javelin_height_m": 1.587,
+          "impact_xy": [
+            1.6231972906017798,
+            -0.5463109441968795
+          ],
+          "mechanical_work_j": 457.28,
+          "cost_of_transport": 1.888,
+          "action_jitter_rms": 0.1125,
+          "max_rigid_penetration_mm": 32.21,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.8340000000000014,
+        "sim_steps": 92,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 101,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.7020000000000013,
+            "code": "FLAT_LANDING_FOUL",
+            "message": "Javelin did not land tip-first/nose-down (pitch=23.7 deg, tip_z=0.629 m, tail_z=-0.013 m)"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.6200000000000004,
+          "release_speed_mps": 5.379,
+          "release_pitch_deg": -3.47,
+          "impact_pitch_deg": 23.66,
+          "max_javelin_height_m": 2.134,
+          "impact_xy": [
+            2.903085353672508,
+            -0.2537785438914171
+          ],
+          "mechanical_work_j": 503.28,
+          "cost_of_transport": 1.99,
+          "action_jitter_rms": 0.1038,
+          "max_rigid_penetration_mm": 26.56,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.1539999999999844,
+        "sim_steps": 108,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 1.5269,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.6200000000000004,
+          "release_speed_mps": 5.183,
+          "release_pitch_deg": -7.75,
+          "impact_pitch_deg": -46.63,
+          "max_javelin_height_m": 1.929,
+          "impact_xy": [
+            1.5268970394917112,
+            -0.22175230019490602
+          ],
+          "mechanical_work_j": 488.27,
+          "cost_of_transport": 1.938,
+          "action_jitter_rms": 0.1058,
+          "max_rigid_penetration_mm": 32.46,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.0639999999999943,
+        "sim_steps": 104,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 303,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.8900000000000015,
+            "code": "FLAT_LANDING_FOUL",
+            "message": "Javelin did not land tip-first/nose-down (pitch=25.8 deg, tip_z=0.687 m, tail_z=-0.009 m)"
+          },
+          {
+            "time": 1.8900000000000015,
+            "code": "SECTOR_FOUL",
+            "message": "Javelin landed outside 28.96-deg sector at (2.77, 1.25)"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.6200000000000004,
+          "release_speed_mps": 6.214,
+          "release_pitch_deg": 9.54,
+          "impact_pitch_deg": 25.78,
+          "max_javelin_height_m": 2.796,
+          "impact_xy": [
+            2.769956263302664,
+            1.248077032474437
+          ],
+          "mechanical_work_j": 519.77,
+          "cost_of_transport": 1.927,
+          "action_jitter_rms": 0.0993,
+          "max_rigid_penetration_mm": 32.64,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.3419999999999637,
+        "sim_steps": 118,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 1.6351,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.5800000000000004,
+          "release_speed_mps": 4.757,
+          "release_pitch_deg": -35.09,
+          "impact_pitch_deg": -44.83,
+          "max_javelin_height_m": 1.571,
+          "impact_xy": [
+            1.635144277256189,
+            -0.28939829548667095
+          ],
+          "mechanical_work_j": 458.19,
+          "cost_of_transport": 1.943,
+          "action_jitter_rms": 0.1125,
+          "max_rigid_penetration_mm": 31.88,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.8360000000000014,
+        "sim_steps": 92,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 1.6351,
+    "normalized_score": 405.48,
+    "medal": "BRONZE",
+    "valid_attempts": 2,
+    "total_attempts": 5,
+    "mean_raw_score": 1.581,
+    "std_raw_score": 0.0541,
+    "mean_normalized_score": 157.44,
+    "std_normalized_score": 192.97,
+    "mean_cost_of_transport": 1.941
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "metrics": {
+    "event_id": "pole_vault",
+    "eligible": true,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 864.32,
+    "mean_normalized_score": 172.86,
+    "std_normalized_score": 345.73,
+    "raw_score": 1.0191,
+    "mean_raw_score": 1.0191,
+    "std_raw_score": 0.0,
+    "mean_cost_of_transport": 4.315,
+    "unit": "m",
+    "medal": "GOLD",
+    "valid_attempts": 1,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "pole_vault",
+    "policy_name": "vault",
+    "attempts": [
+      {
+        "event_id": "pole_vault",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 1.0191,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "clearance_height_m": 1.0191,
+          "pole_planted": true,
+          "plant_time_s": 0.19,
+          "max_elastic_energy_j": 9.667,
+          "max_pole_bend_rad": 0.157,
+          "release_time_s": 0.48,
+          "bar_final_z_m": 0.6,
+          "max_pelvis_z_m": 1.426,
+          "landed_on_mat": true,
+          "final_pelvis_xy": [
+            1.416,
+            0.972
+          ],
+          "mechanical_work_j": 3724.36,
+          "cost_of_transport": 4.315,
+          "action_jitter_rms": 0.1113,
+          "max_rigid_penetration_mm": 6.38,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.601999999999935,
+        "sim_steps": 131,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "pole_vault",
+        "seed": 101,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.6040000000000012,
+            "code": "BAR_KNOCKED_FOUL",
+            "message": "Crossbar knocked off pegs (z=0.549 m < 0.550 m)"
+          }
+        ],
+        "metrics": {
+          "clearance_height_m": 0.9876,
+          "pole_planted": true,
+          "plant_time_s": 0.19,
+          "max_elastic_energy_j": 9.791,
+          "max_pole_bend_rad": 0.158,
+          "release_time_s": 0.48,
+          "bar_final_z_m": 0.2579,
+          "max_pelvis_z_m": 1.5607,
+          "landed_on_mat": true,
+          "final_pelvis_xy": [
+            0.923,
+            0.772
+          ],
+          "mechanical_work_j": 3537.08,
+          "cost_of_transport": 5.167,
+          "action_jitter_rms": 0.1239,
+          "max_rigid_penetration_mm": 5.69,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.1059999999999897,
+        "sim_steps": 106,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "pole_vault",
+        "seed": 202,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.6260000000000012,
+            "code": "BAR_KNOCKED_FOUL",
+            "message": "Crossbar knocked off pegs (z=0.550 m < 0.550 m)"
+          }
+        ],
+        "metrics": {
+          "clearance_height_m": 1.0615,
+          "pole_planted": true,
+          "plant_time_s": 0.19,
+          "max_elastic_energy_j": 9.862,
+          "max_pole_bend_rad": 0.158,
+          "release_time_s": 0.48,
+          "bar_final_z_m": 0.2613,
+          "max_pelvis_z_m": 1.4023,
+          "landed_on_mat": true,
+          "final_pelvis_xy": [
+            1.134,
+            0.905
+          ],
+          "mechanical_work_j": 3550.43,
+          "cost_of_transport": 4.634,
+          "action_jitter_rms": 0.1233,
+          "max_rigid_penetration_mm": 6.41,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.1279999999999872,
+        "sim_steps": 107,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "pole_vault",
+        "seed": 303,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 2.029999999999998,
+            "code": "BAR_KNOCKED_FOUL",
+            "message": "Crossbar knocked off pegs (z=0.548 m < 0.550 m)"
+          },
+          {
+            "time": 2.5319999999999427,
+            "code": "NO_CROSSING_FOUL",
+            "message": "Athlete failed clean crossing onto mat (crossed=44/44, pelvis_x=1.07 m, min_z=0.598 m)"
+          }
+        ],
+        "metrics": {
+          "clearance_height_m": 0.5982,
+          "pole_planted": true,
+          "plant_time_s": 0.19,
+          "max_elastic_energy_j": 9.713,
+          "max_pole_bend_rad": 0.157,
+          "release_time_s": 0.48,
+          "bar_final_z_m": 0.015,
+          "max_pelvis_z_m": 1.6229,
+          "landed_on_mat": true,
+          "final_pelvis_xy": [
+            1.07,
+            0.852
+          ],
+          "mechanical_work_j": 3718.06,
+          "cost_of_transport": 5.027,
+          "action_jitter_rms": 0.1131,
+          "max_rigid_penetration_mm": 13.7,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.5319999999999427,
+        "sim_steps": 127,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "pole_vault",
+        "seed": 404,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.9180000000000015,
+            "code": "BAR_KNOCKED_FOUL",
+            "message": "Crossbar knocked off pegs (z=0.549 m < 0.550 m)"
+          }
+        ],
+        "metrics": {
+          "clearance_height_m": 0.8773,
+          "pole_planted": true,
+          "plant_time_s": 0.188,
+          "max_elastic_energy_j": 10.468,
+          "max_pole_bend_rad": 0.164,
+          "release_time_s": 0.48,
+          "bar_final_z_m": 0.2639,
+          "max_pelvis_z_m": 1.3059,
+          "landed_on_mat": true,
+          "final_pelvis_xy": [
+            1.497,
+            0.723
+          ],
+          "mechanical_work_j": 3704.52,
+          "cost_of_transport": 4.305,
+          "action_jitter_rms": 0.1159,
+          "max_rigid_penetration_mm": 5.29,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.419999999999955,
+        "sim_steps": 121,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 1.0191,
+    "normalized_score": 864.32,
+    "medal": "GOLD",
+    "valid_attempts": 1,
+    "total_attempts": 5,
+    "mean_raw_score": 1.0191,
+    "std_raw_score": 0.0,
+    "mean_normalized_score": 172.86,
+    "std_normalized_score": 345.73,
+    "mean_cost_of_transport": 4.315
+  }
+}
