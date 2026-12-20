@@ -2,7 +2,7 @@
 
 > Historical v1 examples. [Check consistency with the archived leaderboard](leaderboard.md). New local reference recordings use all five seeds under `artifacts/replays/` and include benchmark and scoring versions.
 
-Every link opens the broadcast viewer at [olympicbench.com/watch](https://olympicbench.com/watch/) with recorded attempts on stage across all five allowed entrants. **Watch all** puts every entrant of the event in one race; individual cells load one entrant&rsquo;s recorded attempt on the seed shown. The Reference column includes its best of the five eval seeds, plus seed 0 when that differs.
+Every link opens the broadcast viewer at [olympicbench.com/watch](https://olympicbench.com/watch/) with recordings from the original four models and the reference policy. GPT 6.2 Astra and GPT 6.3 Astra have scores only. **Watch all** loads every available recording for an event. Individual cells open the seed shown. The Reference column includes its best of the five eval seeds, plus seed 0 when that differs.
 
 **Replay coverage (80 `.olyr` files bundled in `web/public/replays/` and hosted live on `olympicbench.com/watch/`):**
 - **GPT 6.1 Sol**: 13/13 v1 events · highlight: [Hammer Throw 18.72m (WR)](https://olympicbench.com/watch/#e=hammer_throw&r=replays/hammer_throw/gpt-6.1-sol_reasoning_high__s0.olyr)

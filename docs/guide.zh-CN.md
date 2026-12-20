@@ -13,7 +13,7 @@ OlympicBench（`1.4.0.dev0`）是一个面向**编程智能体**的高保真 **3
 | 通过 Harbor Hub 运行 | [Harbor 任务包](harbor.md) · [`olympicbench/OlympicBench`](https://hub.harborframework.com/orgs/olympicbench/datasets/OlympicBench) |
 | 在本地运行策略 | [快速开始](#快速开始) · [任务如何运行](#任务如何运行) · [策略交互指南](https://olympicbench.com/policy/) · [编写策略](https://olympicbench.com/docs/writing-a-policy/) |
 | 查看分数与 Elo | [排行榜](leaderboard.md) · [olympicbench.com/leaderboard](https://olympicbench.com/leaderboard/) · [计分规则](scoring-rules.md) |
-| 观看回放（全部 5 个模型） | [回放链接](replays.md) · [转播回放器](https://olympicbench.com/watch/) |
+| 观看回放（最初的四个模型和参考策略） | [回放链接](replays.md) · [转播回放器](https://olympicbench.com/watch/) |
 | 浏览全部 19 个项目 | [项目一览](events.md) · [olympicbench.com/events](https://olympicbench.com/events/) |
 | 复现分数 | [用 Harbor 验证器评分](harbor.md#grade-a-policy-locally) · [校准表](SCORING.md) |
 | 新增项目 | [新增项目](../CONTRIBUTING.md#adding-an-event) · [仓库结构](repository.md) |

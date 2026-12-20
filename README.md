@@ -23,7 +23,7 @@
 
 <p align="center">
 <a href="https://olympicbench.com/watch/"><img src="https://raw.githubusercontent.com/reacher-z/OlympicBench/main/docs/replay/gallery/hero_sprint.jpg" alt="100m sprint in the broadcast replay viewer" width="100%"></a>
-<br><sub>100m sprint in the broadcast replay viewer · <a href="https://olympicbench.com/watch/">open the viewer</a> · <a href="docs/replays.md">all 5 models&rsquo; replays</a></sub>
+<br><sub>100m sprint in the broadcast replay viewer · <a href="https://olympicbench.com/watch/">open the viewer</a> · <a href="docs/replays.md">available replays</a></sub>
 </p>
 
 OlympicBench (`1.4.0.dev0`, unpublished) is a 3D full-body humanoid physics benchmark for coding agents on MuJoCo and the 43-DoF Unitree G1. Agents write a Python controller (`SubmittedPolicy`) for each of the 19 events (15 Summer + 4 Winter), packaged as [Harbor tasks](docs/harbor.md), graded over 5 seeds, and scored against course targets (1000 pts). See [how a task works](docs/tasks.md) and the [19 events](docs/events.md).
@@ -32,15 +32,17 @@ OlympicBench (`1.4.0.dev0`, unpublished) is a 3D full-body humanoid physics benc
 
 > **Historical v1 results.** The table and 80 bundled replays predate this development scoring revision. A v1 WR means a benchmark target. The published Hub and PyPI commands run released software. For this checkout, use `pip install -e .` and the [local calibration](docs/SCORING.md). See the [replay audit](docs/leaderboard.md).
 
-Frontier coding agents wrote a controller for each of the 13 v1 events. The archived v1 results used a minimum of three valid attempts in five and a best score of at least 650 points. **Elo (0–100%)** is the Bradley-Terry win rate vs. a 1500-Elo field average ([formula & per-event scores](docs/leaderboard.md)).
+Frontier coding agents wrote a controller for each of the 13 v1 events. Under v1 rules, passing required at least three valid attempts, a best score of at least 650 and a clean integrity check on all five runs. **Elo (0–100%)** is the Bradley-Terry win rate vs. a 1500-Elo field average ([formula & per-event scores](docs/leaderboard.md)).
 
 | Model | Passed | WR | Gold | Silver | Bronze | Decathlon (10) | All-Around (13) | Elo (0–100%) | Highlight replay |
 | :--- | :---: | :---: | :---: | :---: | :---: | ---: | ---: | ---: | :--- |
-| GPT 6.1 Sol | 9/13 | 1 | 7 | 1 | 0 | 6247.6 | 8059.4 | 54.8% | [Hammer 18.72m](https://olympicbench.com/watch/#e=hammer_throw&r=replays/hammer_throw/gpt-6.1-sol_reasoning_high__s0.olyr) |
-| GPT 6 Astra | 8/13 | 1 | 6 | 1 | 0 | 5368.4 | 7176.4 | 51.4% | [Hammer 17.01m](https://olympicbench.com/watch/#e=hammer_throw&r=replays/hammer_throw/gpt-6-astra_reasoning_high__s0.olyr) |
-| Gemini 4 Neon | 7/13 | 0 | 7 | 0 | 0 | 4573.4 | 6412.9 | 49.6% | [High Jump 1.44m](https://olympicbench.com/watch/#e=high_jump&r=replays/high_jump/gemini-4-neon_reasoning_high__s0.olyr) |
-| Gemini 4 Carbon | 2/13 | 0 | 1 | 1 | 0 | 0.0 | 1663.8 | 25.3% | [Cycling 6.90s](https://olympicbench.com/watch/#e=cycling&r=replays/cycling/gemini-4-carbon_reasoning_high__s404.olyr) |
-| Reference policy | 13/13 | 0 | 13 | 0 | 0 | 8915.6 | 11512.5 | 70.0% | [Hammer 14.82m](https://olympicbench.com/watch/#e=hammer_throw&r=replays/hammer_throw/reference_oracle__s0.olyr) |
+| GPT 6.1 Sol | 9/13 | 1 | 7 | 1 | 0 | 6247.6 | 8059.4 | 57.3% | [Hammer 18.72m](https://olympicbench.com/watch/#e=hammer_throw&r=replays/hammer_throw/gpt-6.1-sol_reasoning_high__s0.olyr) |
+| GPT 6.3 Astra | 9/13 | 0 | 6 | 3 | 0 | 5617.8 | 7455.3 | 53.5% | — |
+| GPT 6 Astra | 8/13 | 1 | 6 | 1 | 0 | 5368.4 | 7176.4 | 53.9% | [Hammer 17.01m](https://olympicbench.com/watch/#e=hammer_throw&r=replays/hammer_throw/gpt-6-astra_reasoning_high__s0.olyr) |
+| Gemini 4 Neon | 7/13 | 0 | 7 | 0 | 0 | 4573.4 | 6412.9 | 51.7% | [High Jump 1.44m](https://olympicbench.com/watch/#e=high_jump&r=replays/high_jump/gemini-4-neon_reasoning_high__s0.olyr) |
+| GPT 6.2 Astra | 4/13 | 0 | 2 | 2 | 0 | 2424.2 | 3360.9 | 34.8% | — |
+| Gemini 4 Carbon | 2/13 | 0 | 1 | 1 | 0 | 0.0 | 1663.8 | 26.8% | [Cycling 6.90s](https://olympicbench.com/watch/#e=cycling&r=replays/cycling/gemini-4-carbon_reasoning_high__s404.olyr) |
+| Reference policy | 13/13 | 0 | 13 | 0 | 0 | 8915.6 | 11512.5 | 72.6% | [Hammer 14.82m](https://olympicbench.com/watch/#e=hammer_throw&r=replays/hammer_throw/reference_oracle__s0.olyr) |
 
 Per-event marks: [docs/leaderboard.md](docs/leaderboard.md) · Interactive Waffle/Pareto charts & exports: [olympicbench.com/leaderboard](https://olympicbench.com/leaderboard/).
 
@@ -73,7 +75,7 @@ Bronze earns 400 points, silver 650, gold 850 and the course target 1000, with a
 
 ## Watch replays
 
-Compare all five entrants side by side in the WebGPU broadcast viewer at [olympicbench.com/watch](https://olympicbench.com/watch/) ([all replay links](docs/replays.md)), or run it locally with all 80 bundled `.olyr` replays (`web/public/replays/`):
+Compare the original four models and the reference policy in the WebGPU broadcast viewer at [olympicbench.com/watch](https://olympicbench.com/watch/) ([all replay links](docs/replays.md)), or run it locally with all 80 bundled `.olyr` replays (`web/public/replays/`):
 
 ```sh
 cd web && npm ci && npm run dev    # http://127.0.0.1:5301/
