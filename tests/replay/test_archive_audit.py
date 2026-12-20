@@ -3,6 +3,7 @@
 import importlib.util
 import json
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,10 @@ SPEC = importlib.util.spec_from_file_location("audit_replays", ROOT / "scripts/a
 assert SPEC is not None and SPEC.loader is not None
 archive = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(archive)
+UNRECORDED = {
+    "gpt-6.2-astra_reasoning_high": "GPT 6.2 Astra",
+    "gpt-6.3-astra_reasoning_high": "GPT 6.3 Astra",
+}
 
 
 @pytest.fixture(scope="module")
@@ -57,12 +62,15 @@ def test_saved_export_must_match_every_model_score_and_recording(rows):
         for item in index["entries"]
         if item["source"] == "agent_submission"
     }
-    # These entries were graded without publishing a replay.
-    agents.update({
-        "gpt-6.2-astra_reasoning_high": "GPT 6.2 Astra",
-        "gpt-6.3-astra_reasoning_high": "GPT 6.3 Astra",
-    })
+    assert agents.keys().isdisjoint(UNRECORDED)
+    agents.update(UNRECORDED)
     scores = archive.archived_marks()
+    # Use independent verifier output for the 26 cells without replay evidence.
+    for agent_id, name in UNRECORDED.items():
+        for event in archive.EVENTS.values():
+            path = ROOT / "submissions" / agent_id / event / "metrics.json"
+            metrics = json.loads(path.read_text(), parse_float=Decimal)
+            scores[event, name] = float(round(metrics["normalized_score"], 1))
     links = {
         (item["event"], item["agent_id"]): "/watch/replays/" + item["path"]
         for item in index["entries"]
@@ -84,13 +92,20 @@ def test_saved_export_must_match_every_model_score_and_recording(rows):
         ],
     }
     archive.check_export(rows, export)
-    unrecorded = export["events"][0]["results"]["gpt-6.3-astra_reasoning_high"]
-    assert unrecorded == {"points": 218.8, "replay": None}
-    unrecorded["replay"] = "/watch/replays/unrelated.olyr"
-    with pytest.raises(ValueError, match="replay link mismatch"):
-        archive.check_export(rows, export)
-    unrecorded["replay"] = None
-    sprint = export["events"][0]["results"]["gpt-6.1-sol_reasoning_high"]
+    results = next(e["results"] for e in export["events"] if e["id"] == "sprint_100m")
+    for agent_id in UNRECORDED:
+        cell = results[agent_id]
+        assert cell["replay"] is None
+        cell["replay"] = "/watch/replays/unrelated.olyr"
+        with pytest.raises(ValueError, match="replay link mismatch"):
+            archive.check_export(rows, export)
+        cell["replay"] = None
+        points = cell["points"]
+        cell["points"] = 0.0
+        with pytest.raises(ValueError, match="points mismatch"):
+            archive.check_export(rows, export)
+        cell["points"] = points
+    sprint = results["gpt-6.1-sol_reasoning_high"]
     sprint["points"] = 591.61
     with pytest.raises(ValueError, match="points mismatch"):
         archive.check_export(rows, export)
