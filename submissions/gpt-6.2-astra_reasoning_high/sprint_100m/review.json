@@ -25,7 +25,7 @@
         "event_id": "sprint_100m",
         "seed": 0,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -60,7 +60,7 @@
         "event_id": "sprint_100m",
         "seed": 101,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -95,7 +95,7 @@
         "event_id": "sprint_100m",
         "seed": 202,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -130,7 +130,7 @@
         "event_id": "sprint_100m",
         "seed": 303,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -165,7 +165,7 @@
         "event_id": "sprint_100m",
         "seed": 404,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -197,7 +197,7 @@
         "partial_progress": 0.0575
       }
     ],
-    "best_raw_score": Infinity,
+    "best_raw_score": null,
     "normalized_score": 29.5,
     "medal": "NONE",
     "valid_attempts": 0,

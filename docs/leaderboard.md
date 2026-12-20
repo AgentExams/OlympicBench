@@ -71,6 +71,8 @@ Frontier coding agents wrote a controller for each of the 13 v1 events, running 
 
 **Bold** marks a pass. Parentheses show the best mark. [†](#four-replay-differences) flags an earlier recording with a higher score.
 
+The archived Astra reviews use JSON `null` for an invalid time or a missing best time. The [original verifier files](https://github.com/AgentExams/OlympicBench/tree/fb1272e09d7984c184084078d793f5d0e68e6fb1/submissions) used `Infinity` in eight reviews. The scores and pass decisions are unchanged.
+
 | Event | Human world record | GPT 6.1 Sol | GPT 6.3 Astra | GPT 6 Astra | Gemini 4 Neon | GPT 6.2 Astra | Gemini 4 Carbon | Reference policy |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 100m Sprint | 9.58 s | 0.0 [†](#four-replay-differences) | 218.8 (27.98s) | 22.6 | 0.0 | 29.5 | 0.0 | 897.6 (9.89s) |

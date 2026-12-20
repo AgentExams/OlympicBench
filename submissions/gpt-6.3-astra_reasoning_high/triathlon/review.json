@@ -69,7 +69,7 @@
         "event_id": "triathlon",
         "seed": 101,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -119,7 +119,7 @@
         "event_id": "triathlon",
         "seed": 202,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -172,7 +172,7 @@
         "event_id": "triathlon",
         "seed": 303,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -227,7 +227,7 @@
         "event_id": "triathlon",
         "seed": 404,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
