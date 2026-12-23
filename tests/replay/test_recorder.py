@@ -107,7 +107,13 @@ def test_frames_replay_through_kinematics() -> None:
     data = mujoco.MjData(model)
     data.qpos[:] = rec.frames[-1].astype(np.float64)
     mujoco.mj_kinematics(model, data)
-    assert np.allclose(data.xpos, rec.event.data.xpos, atol=1e-4)
+    # mj_step can leave xpos at the pre-integration pose. Recompute from
+    # the final full-precision state without modifying the cached recording.
+    expected = mujoco.MjData(model)
+    expected.qpos[:] = rec.event.data.qpos
+    mujoco.mj_kinematics(model, expected)
+    np.testing.assert_array_equal(rec.frames[-1], expected.qpos.astype(np.float32))
+    np.testing.assert_allclose(data.xpos, expected.xpos, rtol=0, atol=1e-4)
 
 
 def test_recorder_restarts_cleanly() -> None:
