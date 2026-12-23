@@ -21,6 +21,8 @@ WEB_REGISTRY = Path(__file__).resolve().parents[2] / "web" / "src" / "teams" / "
 EXPECTED_MODELS = {
     "gpt-6.1-sol_reasoning_high": ("GPT 6.1 Sol", "openai", "#2563eb"),
     "gpt-6-astra_reasoning_high": ("GPT 6 Astra", "openai", "#7c3aed"),
+    "gpt-6.2-astra_reasoning_high": ("GPT 6.2 Astra", "openai", "#4f46e5"),
+    "gpt-6.3-astra_reasoning_high": ("GPT 6.3 Astra", "openai", "#9333ea"),
     "gemini-4-neon_reasoning_high": ("Gemini 4 Neon", "google", "#059669"),
     "gemini-4-carbon_reasoning_high": ("Gemini 4 Carbon", "google", "#db2777"),
 }

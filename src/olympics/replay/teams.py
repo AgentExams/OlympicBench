@@ -38,6 +38,8 @@ PROVIDERS: dict[str, Provider] = {
 MODEL_TEAMS: dict[str, ModelTeam] = {
     "gpt-6.1-sol_reasoning_high": ModelTeam("GPT 6.1 Sol", "openai", "#2563eb"),
     "gpt-6-astra_reasoning_high": ModelTeam("GPT 6 Astra", "openai", "#7c3aed"),
+    "gpt-6.2-astra_reasoning_high": ModelTeam("GPT 6.2 Astra", "openai", "#4f46e5"),
+    "gpt-6.3-astra_reasoning_high": ModelTeam("GPT 6.3 Astra", "openai", "#9333ea"),
     "gemini-4-neon_reasoning_high": ModelTeam("Gemini 4 Neon", "google", "#059669"),
     "gemini-4-carbon_reasoning_high": ModelTeam("Gemini 4 Carbon", "google", "#db2777"),
 }
@@ -48,8 +50,9 @@ BASELINE_TEAMS: dict[str, ModelTeam] = {
     "reference": ModelTeam("Reference", "baseline", "#e5e7eb"),
 }
 
+
 def team_for(agent_id: str) -> ModelTeam:
-    """Team for a model/baseline id; unknown ids keep their id as name and neutral colours."""
+    """Use neutral colours for unregistered ids, including vendor-like prefixes."""
     if agent_id in MODEL_TEAMS:
         return MODEL_TEAMS[agent_id]
     if agent_id in BASELINE_TEAMS:
