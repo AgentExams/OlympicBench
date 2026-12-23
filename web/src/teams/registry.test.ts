@@ -18,6 +18,8 @@ import { LOGO_OVERRIDES, SIMPLE_ICONS, badgeKind, iconPath, logoSvg } from './lo
 const RESULT_MODELS = [
   'gpt-6.1-sol_reasoning_high',
   'gpt-6-astra_reasoning_high',
+  'gpt-6.2-astra_reasoning_high',
+  'gpt-6.3-astra_reasoning_high',
   'gemini-4-neon_reasoning_high',
   'gemini-4-carbon_reasoning_high',
 ];
@@ -83,6 +85,13 @@ describe('teams registry', () => {
     expect(modelInfo('mystery-model').provider).toBe('baseline');
     expect(modelInfo('x', { provider: 'google', displayName: 'X1' })).toMatchObject({ displayName: 'X1', provider: 'google' });
     expect(modelInfo('x', { provider: 'unknown-lab' }).provider).toBe('baseline');
+  });
+
+  it.each(['constructor', '__proto__', 'toString'])('keeps inherited id %s neutral in baseline and demo lanes', (id) => {
+    const lane = replay({ id, display_name: id });
+    const expected = { modelId: id, displayName: id, provider: 'baseline', preview: true };
+    expect(teamForReplay(lane)).toMatchObject(expected);
+    expect(demoTeamFor(lane, 0, parseLiveryMode('#livery=demo:' + id))).toMatchObject(expected);
   });
 
   it('livery=demo maps baseline lanes onto brands and keeps the preview flag', () => {

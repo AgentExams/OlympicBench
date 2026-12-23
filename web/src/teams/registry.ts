@@ -87,6 +87,8 @@ export const MODELS: Record<string, ModelInfo> = Object.fromEntries(
   [
     M('gpt-6.1-sol_reasoning_high', 'GPT 6.1 Sol', 'GPT-6.1 SOL', 'openai', '#2563eb'),
     M('gpt-6-astra_reasoning_high', 'GPT 6 Astra', 'GPT-6 ASTRA', 'openai', '#7c3aed'),
+    M('gpt-6.2-astra_reasoning_high', 'GPT 6.2 Astra', 'GPT-6.2 ASTRA', 'openai', '#4f46e5'),
+    M('gpt-6.3-astra_reasoning_high', 'GPT 6.3 Astra', 'GPT-6.3 ASTRA', 'openai', '#9333ea'),
     M('gemini-4-neon_reasoning_high', 'Gemini 4 Neon', 'GEMINI 4 NEON', 'google', '#059669'),
     M('gemini-4-carbon_reasoning_high', 'Gemini 4 Carbon', 'GEMINI 4 CARBON', 'google', '#db2777'),
   ].map((m) => [m.id, m]),
@@ -159,7 +161,7 @@ export function teamForReplay(replay: Replay): TeamLivery {
   if (isBrandedReplay(replay)) {
     return liveryFor(modelInfo(a.id, { displayName: a.display_name, provider: a.provider }));
   }
-  const base = BASELINES[a.id] ?? M(a.id, a.display_name || a.id, (a.display_name || a.id).toUpperCase(), 'baseline', '#9ca3af');
+  const base = Object.hasOwn(BASELINES, a.id) ? BASELINES[a.id] : M(a.id, a.display_name || a.id, (a.display_name || a.id).toUpperCase(), 'baseline', '#9ca3af');
   return liveryFor({ ...base, provider: 'baseline' }, { preview: a.preview === true });
 }
 
@@ -212,8 +214,6 @@ export function setLiveryMode(mode: LiveryMode | null): void {
 }
 
 function rosterModel(id: string): ModelInfo {
-  if (MODELS[id]) return MODELS[id];
-  if (BASELINES[id]) return BASELINES[id];
   if (id === 'baseline') return BASELINES.reference;
   if (isProvider(id)) return Object.values(MODELS).find((m) => m.provider === id) ?? BASELINES.reference;
   return modelInfo(id);
