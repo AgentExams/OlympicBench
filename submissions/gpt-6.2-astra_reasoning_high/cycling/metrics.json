@@ -1,0 +1,18 @@
+{
+  "event_id": "cycling",
+  "eligible": true,
+  "success": true,
+  "reward": 1.0,
+  "normalized_score": 936.72,
+  "mean_normalized_score": 925.01,
+  "std_normalized_score": 11.81,
+  "raw_score": 6.0437,
+  "mean_raw_score": 6.1999,
+  "std_raw_score": 0.1575,
+  "mean_cost_of_transport": 0.554,
+  "unit": "s",
+  "medal": "GOLD",
+  "valid_attempts": 5,
+  "total_attempts": 5,
+  "integrity_ok": true
+}

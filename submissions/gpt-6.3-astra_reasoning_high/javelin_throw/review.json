@@ -1,0 +1,209 @@
+{
+  "metrics": {
+    "event_id": "javelin_throw",
+    "eligible": true,
+    "success": true,
+    "reward": 1.0,
+    "normalized_score": 664.09,
+    "mean_normalized_score": 393.24,
+    "std_normalized_score": 321.15,
+    "raw_score": 3.2986,
+    "mean_raw_score": 3.239,
+    "std_raw_score": 0.0571,
+    "mean_cost_of_transport": 3.733,
+    "unit": "m",
+    "medal": "SILVER",
+    "valid_attempts": 3,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "javelin_throw",
+    "policy_name": "javelin_throw_submission",
+    "attempts": [
+      {
+        "event_id": "javelin_throw",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 3.2564,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.4000000000000003,
+          "release_speed_mps": 5.482,
+          "release_pitch_deg": 0.27,
+          "impact_pitch_deg": -25.14,
+          "max_javelin_height_m": 1.87,
+          "impact_xy": [
+            3.256375833940944,
+            -0.4821107803259442
+          ],
+          "mechanical_work_j": 833.75,
+          "cost_of_transport": 3.55,
+          "action_jitter_rms": 0.089,
+          "max_rigid_penetration_mm": 37.95,
+          "integrity_warnings": [
+            "Elevated rigid ground penetration: 36.8 mm (> 35.0 mm) at t=0.322s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.8600000000000014,
+        "sim_steps": 93,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 101,
+        "valid": true,
+        "raw_score": 3.2986,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.4000000000000003,
+          "release_speed_mps": 5.464,
+          "release_pitch_deg": -2.52,
+          "impact_pitch_deg": -42.14,
+          "max_javelin_height_m": 1.595,
+          "impact_xy": [
+            3.298558965218417,
+            0.1262457000330472
+          ],
+          "mechanical_work_j": 959.91,
+          "cost_of_transport": 4.017,
+          "action_jitter_rms": 0.0932,
+          "max_rigid_penetration_mm": 32.26,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.6940000000000013,
+        "sim_steps": 85,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 3.1621,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.4000000000000003,
+          "release_speed_mps": 5.487,
+          "release_pitch_deg": 0.48,
+          "impact_pitch_deg": -18.02,
+          "max_javelin_height_m": 1.851,
+          "impact_xy": [
+            3.162140594632207,
+            -0.624396786221584
+          ],
+          "mechanical_work_j": 833.84,
+          "cost_of_transport": 3.632,
+          "action_jitter_rms": 0.0885,
+          "max_rigid_penetration_mm": 37.72,
+          "integrity_warnings": [
+            "Elevated rigid ground penetration: 36.4 mm (> 35.0 mm) at t=0.322s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.8680000000000014,
+        "sim_steps": 94,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 303,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 0.9600000000000007,
+            "code": "FOUL_LINE",
+            "message": "right_palm touched ground beyond foul line at x=0.116 m"
+          },
+          {
+            "time": 1.0080000000000007,
+            "code": "SECTOR_FOUL",
+            "message": "Javelin landed outside 28.96-deg sector at (2.04, -0.64)"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.4000000000000003,
+          "release_speed_mps": 5.151,
+          "release_pitch_deg": -12.37,
+          "impact_pitch_deg": -65.11,
+          "max_javelin_height_m": 1.254,
+          "impact_xy": [
+            2.0375826641303614,
+            -0.643659860822647
+          ],
+          "mechanical_work_j": 1018.9,
+          "cost_of_transport": 6.04,
+          "action_jitter_rms": 0.1006,
+          "max_rigid_penetration_mm": 30.36,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.458000000000001,
+        "sim_steps": 73,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 404,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 0.8880000000000007,
+            "code": "FOUL_LINE",
+            "message": "right_palm touched ground beyond foul line at x=0.192 m"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.4000000000000003,
+          "release_speed_mps": 5.516,
+          "release_pitch_deg": -15.99,
+          "impact_pitch_deg": -40.09,
+          "max_javelin_height_m": 1.21,
+          "impact_xy": [
+            2.357873720264608,
+            0.35054895300998423
+          ],
+          "mechanical_work_j": 1039.03,
+          "cost_of_transport": 6.159,
+          "action_jitter_rms": 0.0993,
+          "max_rigid_penetration_mm": 34.25,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.486000000000001,
+        "sim_steps": 75,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 3.2986,
+    "normalized_score": 664.09,
+    "medal": "SILVER",
+    "valid_attempts": 3,
+    "total_attempts": 5,
+    "mean_raw_score": 3.239,
+    "std_raw_score": 0.0571,
+    "mean_normalized_score": 393.24,
+    "std_normalized_score": 321.15,
+    "mean_cost_of_transport": 3.733
+  }
+}

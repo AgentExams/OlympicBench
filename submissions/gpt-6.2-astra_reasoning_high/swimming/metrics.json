@@ -1,0 +1,18 @@
+{
+  "event_id": "swimming",
+  "eligible": true,
+  "success": false,
+  "reward": 0.0,
+  "normalized_score": 492.17,
+  "mean_normalized_score": 452.36,
+  "std_normalized_score": 36.38,
+  "raw_score": 24.288,
+  "mean_raw_score": 25.3112,
+  "std_raw_score": 1.0002,
+  "mean_cost_of_transport": 6.237,
+  "unit": "s",
+  "medal": "BRONZE",
+  "valid_attempts": 5,
+  "total_attempts": 5,
+  "integrity_ok": true
+}

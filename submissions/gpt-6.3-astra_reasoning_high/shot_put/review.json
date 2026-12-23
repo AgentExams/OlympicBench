@@ -1,0 +1,176 @@
+{
+  "metrics": {
+    "event_id": "shot_put",
+    "eligible": true,
+    "success": true,
+    "reward": 1.0,
+    "normalized_score": 878.44,
+    "mean_normalized_score": 869.86,
+    "std_normalized_score": 6.1,
+    "raw_score": 7.0184,
+    "mean_raw_score": 6.3491,
+    "std_raw_score": 0.4755,
+    "mean_cost_of_transport": 6.149,
+    "unit": "m",
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "shot_put",
+    "policy_name": "shot_put_submission",
+    "attempts": [
+      {
+        "event_id": "shot_put",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 7.0184,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7400000000000005,
+          "release_speed_mps": 7.909,
+          "max_ball_height_m": 2.573,
+          "impact_xy": [
+            7.868204720901262,
+            0.048247901745899775
+          ],
+          "mechanical_work_j": 1041.98,
+          "cost_of_transport": 6.176,
+          "action_jitter_rms": 0.0801,
+          "max_rigid_penetration_mm": 22.08,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.5359999999999423,
+        "sim_steps": 127,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shot_put",
+        "seed": 101,
+        "valid": true,
+        "raw_score": 5.8938,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7400000000000005,
+          "release_speed_mps": 7.134,
+          "max_ball_height_m": 2.278,
+          "impact_xy": [
+            6.740100031614292,
+            0.22291363147593277
+          ],
+          "mechanical_work_j": 1041.54,
+          "cost_of_transport": 6.174,
+          "action_jitter_rms": 0.0814,
+          "max_rigid_penetration_mm": 21.91,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.4439999999999524,
+        "sim_steps": 123,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shot_put",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 6.4532,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7400000000000005,
+          "release_speed_mps": 7.743,
+          "max_ball_height_m": 2.681,
+          "impact_xy": [
+            7.302259367466465,
+            -0.11640629221326515
+          ],
+          "mechanical_work_j": 1032.15,
+          "cost_of_transport": 6.118,
+          "action_jitter_rms": 0.0795,
+          "max_rigid_penetration_mm": 26.26,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.5679999999999388,
+        "sim_steps": 129,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shot_put",
+        "seed": 303,
+        "valid": true,
+        "raw_score": 5.7351,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7400000000000005,
+          "release_speed_mps": 7.042,
+          "max_ball_height_m": 2.303,
+          "impact_xy": [
+            6.584555262312412,
+            -0.08657869970164978
+          ],
+          "mechanical_work_j": 1038.9,
+          "cost_of_transport": 6.158,
+          "action_jitter_rms": 0.0814,
+          "max_rigid_penetration_mm": 25.81,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.4499999999999518,
+        "sim_steps": 123,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shot_put",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 6.645,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.7400000000000005,
+          "release_speed_mps": 7.8,
+          "max_ball_height_m": 2.779,
+          "impact_xy": [
+            7.493859993317215,
+            -0.12968742339262768
+          ],
+          "mechanical_work_j": 1032.1,
+          "cost_of_transport": 6.118,
+          "action_jitter_rms": 0.0792,
+          "max_rigid_penetration_mm": 22.15,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.593999999999936,
+        "sim_steps": 130,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 7.0184,
+    "normalized_score": 878.44,
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "mean_raw_score": 6.3491,
+    "std_raw_score": 0.4755,
+    "mean_normalized_score": 869.86,
+    "std_normalized_score": 6.1,
+    "mean_cost_of_transport": 6.149
+  }
+}

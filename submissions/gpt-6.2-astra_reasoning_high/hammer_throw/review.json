@@ -1,0 +1,193 @@
+{
+  "metrics": {
+    "event_id": "hammer_throw",
+    "eligible": true,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 537.66,
+    "mean_normalized_score": 286.58,
+    "std_normalized_score": 238.03,
+    "raw_score": 5.9273,
+    "mean_raw_score": 5.0869,
+    "std_raw_score": 0.7889,
+    "mean_cost_of_transport": 9.602,
+    "unit": "m",
+    "medal": "BRONZE",
+    "valid_attempts": 3,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "hammer_throw",
+    "policy_name": "hammer_throw_submission",
+    "attempts": [
+      {
+        "event_id": "hammer_throw",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 5.9273,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 1.0200000000000007,
+          "release_speed_mps": 8.579,
+          "peak_swing_speed_mps": 15.709,
+          "max_head_height_m": 4.258,
+          "impact_xy": [
+            6.773688351746837,
+            0.22042929606064027
+          ],
+          "mechanical_work_j": 1824.57,
+          "cost_of_transport": 10.48,
+          "action_jitter_rms": 0.092,
+          "max_rigid_penetration_mm": 17.93,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.2339999999998654,
+        "sim_steps": 162,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 101,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 1.0660000000000007,
+            "code": "SECTOR_FOUL",
+            "message": "Hammer head landed outside 34.92-deg sector at (2.13, 0.78)"
+          }
+        ],
+        "metrics": {
+          "release_time": 0.8600000000000007,
+          "release_speed_mps": 10.019,
+          "peak_swing_speed_mps": 13.941,
+          "max_head_height_m": 1.776,
+          "impact_xy": [
+            2.129223340604219,
+            0.7790149528341817
+          ],
+          "mechanical_work_j": 1372.8,
+          "cost_of_transport": 5.954,
+          "action_jitter_rms": 0.1347,
+          "max_rigid_penetration_mm": 21.99,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 1.5160000000000011,
+        "sim_steps": 76,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 5.3022,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 1.1000000000000008,
+          "release_speed_mps": 8.001,
+          "peak_swing_speed_mps": 13.158,
+          "max_head_height_m": 3.387,
+          "impact_xy": [
+            6.151432044193539,
+            0.09661216537995952
+          ],
+          "mechanical_work_j": 1778.56,
+          "cost_of_transport": 8.295,
+          "action_jitter_rms": 0.0946,
+          "max_rigid_penetration_mm": 18.65,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.057999999999885,
+        "sim_steps": 153,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 303,
+        "valid": false,
+        "raw_score": 0.0,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [
+          {
+            "time": 2.8419999999999086,
+            "code": "SECTOR_FOUL",
+            "message": "Hammer head landed outside 34.92-deg sector at (6.46, -2.04)"
+          }
+        ],
+        "metrics": {
+          "release_time": 1.0400000000000007,
+          "release_speed_mps": 8.594,
+          "peak_swing_speed_mps": 14.857,
+          "max_head_height_m": 4.47,
+          "impact_xy": [
+            6.460878606940087,
+            -2.0368825048100256
+          ],
+          "mechanical_work_j": 1817.88,
+          "cost_of_transport": 10.442,
+          "action_jitter_rms": 0.0911,
+          "max_rigid_penetration_mm": 21.03,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.293999999999859,
+        "sim_steps": 165,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 4.0312,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 1.0200000000000007,
+          "release_speed_mps": 7.321,
+          "peak_swing_speed_mps": 19.641,
+          "max_head_height_m": 3.358,
+          "impact_xy": [
+            4.759871016975185,
+            1.081689165390701
+          ],
+          "mechanical_work_j": 1746.3,
+          "cost_of_transport": 10.03,
+          "action_jitter_rms": 0.0953,
+          "max_rigid_penetration_mm": 21.89,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.001999999999891,
+        "sim_steps": 151,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 5.9273,
+    "normalized_score": 537.66,
+    "medal": "BRONZE",
+    "valid_attempts": 3,
+    "total_attempts": 5,
+    "mean_raw_score": 5.0869,
+    "std_raw_score": 0.7889,
+    "mean_normalized_score": 286.58,
+    "std_normalized_score": 238.03,
+    "mean_cost_of_transport": 9.602
+  }
+}

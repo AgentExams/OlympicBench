@@ -1,0 +1,18 @@
+{
+  "event_id": "hammer_throw",
+  "eligible": true,
+  "success": true,
+  "reward": 1.0,
+  "normalized_score": 763.96,
+  "mean_normalized_score": 640.71,
+  "std_normalized_score": 89.34,
+  "raw_score": 9.4943,
+  "mean_raw_score": 7.4952,
+  "std_raw_score": 1.4002,
+  "mean_cost_of_transport": 5.772,
+  "unit": "m",
+  "medal": "SILVER",
+  "valid_attempts": 5,
+  "total_attempts": 5,
+  "integrity_ok": true
+}
