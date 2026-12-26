@@ -7,8 +7,9 @@ import math
 import mujoco
 import numpy as np
 
+from olympics.core.athletics import ground_contacts
 from olympics.core.base_event import AttemptResult, BaseOlympicEvent, EventMeta
-from olympics.core.physics_hooks import detect_non_foot_floor_contact
+from olympics.core.physics_hooks import G1_FOOT_BODY_NAMES, detect_non_foot_floor_contact
 from olympics.core.robot_loader import (
     add_lookat_camera,
     add_standard_stadium_lighting,
@@ -23,6 +24,7 @@ LANE_FOUL_LIMIT = 0.65
 FINISH_X = 22.0
 HURDLE_XS: tuple[float, ...] = (4.0, 7.5, 11.0, 14.5, 18.0)
 HURDLE_HEIGHT = 0.26
+KNOCK_PENALTY_S = 1.5
 HURDLE_HALF_WIDTH = 0.52
 HURDLE_BYPASS_PELVIS_Y = 0.45
 HURDLE_BYPASS_FOOT_Y = 0.54
@@ -41,13 +43,12 @@ class Hurdles110mEvent(BaseOlympicEvent):
         max_episode_seconds=40.0,
         control_dt=0.02,
         physics_dt=0.002,
-        n_attempts=3,
         nominal_seed=0,
         eval_seeds=(0, 101, 202, 303, 404),
         bronze_threshold=24.0,
         silver_threshold=16.0,
         gold_threshold=11.5,
-        world_record_anchor=8.5,
+        world_record_anchor=3.42,
         description=(
             "Full-body 3D Unitree G1 (43 DoF) 110m Hurdles (G1-scaled 22m, 5 toppleable "
             "L-shaped weighted hurdles) with starting gun false-start detection, lane bounds, "
@@ -92,6 +93,19 @@ class Hurdles110mEvent(BaseOlympicEvent):
         floor.size = [50.0, 50.0, 0.1]
         floor.rgba = [0.18, 0.45, 0.22, 1.0]
         floor.friction = [1.0, 0.01, 0.001]
+
+        # A firm substrate supports the compliant track under hard landings.
+        # The top plane remains active for lane/fall calls and penetration checks.
+        base = spec.worldbody.add_geom()
+        base.name = "track_substrate"
+        base.type = mujoco.mjtGeom.mjGEOM_PLANE
+        base.size = floor.size
+        base.pos = [0.0, 0.0, -0.04]
+        base.rgba = [0.0, 0.0, 0.0, 0.0]
+        base.friction = floor.friction
+        base.solref = [0.004, 1.0]
+        base.solimp = [0.97, 0.995, 0.001, 0.5, 2.0]
+        base.priority = 1
 
         # Synthetic Mondo terracotta running track surface (visual flush strip, 3 lanes wide)
         track = spec.worldbody.add_geom()
@@ -222,7 +236,7 @@ class Hurdles110mEvent(BaseOlympicEvent):
             rail.type = mujoco.mjtGeom.mjGEOM_BOX
             rail.size = [0.13, 0.014, 0.009]
             rail.pos = [-0.11, sign * upright_y, 0.009]
-            rail.mass = 0.06
+            rail.mass = 0.12
             rail.rgba = [0.16, 0.18, 0.22, 1.0]
             rail.friction = [0.90, 0.01, 0.001]
 
@@ -232,7 +246,7 @@ class Hurdles110mEvent(BaseOlympicEvent):
             cw.type = mujoco.mjtGeom.mjGEOM_BOX
             cw.size = [0.036, 0.018, 0.011]
             cw.pos = [-0.20, sign * upright_y, 0.020]
-            cw.mass = 0.15
+            cw.mass = 0.30
             cw.rgba = [0.28, 0.30, 0.35, 1.0]
             cw.friction = [0.90, 0.01, 0.001]
 
@@ -243,7 +257,7 @@ class Hurdles110mEvent(BaseOlympicEvent):
             upright.type = mujoco.mjtGeom.mjGEOM_BOX
             upright.size = [0.010, 0.010, up_h * 0.5]
             upright.pos = [0.0, sign * upright_y, 0.018 + up_h * 0.5]
-            upright.mass = 0.04
+            upright.mass = 0.08
             upright.rgba = [0.88, 0.90, 0.92, 1.0]
             upright.friction = [0.75, 0.01, 0.001]
 
@@ -253,7 +267,7 @@ class Hurdles110mEvent(BaseOlympicEvent):
         bar.type = mujoco.mjtGeom.mjGEOM_BOX
         bar.size = [0.007, 0.54, topbar_half_h]
         bar.pos = [0.0, 0.0, topbar_z]
-        bar.mass = 0.07
+        bar.mass = 0.14
         bar.rgba = [0.98, 0.98, 0.98, 1.0]
         bar.friction = [0.85, 0.01, 0.001]
 
@@ -309,6 +323,11 @@ class Hurdles110mEvent(BaseOlympicEvent):
         self.race_time = None
         self.hurdle_passed = [False] * len(HURDLE_XS)
         self.hurdle_knocked = [False] * len(HURDLE_XS)
+        self.hurdle_touched = [False] * len(HURDLE_XS)
+        # A glancing touch can leave a bar upright. Count it separately
+        # from a knockdown and never apply an extra penalty for contact.
+        self._geom_root = model.body_rootid[model.geom_bodyid].tolist()
+        self._bar_index = {bid: i for i, bid in enumerate(self._hurdle_body_ids)}
         self._max_speed = 0.0
         self._max_x_reached = float(data.xpos[self._torso_id][0])
 
@@ -334,14 +353,21 @@ class Hurdles110mEvent(BaseOlympicEvent):
 
         # 1. FALSE_START check before starting gun fires
         if not self.gun_fired and (
-            (float(data.qpos[0]) - self._init_x) > FALSE_START_DIST
-            or (float(lfoot_pos[0]) - self._init_lfoot_x) > FALSE_START_DIST
-            or (float(rfoot_pos[0]) - self._init_rfoot_x) > FALSE_START_DIST
+            abs(float(data.qpos[0]) - self._init_x) > FALSE_START_DIST
+            or abs(float(lfoot_pos[0]) - self._init_lfoot_x) > FALSE_START_DIST
+            or abs(float(rfoot_pos[0]) - self._init_rfoot_x) > FALSE_START_DIST
         ):
             self.record_foul(
                 "FALSE_START",
                 f"Moved > {FALSE_START_DIST:.2f}m before gun at t={t:.3f}s (gun={self.gun_time:.3f}s)",
             )
+
+        for contact in data.contact:
+            a, b = self._geom_root[contact.geom1], self._geom_root[contact.geom2]
+            if b == self._pelvis_id:
+                a, b = b, a
+            if a == self._pelvis_id and b in self._bar_index and contact.dist <= 0:
+                self.hurdle_touched[self._bar_index[b]] = True
 
         # Track knocked hurdles (tilted > ~37 deg or pushed far out of place)
         for i, bid in enumerate(self._hurdle_body_ids):
@@ -359,8 +385,8 @@ class Hurdles110mEvent(BaseOlympicEvent):
                     "LANE_FOUL",
                     f"Pelvis exited lane at x={pelvis_pos[0]:.2f}m, y={pelvis_pos[1]:.2f}m",
                 )
-            for fname, fpos in (("left_foot", lfoot_pos), ("right_foot", rfoot_pos)):
-                if fpos[2] < 0.14 and abs(float(fpos[1])) > LANE_FOUL_LIMIT:
+            for fname, _, fpos in ground_contacts(model, data):
+                if fname in G1_FOOT_BODY_NAMES and abs(float(fpos[1])) > LANE_FOUL_LIMIT:
                     self.record_foul(
                         "LANE_FOUL",
                         f"{fname} stepped outside lane at ({fpos[0]:.2f}, {fpos[1]:.2f})",
@@ -477,8 +503,18 @@ class Hurdles110mEvent(BaseOlympicEvent):
         n_knocked = sum(self.hurdle_knocked)
         n_cleared = sum(p and not k for p, k in zip(self.hurdle_passed, self.hurdle_knocked, strict=True))
 
+        untouched = sum(
+            passed and not knocked and not touched
+            for passed, knocked, touched in zip(
+                self.hurdle_passed, self.hurdle_knocked, self.hurdle_touched, strict=True
+            )
+        )
         valid = (not self.has_foul()) and self.finished and (self.race_time is not None)
-        raw_score = round(float(self.race_time), 4) if valid and self.race_time is not None else math.inf
+        penalty = KNOCK_PENALTY_S * n_knocked
+        raw_score = (
+            round(float(self.race_time) + penalty, 4)
+            if valid and self.race_time is not None else math.inf
+        )
         disqualifying_fouls = {"FALSE_START", "LANE_FOUL", "HURDLE_BYPASS_FOUL"}
         has_dq_foul = any(f.code in disqualifying_fouls for f in self.fouls)
         if valid:
@@ -502,9 +538,14 @@ class Hurdles110mEvent(BaseOlympicEvent):
                 "race_time_s": round(float(self.race_time), 4) if self.race_time is not None else None,
                 "final_x_m": round(float(data.qpos[0]), 3),
                 "max_speed_mps": round(self._max_speed, 3),
+                "knock_penalty_s": penalty,
                 "hurdles_passed": int(n_passed),
                 "hurdles_cleared": int(n_cleared),
                 "hurdles_knocked": int(n_knocked),
+                "hurdles_touched": sum(self.hurdle_touched),
+                "hurdles_contact_free": untouched,
+                "clearance_rate": n_cleared / len(HURDLE_XS),
+                "contact_free_rate": untouched / len(HURDLE_XS),
             },
         )
 

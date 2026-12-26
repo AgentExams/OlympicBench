@@ -1,4 +1,4 @@
-"""Naive baseline for 110m Hurdles: cautious walking gait with high-knee step-over near hurdles."""
+"""Naive baseline for 110m Hurdles: steady running gait with high-knee step-over near hurdles."""
 
 from __future__ import annotations
 
@@ -13,50 +13,50 @@ _L_THIGH = 0.336
 _L_SHIN = 0.300
 
 _PARAMS: dict[str, float] = {
-    "z_nom": 0.606,
-    "ramp_s": 0.9385094914065883,
-    "freq_start": 2.1277313534789517,
-    "freq": 2.319794662838544,
-    "vx_des": 2.36,
-    "pitch_des": 0.09971010284638286,
-    "lift": 0.11,
-    "push_z": -0.008284853063730627,
-    "k_rx": 0.290074613695516,
-    "k_vx": 0.02,
-    "k_p_td": 0.3915267753966416,
-    "k_d_td": 0.008880016086823086,
-    "x_td_bias": 0.006666628915612482,
-    "rear_k": 0.3473377767495654,
-    "x_push": 0.1476223013782284,
-    "k_ry": 0.4497779698981116,
-    "k_vy": 0.09216786883651772,
-    "k_r_td": 0.027031207911816135,
-    "sw_width": 0.008636633010080894,
-    "sw_p_comp": 0.7420168876972184,
-    "ank_dorsi": 0.06919043702001768,
-    "ank_push": 0.0699086135096622,
-    "ank_bias": -0.00868951935216444,
-    "k_ap": 0.03714726741385894,
-    "k_p_st": 0.38202775588115656,
-    "k_d_st": 0.022137293148269045,
-    "sway": 0.03810131907133473,
-    "k_r_st": 0.2560852404869559,
-    "k_dr_st": 0.019974433475256723,
-    "ar_ratio": 0.4742896119093486,
-    "k_y_vy": 0.15,
-    "k_y_yaw": 0.3410399811011122,
-    "k_vy_yaw": 0.07062698965231995,
-    "k_yaw": 0.16893752688206046,
-    "k_wz": 0.003309641329160196,
-    "waist_p": -0.05,
-    "k_wr": 0.08839165240264613,
-    "waist_yaw_amp": 0.07904912685763377,
-    "arm_amp": 0.3819346801130656,
-    "arm_bias": 0.23883047404497204,
-    "elbow_bend": 0.9418122503287395,
-    "h_lift": 0.04,
+    "z_nom": 0.5619,
+    "ramp_s": 0.77211,
+    "freq_start": 2.58055,
+    "freq": 2.8315,
+    "vx_des": 3.45613,
+    "pitch_des": 0.12965,
+    "lift": 0.14482,
+    "push_z": 0.03114,
+    "k_rx": 0.143,
+    "k_vx": 0.04629,
+    "k_p_td": 0.19126,
+    "k_d_td": 0.01433,
+    "x_td_bias": -0.02267,
+    "rear_k": 0.19263,
+    "x_push": 0.18162,
+    "k_ry": 0.36454,
+    "k_vy": 0.04017,
+    "k_r_td": 0.0265,
+    "sw_width": 0.01727,
+    "sw_p_comp": 0.4879,
+    "ank_dorsi": 0.03854,
+    "ank_push": 0.15775,
+    "ank_bias": -0.03116,
+    "k_ap": 0.12216,
+    "k_p_st": 0.21306,
+    "k_d_st": 0.04776,
+    "sway": 0.04648,
+    "k_r_st": 0.15662,
+    "k_dr_st": 0.0348,
+    "ar_ratio": 0.47429,
+    "k_y_vy": 0.28523,
+    "k_y_yaw": 0.78046,
+    "k_vy_yaw": 0.06032,
+    "k_yaw": 0.30062,
+    "k_wz": 0.00677,
+    "waist_p": 0.11828,
+    "k_wr": -0.00442,
+    "waist_yaw_amp": -0.15283,
+    "arm_amp": 0.4009,
+    "arm_bias": 0.2248,
+    "elbow_bend": 1.03159,
+    "h_lift": 0.055,
     "h_sig": 0.26,
-    "h_dorsi": 0.14,
+    "h_dorsi": 0.035,
 }
 
 
@@ -86,7 +86,7 @@ def _quat_to_euler(q: np.ndarray) -> tuple[float, float, float]:
 
 
 class NaivePolicy(AthletePolicy):
-    """Cautious walking gait with high-knee step-over near each hurdle (Bronze-tier baseline)."""
+    """Steady running gait with high-knee step-over near each hurdle."""
 
     name = "hurdles_110m_naive"
 
@@ -102,6 +102,12 @@ class NaivePolicy(AthletePolicy):
 
     def reset(self, meta: dict[str, Any]) -> None:
         self.helper = G1StandingHelper(meta)
+        # Set the gait's calibrated start pose independently of SDK defaults.
+        self.helper.stand_action = self.helper.set_joints(
+            self.helper.stand_action,
+            {"left_shoulder_pitch_joint": 0.0, "right_shoulder_pitch_joint": 0.0,
+             "right_hand_thumb_1_joint": 0.724312},
+        )
         self.dt = float(meta["control_dt"])
         self.phase = 0.0
         self.go_elapsed = 0.0
@@ -186,7 +192,7 @@ class NaivePolicy(AthletePolicy):
                 s_h = 0.5 * (1.0 - math.cos(math.pi * u))
                 su = math.sin(math.pi * u)
                 xf = x_rear + (x_td - x_rear) * s_h
-                # Cautious high-knee step-over lift when swing foot passes near hurdle
+                # Simple high-knee step-over lift when swing foot passes near hurdle
                 if abs(d_h) < 1.2:
                     dx_f = xf - d_h
                     w_f = math.exp(-((dx_f / p["h_sig"]) ** 2)) * (su ** 0.35)

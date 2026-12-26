@@ -25,7 +25,11 @@ olympics eval --event long_jump --policy path/to/policy.py:SubmittedPolicy --iso
 olympics eval --event alpine_skiing --policy path/to/policy.py:SubmittedPolicy --isolated --sensor-mode real_sensor_vision
 ```
 
-`olympics eval` prints the full `EventResult` as JSON: best mark, points, medal, valid attempts, per-attempt fouls and metrics. `--video-dir <dir>` also renders MP4s.
+`olympics eval` prints the event result as JSON, including the best mark, points, medal, valid attempts, fouls and per-attempt metrics. The development CLI uses `null` for missing finish times and keeps any progress points. `--video-dir <dir>` also renders MP4s.
+
+In a source install of this development version, check `passed` for the [event decision](scoring-rules.md#event-qualification). Compare `silver_attempts` and `mean_normalized_score` to see how consistently the controller reaches silver. A custom seed list outside the configured schedule sets `diagnostic_only` to true. Use the default five seeds to compare controllers.
+
+The baseline command `olympics verify` checks the nominal seed by default. Add `--full` to see five-seed pass decisions. Its exit status checks that the baselines are ordered as expected.
 
 ## Install from source (development)
 

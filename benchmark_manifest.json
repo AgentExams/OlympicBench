@@ -1,23 +1,66 @@
 {
   "benchmark": "olympicbench",
-  "version": "1.3.0",
-  "generated_at_utc": "2026-12-07T15:23:18.549284+00:00",
+  "version": "1.4.0.dev0",
+  "scoring_revision": "course-anchors-v2",
+  "qualification_revision": "best-of-five-v1",
+  "runtime": {
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5"
+  },
+  "generated_at_utc": "2026-12-15T17:29:51.194157+00:00",
   "humanoid_model": "assets/menagerie/unitree_g1/g1_with_hands.xml",
   "menagerie_commit": "526cc497b73413ecd990200b926be9357c6e6b26",
-  "core_sha256": "163a4188b5109c90f5312871ef29be23f8eadd1e79253fea872fc8ca110d72b0",
-  "sdk_sha256": "e229ccfddac3601d66765e27ceb26b2e9312c340f425b4ee808ee2e976c6dcc0",
+  "core_sha256": "c7484ba6bf9d8ba0d8c6d1cada45d395860c900c46ce9867dfb7c4efd1665e59",
+  "sdk_sha256": "9d3d539d018f6e797390197abf03ad84967f05d7d48754310e6e75e73a85e0e1",
   "assets_sha256": "0d5c91433e0eccb76e7e62a463240fd773edee8968ba99436ea3f40a988daa0b",
   "event_count": 19,
   "totals": {
     "all": {
       "null": 0.0,
-      "naive": 9616.49,
-      "reference": 17067.39
+      "naive": 9171.42,
+      "reference": 16424.35
     },
     "decathlon": {
       "null": 0.0,
-      "naive": 5094.349999999999,
-      "reference": 8915.64
+      "naive": 5016.44,
+      "reference": 8799.26
+    },
+    "passed_points": {
+      "null": 0.0,
+      "naive": 0.0,
+      "reference": 16424.35
+    },
+    "passed_events": {
+      "null": 0,
+      "naive": 0,
+      "reference": 19
+    },
+    "qualification_counts": {
+      "passed": {
+        "null": 0,
+        "naive": 0,
+        "reference": 19
+      },
+      "passes_three_valid": {
+        "null": 0,
+        "naive": 0,
+        "reference": 19
+      },
+      "passes_mean": {
+        "null": 0,
+        "naive": 0,
+        "reference": 18
+      },
+      "passes_repeated": {
+        "null": 0,
+        "naive": 0,
+        "reference": 18
+      },
+      "passes_gold": {
+        "null": 0,
+        "naive": 0,
+        "reference": 15
+      }
     }
   },
   "certified_human_records": {
@@ -631,40 +674,40 @@
     },
     "alpine_skiing": {
       "event_id": "alpine_skiing",
-      "official_event_name": "Alpine Skiing Slalom (Single Run)",
+      "official_event_name": "Alpine Skiing Slalom (two-run Olympic result)",
       "governing_body": "FIS",
       "unit": "s",
       "higher_is_better": false,
       "mens_wr": {
-        "value": 48.1,
-        "display": "48.10 s (~12.5 m/s, 600 m run)",
+        "value": 104.09,
+        "display": "1:44.09 (54.30 + 49.79 s)",
         "athlete": "Cl\u00e9ment No\u00ebl (FRA)",
         "year": 2022,
         "venue": "Beijing Olympics"
       },
       "mens_or": {
-        "value": 48.1,
-        "display": "48.10 s (1:44.09 two-run)",
+        "value": 104.09,
+        "display": "1:44.09 (two runs)",
         "athlete": "Cl\u00e9ment No\u00ebl (FRA)",
         "year": 2022,
         "venue": "Beijing Olympics"
       },
       "womens_wr": {
-        "value": 49.55,
-        "display": "49.55 s (1:44.98 two-run)",
+        "value": 104.98,
+        "display": "1:44.98 (two runs)",
         "athlete": "Petra Vlhov\u00e1 (SVK)",
         "year": 2022,
         "venue": "Beijing Olympics"
       },
       "paris_2024_mens_gold": {
-        "value": 48.1,
-        "display": "48.10 s (Beijing 2022 Gold)",
+        "value": 104.09,
+        "display": "1:44.09 (Beijing 2022 Gold)",
         "athlete": "Cl\u00e9ment No\u00ebl (FRA)",
         "year": 2022,
         "venue": "Beijing Olympics"
       },
       "course_equiv_human_wr": 5.2,
-      "course_equiv_note": "Standing-start 44 m (5-gate) slalom split equivalent of Olympic Gold slalom pace (~5.20 s incl. start acceleration)",
+      "course_equiv_note": "44 m, five gates. 5.20 s is a benchmark estimate, not an Olympic split.",
       "scaled_course_label": "Alpine Skiing Slalom (44m / 5 gates, G1-scaled)"
     },
     "golf_drive": {
@@ -703,7 +746,7 @@
       },
       "course_equiv_human_wr": 320.0,
       "course_equiv_note": "Fairway carry distance comparison (elite human ~320 m carry vs G1 0.82 m torque-scaled driver with 45.9 g ball)",
-      "scaled_course_label": "Golf Long Drive (24m Fairway Carry)"
+      "scaled_course_label": "Golf Long Drive (carry on a 24 m wide fairway)"
     },
     "shooting_pistol": {
       "event_id": "shooting_pistol",
@@ -740,8 +783,8 @@
         "venue": "Paris Olympics"
       },
       "course_equiv_human_wr": 51.35,
-      "course_equiv_note": "5-shot series equivalent of 246.5/24 ISSF Finals WR (10.27 pts/shot -> 51.35 pts; 5-shot max 54.5 pts)",
-      "scaled_course_label": "10m Air Pistol (5-shot ISSF decimal series)"
+      "course_equiv_note": "Illustrative pro rata score only. Enlarged simulation zones prevent direct comparison.",
+      "scaled_course_label": "10m Air Pistol (simulated series, enlarged scoring zones)"
     }
   },
   "events": {
@@ -754,7 +797,7 @@
       "bronze": 16.5,
       "silver": 12.0,
       "gold": 9.2,
-      "wr": 7.8,
+      "wr": 5.2,
       "eval_seeds": [
         0,
         101,
@@ -764,14 +807,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Alpine Skiing Slalom (44m / 5 gates, G1-scaled)",
-        "human_wr_display": "48.10 s (~12.5 m/s, 600 m run)",
+        "human_wr_display": "1:44.09 (54.30 + 49.79 s)",
         "human_wr_athlete": "Cl\u00e9ment No\u00ebl (FRA)",
-        "human_or_display": "48.10 s (1:44.09 two-run)",
-        "paris_2024_gold": "48.10 s (Beijing 2022 Gold)",
+        "human_or_display": "1:44.09 (two runs)",
+        "paris_2024_gold": "1:44.09 (Beijing 2022 Gold)",
         "course_equiv_wr": 5.2,
-        "pct_of_human_wr": 60.4,
-        "stature_scaled_pct": 71.5,
+        "pct_of_human_wr": 60.8,
+        "stature_scaled_pct": 72.0,
         "beats_human_course_wr": false
       },
       "null": {
@@ -784,33 +828,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "GATE_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "GATE_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "GATE_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "GATE_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "GATE_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 15.0651,
-        "mean_raw": 16.4237,
-        "std_raw": 1.0994,
-        "pts": 479.72,
-        "mean_pts": 410.86,
-        "std_pts": 51.61,
-        "mean_cot": 0.158,
+        "best": 15.0045,
+        "mean_raw": 16.4796,
+        "std_raw": 1.1007,
+        "pts": 483.08,
+        "mean_pts": 424.62,
+        "std_pts": 32.72,
+        "mean_cot": 0.155,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 17.0779,
+            "pts": 397.14,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 15.9273,
+            "pts": 431.82,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 18.2425,
+            "pts": 391.38,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 16.1457,
+            "pts": 419.68,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 15.0045,
+            "pts": 483.08,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 8.6119,
-        "mean_raw": 8.8981,
-        "std_raw": 0.2992,
-        "pts": 913.01,
-        "mean_pts": 883.97,
-        "std_pts": 29.23,
-        "mean_cot": 0.052,
+        "best": 8.5516,
+        "mean_raw": 8.8417,
+        "std_raw": 0.2928,
+        "pts": 889.52,
+        "mean_pts": 872.12,
+        "std_pts": 18.5,
+        "mean_cot": 0.048,
         "medal": "GOLD",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 4,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 8.9725,
+            "pts": 865.3,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 8.6908,
+            "pts": 882.0,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 9.355,
+            "pts": 838.93,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 8.6387,
+            "pts": 884.87,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 8.5516,
+            "pts": 889.52,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "22733a4c8af5495e7ec28626349dbbdbe0dc1486f53d189954b1df0b56045ecf"
+      "code_sha256": "3d8c21012ce3980ebf598d836b9565008694e034ffda81c050424d02c2e88e65"
     },
     "curling": {
       "event_id": "curling",
@@ -831,14 +1062,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": false,
         "scaled_course_label": "Curling Draw-to-Button (12m G1-scaled sheet)",
         "human_wr_display": "99.5 pts (~1.3 cm to pin)",
         "human_wr_athlete": "Niklas Edin (SWE) / Elite DSC",
         "human_or_display": "98.0 pts (~5.0 cm DSC avg)",
         "paris_2024_gold": "98.0 pts (Beijing 2022 Gold DSC)",
         "course_equiv_wr": 99.5,
-        "pct_of_human_wr": 95.5,
-        "stature_scaled_pct": 133.8,
+        "pct_of_human_wr": 92.8,
+        "stature_scaled_pct": 92.8,
         "beats_human_course_wr": false
       },
       "null": {
@@ -851,33 +1083,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 58.3476,
-        "mean_raw": 35.8047,
-        "std_raw": 21.0216,
-        "pts": 563.82,
-        "mean_pts": 350.84,
-        "std_pts": 203.04,
-        "mean_cot": 0.941,
+        "best": 44.3231,
+        "mean_raw": 8.8646,
+        "std_raw": 17.7292,
+        "pts": 438.6,
+        "mean_pts": 87.72,
+        "std_pts": 175.44,
+        "mean_cot": 1.491,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 44.3231,
+            "pts": 438.6,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 0.0,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 0.0,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 0.0,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 0.0,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 95.0014,
-        "mean_raw": 70.696,
-        "std_raw": 12.5894,
-        "pts": 950.02,
-        "mean_pts": 686.51,
-        "std_pts": 135.2,
-        "mean_cot": 1.241,
+        "best": 92.302,
+        "mean_raw": 42.531,
+        "std_raw": 37.4397,
+        "pts": 920.02,
+        "mean_pts": 420.97,
+        "std_pts": 370.08,
+        "mean_cot": 1.536,
         "medal": "GOLD",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 2,
+        "gold_attempts": 1,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 78.1559,
+            "pts": 762.84,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 92.302,
+            "pts": 920.02,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 0.0,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 37.4509,
+            "pts": 374.51,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 4.7464,
+            "pts": 47.46,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "71ee5e5f11bc48fc19bbe1469355fc6f0a8b1c5435df4553902a11ddd440cced"
+      "code_sha256": "4ce78fde239f7bb33d1b06f0e860ddcc830b07e4574cfde341e57c382fc83105"
     },
     "cycling": {
       "event_id": "cycling",
@@ -888,7 +1307,7 @@
       "bronze": 13.0,
       "silver": 9.2,
       "gold": 7.2,
-      "wr": 5.2,
+      "wr": 6.2,
       "eval_seeds": [
         0,
         101,
@@ -898,14 +1317,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Track Cycling TT (60m G1-scaled)",
         "human_wr_display": "16.886 s (250m) / 55.433 s (1km)",
         "human_wr_athlete": "Leigh Hoffman / Jeffrey Hoogland",
         "human_or_display": "16.886 s (250m standing start)",
         "paris_2024_gold": "16.886 s (250m lap 1)",
         "course_equiv_wr": 6.2,
-        "pct_of_human_wr": 87.5,
-        "stature_scaled_pct": 103.6,
+        "pct_of_human_wr": 87.6,
+        "stature_scaled_pct": 103.7,
         "beats_human_course_wr": false
       },
       "null": {
@@ -918,33 +1338,222 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 12.1974,
-        "mean_raw": 12.8438,
-        "std_raw": 0.709,
-        "pts": 452.8,
-        "mean_pts": 421.17,
-        "std_pts": 28.03,
-        "mean_cot": 0.125,
+        "best": 12.199,
+        "mean_raw": 12.8451,
+        "std_raw": 0.7097,
+        "pts": 452.7,
+        "mean_pts": 424.78,
+        "std_pts": 23.06,
+        "mean_cot": 0.122,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 12.9359,
+            "pts": 404.22,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 12.7143,
+            "pts": 418.8,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 14.1473,
+            "pts": 397.44,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 12.199,
+            "pts": 452.7,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 12.2288,
+            "pts": 450.74,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 7.082,
-        "mean_raw": 7.3668,
-        "std_raw": 0.2709,
-        "pts": 858.85,
-        "mean_pts": 832.26,
-        "std_pts": 26.02,
-        "mean_cot": 0.621,
+        "best": 7.0813,
+        "mean_raw": 7.3363,
+        "std_raw": 0.2935,
+        "pts": 867.81,
+        "mean_pts": 671.23,
+        "std_pts": 336.8,
+        "mean_cot": 0.618,
         "medal": "GOLD",
-        "valid": 5,
-        "total": 5
+        "valid": 4,
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 4,
+        "gold_attempts": 2,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 7.3464,
+            "pts": 835.36,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "TRACK_BOUNDS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 7.812,
+            "pts": 788.8,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 7.1055,
+            "pts": 864.17,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 7.0813,
+            "pts": 867.81,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "88f5707501d52ac8af39bd41a63e5ff971a3aa9c866775b1540d98f728d884f3"
+      "code_sha256": "f0b8d5d336a66911ab4bde008e66aafe0f40ea52f8fd7d22779b6e7f47482c00"
     },
     "discus_throw": {
       "event_id": "discus_throw",
@@ -955,7 +1564,7 @@
       "bronze": 2.0,
       "silver": 6.0,
       "gold": 11.5,
-      "wr": 52.9,
+      "wr": 75.56,
       "eval_seeds": [
         0,
         101,
@@ -965,14 +1574,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Discus Throw (Men 2.0 kg / Women 1.0 kg)",
         "human_wr_display": "75.56 m",
         "human_wr_athlete": "Mykolas Alekna (LTU)",
         "human_or_display": "70.00 m",
         "paris_2024_gold": "70.00 m",
         "course_equiv_wr": 75.56,
-        "pct_of_human_wr": 20.3,
-        "stature_scaled_pct": 28.4,
+        "pct_of_human_wr": 18.8,
+        "stature_scaled_pct": 26.4,
         "beats_human_course_wr": false
       },
       "null": {
@@ -985,33 +1595,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 2.5032,
-        "mean_raw": 2.256,
-        "std_raw": 0.1529,
-        "pts": 431.45,
-        "mean_pts": 416.0,
-        "std_pts": 9.55,
-        "mean_cot": 1.39,
+        "best": 2.4638,
+        "mean_raw": 2.316,
+        "std_raw": 0.1052,
+        "pts": 428.99,
+        "mean_pts": 419.75,
+        "std_pts": 6.57,
+        "mean_cot": 1.411,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 2.345,
+            "pts": 421.56,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 2.3656,
+            "pts": 422.85,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 2.4638,
+            "pts": 428.99,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 2.1552,
+            "pts": 409.7,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 2.2503,
+            "pts": 415.64,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 15.3087,
-        "mean_raw": 14.87,
-        "std_raw": 0.275,
-        "pts": 863.8,
-        "mean_pts": 862.21,
-        "std_pts": 1.0,
-        "mean_cot": 10.936,
+        "best": 14.22,
+        "mean_raw": 13.9611,
+        "std_raw": 0.2178,
+        "pts": 897.44,
+        "mean_pts": 894.77,
+        "std_pts": 2.32,
+        "mean_cot": 10.603,
         "medal": "GOLD",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 5,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 13.9054,
+            "pts": 894.26,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 14.22,
+            "pts": 897.44,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 13.5825,
+            "pts": 890.68,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 14.1136,
+            "pts": 896.39,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 13.9841,
+            "pts": 895.08,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "f15e32958b63c1d5470f64b657a84d598bd1feea2acb1f45262378dcc289e2c0"
+      "code_sha256": "8af97d9f6ee28135308e00d0604a30c3b289504e5e1346eeb228a8493311d027"
     },
     "freestyle_skiing": {
       "event_id": "freestyle_skiing",
@@ -1032,14 +1829,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": false,
         "scaled_course_label": "Freestyle Skiing Big Air (G1-scaled ramp)",
         "human_wr_display": "98.00 pts",
         "human_wr_athlete": "Birk Ruud (NOR)",
         "human_or_display": "95.75 pts",
         "paris_2024_gold": "95.75 pts (Beijing 2022 Gold)",
         "course_equiv_wr": 98.0,
-        "pct_of_human_wr": 94.6,
-        "stature_scaled_pct": 132.6,
+        "pct_of_human_wr": 87.7,
+        "stature_scaled_pct": 87.7,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1052,33 +1850,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_TAKEOFF_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_TAKEOFF_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_TAKEOFF_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_TAKEOFF_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_TAKEOFF_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 48.25,
-        "mean_raw": 45.566,
-        "std_raw": 1.6879,
-        "pts": 467.93,
-        "mean_pts": 438.76,
-        "std_pts": 18.35,
-        "mean_cot": 0.141,
+        "best": 48.41,
+        "mean_raw": 46.336,
+        "std_raw": 2.759,
+        "pts": 469.67,
+        "mean_pts": 449.23,
+        "std_pts": 25.89,
+        "mean_cot": 0.054,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 47.98,
+            "pts": 465.0,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 48.41,
+            "pts": 469.67,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 47.56,
+            "pts": 460.43,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 40.92,
+            "pts": 398.74,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 46.81,
+            "pts": 452.28,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 92.69,
-        "mean_raw": 90.8475,
-        "std_raw": 1.639,
-        "pts": 943.11,
-        "mean_pts": 738.69,
-        "std_pts": 369.68,
-        "mean_cot": 0.463,
+        "best": 85.96,
+        "mean_raw": 82.774,
+        "std_raw": 2.3598,
+        "pts": 871.0,
+        "mean_pts": 837.17,
+        "std_pts": 24.94,
+        "mean_cot": 0.352,
         "medal": "GOLD",
-        "valid": 4,
-        "total": 5
+        "valid": 5,
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 1,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 83.9,
+            "pts": 848.95,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 85.96,
+            "pts": 871.0,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 83.35,
+            "pts": 843.16,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 78.89,
+            "pts": 796.21,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 81.77,
+            "pts": 826.53,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "e24c8731d012fc43583359620ce37efef5317a24f6f419942561c2da6ac75c52"
+      "code_sha256": "c150a73c224fd6f99b61b1bb78307183e187fbc7305ae923c4bc6d92ea703800"
     },
     "golf_drive": {
       "event_id": "golf_drive",
@@ -1089,7 +2074,7 @@
       "bronze": 30.0,
       "silver": 80.0,
       "gold": 120.0,
-      "wr": 175.0,
+      "wr": 320.0,
       "eval_seeds": [
         0,
         101,
@@ -1099,14 +2084,15 @@
       ],
       "human_comparison": {
         "known": true,
-        "scaled_course_label": "Golf Long Drive (24m Fairway Carry)",
+        "comparable": true,
+        "scaled_course_label": "Golf Long Drive (carry on a 24 m wide fairway)",
         "human_wr_display": "390.4 m (427 yd)",
         "human_wr_athlete": "Kyle Berkshire (USA)",
         "human_or_display": "302.7 m (331 yd)",
         "paris_2024_gold": "284.4 m (311 yd avg)",
         "course_equiv_wr": 320.0,
-        "pct_of_human_wr": 43.6,
-        "stature_scaled_pct": 61.1,
+        "pct_of_human_wr": 27.3,
+        "stature_scaled_pct": 38.3,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1119,33 +2105,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_STRIKE_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_STRIKE_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_STRIKE_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_STRIKE_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_STRIKE_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 64.4908,
-        "mean_raw": 41.4112,
-        "std_raw": 18.161,
-        "pts": 572.45,
-        "mean_pts": 426.57,
-        "std_pts": 144.98,
-        "mean_cot": 2.355,
+        "best": 32.5803,
+        "mean_raw": 31.9436,
+        "std_raw": 0.8232,
+        "pts": 412.9,
+        "mean_pts": 409.72,
+        "std_pts": 4.12,
+        "mean_cot": 2.456,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 32.5803,
+            "pts": 412.9,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 32.293,
+            "pts": 411.46,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 30.3475,
+            "pts": 401.74,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 31.9958,
+            "pts": 409.98,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 32.5012,
+            "pts": 412.51,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 139.4989,
-        "mean_raw": 90.1741,
-        "std_raw": 40.7436,
-        "pts": 903.18,
-        "mean_pts": 679.79,
-        "std_pts": 205.76,
-        "mean_cot": 2.353,
-        "medal": "GOLD",
+        "best": 87.3792,
+        "mean_raw": 85.5802,
+        "std_raw": 1.1475,
+        "pts": 686.9,
+        "mean_pts": 677.9,
+        "std_pts": 5.74,
+        "mean_cot": 6.225,
+        "medal": "SILVER",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 0,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": false,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 85.988,
+            "pts": 679.94,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 84.1796,
+            "pts": 670.9,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 84.5083,
+            "pts": 672.54,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 85.8461,
+            "pts": 679.23,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 87.3792,
+            "pts": 686.9,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "71d9632d1586926f4df43bfb7d00222f22e43fb2aeb1cce4c644160ffc411ea3"
+      "code_sha256": "b95426f8f5b6652bcbec8aaf320b4ea2b2b1f9bf601b6defa884fc20f770e707"
     },
     "hammer_throw": {
       "event_id": "hammer_throw",
@@ -1156,7 +2329,7 @@
       "bronze": 4.0,
       "silver": 7.5,
       "gold": 11.0,
-      "wr": 16.5,
+      "wr": 86.74,
       "eval_seeds": [
         0,
         101,
@@ -1166,14 +2339,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Hammer Throw (Men 7.26 kg / Women 4 kg)",
         "human_wr_display": "86.74 m",
         "human_wr_athlete": "Yuriy Sedykh (URS)",
         "human_or_display": "84.80 m",
         "paris_2024_gold": "84.12 m",
         "course_equiv_wr": 86.74,
-        "pct_of_human_wr": 17.1,
-        "stature_scaled_pct": 23.9,
+        "pct_of_human_wr": 13.9,
+        "stature_scaled_pct": 19.4,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1186,33 +2360,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 5.7634,
-        "mean_raw": 4.8677,
-        "std_raw": 0.4846,
-        "pts": 525.96,
-        "mean_pts": 461.98,
-        "std_pts": 34.61,
-        "mean_cot": 4.786,
+        "best": 4.4524,
+        "mean_raw": 4.08,
+        "std_raw": 0.2109,
+        "pts": 432.31,
+        "mean_pts": 404.49,
+        "std_pts": 16.36,
+        "mean_cot": 7.694,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 4.0177,
+            "pts": 401.26,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 3.8395,
+            "pts": 383.95,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 3.9463,
+            "pts": 394.63,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 4.1442,
+            "pts": 410.3,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 4.4524,
+            "pts": 432.31,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 14.8172,
-        "mean_raw": 12.8482,
-        "std_raw": 1.0507,
-        "pts": 954.11,
-        "mean_pts": 900.41,
-        "std_pts": 28.66,
-        "mean_cot": 11.087,
+        "best": 12.0289,
+        "mean_raw": 11.3398,
+        "std_raw": 0.4361,
+        "pts": 882.62,
+        "mean_pts": 861.35,
+        "std_pts": 15.84,
+        "mean_cot": 17.113,
         "medal": "GOLD",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 4,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 11.0232,
+            "pts": 851.3,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 12.0289,
+            "pts": 882.62,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 11.2888,
+            "pts": 863.16,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 10.7782,
+            "pts": 837.33,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 11.5799,
+            "pts": 872.36,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "df22daaf559f1fbe73eab8bdcfb63df627b43f15e515972f09affee1cc732108"
+      "code_sha256": "d76cf3a8f9c7d756a43f2a9fd55cd689a193e04a8a220d0ab32bf95760d08ee2"
     },
     "high_jump": {
       "event_id": "high_jump",
@@ -1223,7 +2584,7 @@
       "bronze": 0.48,
       "silver": 0.68,
       "gold": 0.86,
-      "wr": 1.72,
+      "wr": 2.45,
       "eval_seeds": [
         0,
         101,
@@ -1233,14 +2594,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "High Jump",
         "human_wr_display": "2.45 m",
         "human_wr_athlete": "Javier Sotomayor (CUB)",
         "human_or_display": "2.39 m",
         "paris_2024_gold": "2.36 m",
         "course_equiv_wr": 2.45,
-        "pct_of_human_wr": 38.6,
-        "stature_scaled_pct": 54.1,
+        "pct_of_human_wr": 39.2,
+        "stature_scaled_pct": 55.0,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1253,33 +2615,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 0.6195,
-        "mean_raw": 0.5978,
-        "std_raw": 0.0198,
-        "pts": 574.38,
-        "mean_pts": 547.3,
-        "std_pts": 24.74,
-        "mean_cot": 4.646,
+        "best": 0.5685,
+        "mean_raw": 0.5259,
+        "std_raw": 0.0289,
+        "pts": 510.62,
+        "mean_pts": 457.35,
+        "std_pts": 36.11,
+        "mean_cot": 4.633,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 0.5685,
+            "pts": 510.62,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 0.5119,
+            "pts": 439.88,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 0.482,
+            "pts": 402.5,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 0.5412,
+            "pts": 476.5,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 0.5258,
+            "pts": 457.25,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 0.9459,
-        "mean_raw": 0.8844,
-        "std_raw": 0.0482,
-        "pts": 864.98,
-        "mean_pts": 846.1,
-        "std_pts": 20.29,
-        "mean_cot": 5.205,
+        "best": 0.9615,
+        "mean_raw": 0.8857,
+        "std_raw": 0.0515,
+        "pts": 903.09,
+        "mean_pts": 861.09,
+        "std_pts": 39.85,
+        "mean_cot": 3.507,
         "medal": "GOLD",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 4,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 0.9615,
+            "pts": 903.09,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 0.9071,
+            "pts": 883.23,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 0.8725,
+            "pts": 861.89,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 0.8027,
+            "pts": 786.33,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 0.8849,
+            "pts": 870.93,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "f4697ffd2807470b5ac017a302d18b902dece8c2d0b253e5a574cffa78929ee1"
+      "code_sha256": "5251569b0b34043361689ea1a61335967a55aa7abf9cbbb72a29df2b65181359"
     },
     "hurdles_110m": {
       "event_id": "hurdles_110m",
@@ -1290,7 +2839,7 @@
       "bronze": 24.0,
       "silver": 16.0,
       "gold": 11.5,
-      "wr": 8.5,
+      "wr": 3.42,
       "eval_seeds": [
         0,
         101,
@@ -1300,14 +2849,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "110m Hurdles (22m / 5 hurdles, G1-scaled)",
         "human_wr_display": "12.80 s",
         "human_wr_athlete": "Aries Merritt (USA)",
         "human_or_display": "12.91 s",
         "paris_2024_gold": "12.99 s",
         "course_equiv_wr": 3.42,
-        "pct_of_human_wr": 35.2,
-        "stature_scaled_pct": 41.6,
+        "pct_of_human_wr": 32.9,
+        "stature_scaled_pct": 38.9,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1320,33 +2870,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 20.2495,
-        "mean_raw": 20.3273,
-        "std_raw": 0.0439,
-        "pts": 517.2,
-        "mean_pts": 514.77,
-        "std_pts": 1.37,
-        "mean_cot": 1.896,
+        "best": 18.0633,
+        "mean_raw": 18.1573,
+        "std_raw": 0.0691,
+        "pts": 585.52,
+        "mean_pts": 582.58,
+        "std_pts": 2.16,
+        "mean_cot": 1.778,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 18.252,
+            "pts": 579.62,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 18.0633,
+            "pts": 585.52,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 18.2153,
+            "pts": 580.77,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 18.1055,
+            "pts": 584.2,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 18.1506,
+            "pts": 582.79,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 9.7295,
-        "mean_raw": 9.8949,
-        "std_raw": 0.0952,
-        "pts": 938.52,
-        "mean_pts": 930.25,
-        "std_pts": 4.76,
-        "mean_cot": 1.746,
+        "best": 10.4073,
+        "mean_raw": 10.4573,
+        "std_raw": 0.0396,
+        "pts": 889.36,
+        "mean_pts": 887.86,
+        "std_pts": 1.19,
+        "mean_cot": 2.38,
         "medal": "GOLD",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 5,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 10.526,
+            "pts": 885.78,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 10.4473,
+            "pts": 888.17,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 10.4073,
+            "pts": 889.36,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 10.4375,
+            "pts": 888.46,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 10.4686,
+            "pts": 887.53,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "9498aed181557058aacca6498c3fce6938e180e0b8c63114f22f139756d42b9c"
+      "code_sha256": "c4bd0cf907a32d4d9195b1da3f18c9597c5d5b304b6e8e600e7fa6a9377a1ea3"
     },
     "javelin_throw": {
       "event_id": "javelin_throw",
@@ -1357,7 +3094,7 @@
       "bronze": 1.6,
       "silver": 3.2,
       "gold": 4.6,
-      "wr": 25.0,
+      "wr": 98.48,
       "eval_seeds": [
         0,
         101,
@@ -1367,14 +3104,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Javelin Throw (Men 800 g / Women 600 g)",
         "human_wr_display": "98.48 m",
         "human_wr_athlete": "Jan Zelezny (CZE)",
         "human_or_display": "92.97 m",
         "paris_2024_gold": "92.97 m",
         "course_equiv_wr": 98.48,
-        "pct_of_human_wr": 4.9,
-        "stature_scaled_pct": 6.9,
+        "pct_of_human_wr": 5.0,
+        "stature_scaled_pct": 7.0,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1387,33 +3125,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 2.1046,
-        "mean_raw": 1.8695,
-        "std_raw": 0.2059,
-        "pts": 478.84,
-        "mean_pts": 352.58,
-        "std_pts": 178.95,
-        "mean_cot": 1.786,
+        "best": 2.128,
+        "mean_raw": 1.9777,
+        "std_raw": 0.1515,
+        "pts": 482.5,
+        "mean_pts": 459.02,
+        "std_pts": 23.68,
+        "mean_cot": 2.177,
         "medal": "BRONZE",
-        "valid": 4,
-        "total": 5
+        "valid": 5,
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 1.8154,
+            "pts": 433.66,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 2.0749,
+            "pts": 474.2,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 2.128,
+            "pts": 482.5,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 1.7727,
+            "pts": 426.98,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 2.0977,
+            "pts": 477.77,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 4.8307,
-        "mean_raw": 4.3947,
-        "std_raw": 0.3864,
-        "pts": 851.7,
-        "mean_pts": 811.76,
-        "std_pts": 46.79,
-        "mean_cot": 8.84,
+        "best": 4.928,
+        "mean_raw": 4.5018,
+        "std_raw": 0.4038,
+        "pts": 875.83,
+        "mean_pts": 828.86,
+        "std_pts": 51.01,
+        "mean_cot": 8.278,
         "medal": "GOLD",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 2,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 4.4389,
+            "pts": 826.99,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 4.4936,
+            "pts": 834.8,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 3.792,
+            "pts": 734.57,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 4.928,
+            "pts": 875.83,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 4.8564,
+            "pts": 872.13,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "bc092adef884859447e97da4facce802379a7457856d7774c219d39f1ef85220"
+      "code_sha256": "de3a637974a4940ce828463677664694b1344a90df31156b77054b68d2bfb967"
     },
     "long_jump": {
       "event_id": "long_jump",
@@ -1424,7 +3349,7 @@
       "bronze": 0.6,
       "silver": 1.15,
       "gold": 1.65,
-      "wr": 2.4,
+      "wr": 8.95,
       "eval_seeds": [
         0,
         101,
@@ -1434,14 +3359,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Long Jump",
         "human_wr_display": "8.95 m",
         "human_wr_athlete": "Mike Powell (USA)",
         "human_or_display": "8.90 m",
         "paris_2024_gold": "8.48 m",
         "course_equiv_wr": 8.95,
-        "pct_of_human_wr": 22.8,
-        "stature_scaled_pct": 31.9,
+        "pct_of_human_wr": 20.3,
+        "stature_scaled_pct": 28.4,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1454,33 +3380,222 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "PIT_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "PIT_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "PIT_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "PIT_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "PIT_MISS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 0.8266,
-        "mean_raw": 0.7288,
-        "std_raw": 0.082,
-        "pts": 503.0,
-        "mean_pts": 458.52,
-        "std_pts": 37.28,
-        "mean_cot": 7.836,
+        "best": 0.7939,
+        "mean_raw": 0.7398,
+        "std_raw": 0.0336,
+        "pts": 488.14,
+        "mean_pts": 463.55,
+        "std_pts": 15.28,
+        "mean_cot": 7.582,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 0.7443,
+            "pts": 465.59,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 0.7129,
+            "pts": 451.32,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 0.6968,
+            "pts": 444.0,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 0.7939,
+            "pts": 488.14,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 0.7511,
+            "pts": 468.68,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 2.0369,
-        "mean_raw": 1.8445,
-        "std_raw": 0.1536,
-        "pts": 927.38,
-        "mean_pts": 887.96,
-        "std_pts": 32.07,
-        "mean_cot": 2.714,
+        "best": 1.8146,
+        "mean_raw": 1.7081,
+        "std_raw": 0.1014,
+        "pts": 886.41,
+        "mean_pts": 688.15,
+        "std_pts": 345.14,
+        "mean_cot": 2.755,
         "medal": "GOLD",
-        "valid": 5,
-        "total": 5
+        "valid": 4,
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 4,
+        "gold_attempts": 3,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 1.8146,
+            "pts": 886.41,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 1.6931,
+            "pts": 863.91,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 1.5497,
+            "pts": 809.88,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "TAKEOFF_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 1.7749,
+            "pts": 880.57,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "e318b88a3a07c41f8efe837b70c8c4e0312a9a3c3fc7197097800410a18a9b75"
+      "code_sha256": "db8a388427e6e2c026afd0eb9727edf7c315eaa1870dafe09a0743892d2c6e6c"
     },
     "pole_vault": {
       "event_id": "pole_vault",
@@ -1491,7 +3606,7 @@
       "bronze": 0.65,
       "silver": 0.88,
       "gold": 1.0,
-      "wr": 1.2,
+      "wr": 6.31,
       "eval_seeds": [
         0,
         101,
@@ -1501,14 +3616,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Pole Vault",
         "human_wr_display": "6.31 m",
         "human_wr_athlete": "Armand Duplantis (SWE)",
         "human_or_display": "6.25 m",
         "paris_2024_gold": "6.25 m",
         "course_equiv_wr": 6.31,
-        "pct_of_human_wr": 16.7,
-        "stature_scaled_pct": 23.5,
+        "pct_of_human_wr": 15.9,
+        "stature_scaled_pct": 22.3,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1521,33 +3637,242 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "BAR_KNOCKED_FOUL",
+              "NO_RELEASE",
+              "NO_PLANT_FOUL",
+              "INSUFFICIENT_BEND",
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "BAR_KNOCKED_FOUL",
+              "NO_RELEASE",
+              "NO_PLANT_FOUL",
+              "INSUFFICIENT_BEND",
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "BAR_KNOCKED_FOUL",
+              "NO_RELEASE",
+              "NO_PLANT_FOUL",
+              "INSUFFICIENT_BEND",
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "BAR_KNOCKED_FOUL",
+              "NO_RELEASE",
+              "NO_PLANT_FOUL",
+              "INSUFFICIENT_BEND",
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "BAR_KNOCKED_FOUL",
+              "NO_RELEASE",
+              "NO_PLANT_FOUL",
+              "INSUFFICIENT_BEND",
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 0.8281,
-        "mean_raw": 0.8178,
-        "std_raw": 0.0088,
-        "pts": 593.59,
-        "mean_pts": 465.96,
-        "std_pts": 233.13,
-        "mean_cot": 3.623,
+        "best": 0.8775,
+        "mean_raw": 0.8593,
+        "std_raw": 0.0146,
+        "pts": 647.28,
+        "mean_pts": 502.04,
+        "std_pts": 251.42,
+        "mean_cot": 5.375,
         "medal": "BRONZE",
         "valid": 4,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 0.8459,
+            "pts": 612.93,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 0.8699,
+            "pts": 639.02,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 0.8441,
+            "pts": 610.98,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 0.8775,
+            "pts": 647.28,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_CROSSING_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 1.0561,
-        "mean_raw": 0.9898,
-        "std_raw": 0.0654,
-        "pts": 892.08,
-        "mean_pts": 646.32,
-        "std_pts": 331.81,
-        "mean_cot": 3.893,
+        "best": 1.0058,
+        "mean_raw": 0.9852,
+        "std_raw": 0.0169,
+        "pts": 858.2,
+        "mean_pts": 825.01,
+        "std_pts": 27.8,
+        "mean_cot": 3.899,
         "medal": "GOLD",
-        "valid": 4,
-        "total": 5
+        "valid": 5,
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 1,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 1.0058,
+            "pts": 858.2,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 0.9919,
+            "pts": 836.5,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 0.9668,
+            "pts": 794.67,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 0.9637,
+            "pts": 789.5,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 0.9977,
+            "pts": 846.17,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "a3794d1bdc2230b941ecdf0c30da430dd90a7b8a3f2769223ea8059112e50977"
+      "code_sha256": "f746f1f715d7938099f90d1be669a38f01aabcc77cc1e70807413ab9ddb728b8"
     },
     "race_walk": {
       "event_id": "race_walk",
@@ -1558,7 +3883,7 @@
       "bronze": 26.0,
       "silver": 21.0,
       "gold": 18.0,
-      "wr": 14.5,
+      "wr": 4.57,
       "eval_seeds": [
         0,
         101,
@@ -1568,14 +3893,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Race Walk (20m G1-scaled)",
         "human_wr_display": "1:16:10 (4.38 m/s)",
         "human_wr_athlete": "Toshikazu Yamanishi (JPN)",
         "human_or_display": "1:18:46 (4.23 m/s)",
         "paris_2024_gold": "1:18:55 (4.22 m/s)",
         "course_equiv_wr": 4.57,
-        "pct_of_human_wr": 26.2,
-        "stature_scaled_pct": 31.1,
+        "pct_of_human_wr": 24.3,
+        "stature_scaled_pct": 28.7,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1588,33 +3914,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 23.2095,
-        "mean_raw": 23.3597,
-        "std_raw": 0.0986,
-        "pts": 539.53,
-        "mean_pts": 532.01,
-        "std_pts": 4.93,
-        "mean_cot": 2.455,
+        "best": 23.194,
+        "mean_raw": 23.4809,
+        "std_raw": 0.1668,
+        "pts": 540.3,
+        "mean_pts": 525.96,
+        "std_pts": 8.34,
+        "mean_cot": 2.474,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 23.194,
+            "pts": 540.3,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 23.552,
+            "pts": 522.4,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 23.6791,
+            "pts": 516.05,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 23.4115,
+            "pts": 529.42,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 23.5679,
+            "pts": 521.6,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 17.4139,
-        "mean_raw": 17.4817,
-        "std_raw": 0.0963,
-        "pts": 875.12,
-        "mean_pts": 872.21,
-        "std_pts": 4.13,
-        "mean_cot": 1.813,
-        "medal": "GOLD",
+        "best": 18.8451,
+        "mean_raw": 18.9597,
+        "std_raw": 0.0853,
+        "pts": 793.66,
+        "mean_pts": 786.02,
+        "std_pts": 5.69,
+        "mean_cot": 2.018,
+        "medal": "SILVER",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 0,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": false,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 19.028,
+            "pts": 781.47,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 18.912,
+            "pts": 789.2,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 18.8451,
+            "pts": 793.66,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 18.9295,
+            "pts": 788.03,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 19.0839,
+            "pts": 777.74,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "00168f401b019afeb56023d4048cf7445a825ef47e9a0f0b4defc7c6d499db97"
+      "code_sha256": "d02ce6d75a93bde85c5cda3650d03e25c3f2c1dc66fd66efa77bb70b631ccdb5"
     },
     "shooting_pistol": {
       "event_id": "shooting_pistol",
@@ -1635,14 +4148,15 @@
       ],
       "human_comparison": {
         "known": true,
-        "scaled_course_label": "10m Air Pistol (5-shot ISSF decimal series)",
+        "comparable": false,
+        "scaled_course_label": "10m Air Pistol (simulated series, enlarged scoring zones)",
         "human_wr_display": "246.5 pts (24-shot final)",
         "human_wr_athlete": "Jin Jong-oh (KOR)",
         "human_or_display": "244.8 pts (24-shot final)",
         "paris_2024_gold": "240.9 pts (24-shot final)",
         "course_equiv_wr": 51.35,
-        "pct_of_human_wr": 99.7,
-        "stature_scaled_pct": 139.7,
+        "pct_of_human_wr": 99.9,
+        "stature_scaled_pct": 99.9,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1655,33 +4169,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_SHOTS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_SHOTS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_SHOTS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_SHOTS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_SHOTS_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 26.0,
-        "mean_raw": 24.2,
-        "std_raw": 1.374,
-        "pts": 471.43,
-        "mean_pts": 439.29,
-        "std_pts": 24.54,
-        "mean_cot": 0.242,
+        "best": 30.1,
+        "mean_raw": 28.14,
+        "std_raw": 1.2027,
+        "pts": 544.64,
+        "mean_pts": 509.64,
+        "std_pts": 21.48,
+        "mean_cot": 0.145,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 30.1,
+            "pts": 544.64,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 28.9,
+            "pts": 523.21,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 27.1,
+            "pts": 491.07,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 26.9,
+            "pts": 487.5,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 27.7,
+            "pts": 501.79,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 51.2,
-        "mean_raw": 50.66,
-        "std_raw": 0.4454,
-        "pts": 950.0,
-        "mean_pts": 939.62,
-        "std_pts": 8.57,
-        "mean_cot": 0.301,
+        "best": 51.3,
+        "mean_raw": 50.74,
+        "std_raw": 0.5389,
+        "pts": 953.18,
+        "mean_pts": 942.51,
+        "std_pts": 10.29,
+        "mean_cot": 0.202,
         "medal": "GOLD",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 5,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 51.1,
+            "pts": 949.39,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 51.0,
+            "pts": 947.49,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 51.3,
+            "pts": 953.18,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 49.8,
+            "pts": 924.54,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 50.5,
+            "pts": 937.96,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "dae0ea18d7351d37b72b18a9d02c061a668c851d242e5a9605f7117b4b942eca"
+      "code_sha256": "fa41981930305fbb41b9b2950bd7ab74519304a9ec10e2bbbbaef1e9d6bc951c"
     },
     "shot_put": {
       "event_id": "shot_put",
@@ -1692,7 +4393,7 @@
       "bronze": 1.5,
       "silver": 3.0,
       "gold": 4.8,
-      "wr": 16.5,
+      "wr": 23.56,
       "eval_seeds": [
         0,
         101,
@@ -1702,14 +4403,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Shot Put (Men 7.26 kg / Women 4 kg)",
         "human_wr_display": "23.56 m",
         "human_wr_athlete": "Ryan Crouser (USA)",
         "human_or_display": "23.30 m",
         "paris_2024_gold": "22.90 m",
         "course_equiv_wr": 23.56,
-        "pct_of_human_wr": 20.5,
-        "stature_scaled_pct": 28.7,
+        "pct_of_human_wr": 31.0,
+        "stature_scaled_pct": 43.5,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1722,33 +4424,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "NO_RELEASE"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 1.818,
-        "mean_raw": 1.7431,
-        "std_raw": 0.072,
-        "pts": 453.0,
-        "mean_pts": 440.51,
-        "std_pts": 11.99,
-        "mean_cot": 1.48,
+        "best": 1.6758,
+        "mean_raw": 1.6278,
+        "std_raw": 0.0454,
+        "pts": 429.3,
+        "mean_pts": 421.3,
+        "std_pts": 7.57,
+        "mean_cot": 1.209,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 1.6604,
+            "pts": 426.73,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 1.6758,
+            "pts": 429.3,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 1.6468,
+            "pts": 424.47,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 1.5494,
+            "pts": 408.23,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 1.6067,
+            "pts": 417.78,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 4.8289,
-        "mean_raw": 3.3676,
-        "std_raw": 0.8586,
-        "pts": 850.37,
-        "mean_pts": 546.59,
-        "std_pts": 287.37,
-        "mean_cot": 7.604,
+        "best": 7.3062,
+        "mean_raw": 7.1496,
+        "std_raw": 0.0896,
+        "pts": 929.37,
+        "mean_pts": 927.25,
+        "std_pts": 1.22,
+        "mean_cot": 8.263,
         "medal": "GOLD",
-        "valid": 4,
-        "total": 5
+        "valid": 5,
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 5,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 7.3062,
+            "pts": 929.37,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 7.0735,
+            "pts": 926.21,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 7.124,
+            "pts": 926.92,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 7.0603,
+            "pts": 926.02,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 7.1841,
+            "pts": 927.75,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "8e3c9ad0f73bcb1254b34644c6e175094e7b80b1a8d5ef15d6156f5bd78a63b1"
+      "code_sha256": "65b00ad3c0dd71c33fde650b2b1b1be3cdc874fdc444c2d7adbbf346365ea8e1"
     },
     "ski_jumping": {
       "event_id": "ski_jumping",
@@ -1769,14 +4658,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Ski Jumping (HS26.5 / K20.5 G1-scaled)",
         "human_wr_display": "253.5 m (Ski Flying)",
         "human_wr_athlete": "Stefan Kraft (AUT)",
         "human_or_display": "142.0 m (Large Hill)",
         "paris_2024_gold": "140.5 m (Beijing 2022 Gold)",
         "course_equiv_wr": 26.5,
-        "pct_of_human_wr": 84.2,
-        "stature_scaled_pct": 118.1,
+        "pct_of_human_wr": 79.8,
+        "stature_scaled_pct": 79.8,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1789,33 +4679,224 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "LANDING_CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "LANDING_CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "LANDING_CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "LANDING_CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "LANDING_CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 10.7743,
-        "mean_raw": 9.8395,
-        "std_raw": 0.7265,
-        "pts": 494.76,
-        "mean_pts": 455.81,
-        "std_pts": 30.27,
-        "mean_cot": 0.101,
+        "best": 10.7129,
+        "mean_raw": 10.1347,
+        "std_raw": 0.5863,
+        "pts": 492.2,
+        "mean_pts": 374.49,
+        "std_pts": 188.52,
+        "mean_cot": 0.105,
         "medal": "BRONZE",
-        "valid": 5,
-        "total": 5
+        "valid": 4,
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 9.9606,
+            "pts": 460.86,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "LANDING_CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 9.2513,
+            "pts": 431.3,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 10.7129,
+            "pts": 492.2,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 10.6141,
+            "pts": 488.09,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 22.3231,
-        "mean_raw": 21.9039,
-        "std_raw": 0.5208,
-        "pts": 895.58,
-        "mean_pts": 708.08,
-        "std_pts": 354.23,
-        "mean_cot": 0.108,
+        "best": 21.1407,
+        "mean_raw": 20.9696,
+        "std_raw": 0.19,
+        "pts": 870.56,
+        "mean_pts": 692.12,
+        "std_pts": 346.1,
+        "mean_cot": 0.114,
         "medal": "GOLD",
         "valid": 4,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 4,
+        "gold_attempts": 4,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 20.6517,
+            "pts": 855.01,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 21.1407,
+            "pts": 870.56,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "LANDING_CRASH_FOUL"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 21.0025,
+            "pts": 866.26,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 21.0836,
+            "pts": 868.79,
+            "partial_progress": 0.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "5117902abc8eb0eff512d40d4bb304de0a6976e5e99e0b5928f68aabd3eff6d1"
+      "code_sha256": "79d2f04e468d42df06e0e84d75756092cdeaa39dbda57e1ad7b929bd763d33ed"
     },
     "sprint_100m": {
       "event_id": "sprint_100m",
@@ -1826,7 +4907,7 @@
       "bronze": 22.0,
       "silver": 15.0,
       "gold": 11.0,
-      "wr": 7.5,
+      "wr": 3.45,
       "eval_seeds": [
         0,
         101,
@@ -1836,14 +4917,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "100m Sprint (25m G1-scaled)",
         "human_wr_display": "9.58 s",
         "human_wr_athlete": "Usain Bolt (JAM)",
         "human_or_display": "9.63 s",
         "paris_2024_gold": "9.79 s",
         "course_equiv_wr": 3.45,
-        "pct_of_human_wr": 34.9,
-        "stature_scaled_pct": 41.3,
+        "pct_of_human_wr": 33.8,
+        "stature_scaled_pct": 40.0,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1856,33 +4938,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 19.8328,
-        "mean_raw": 20.0201,
-        "std_raw": 0.2012,
-        "pts": 477.4,
-        "mean_pts": 470.71,
-        "std_pts": 7.19,
-        "mean_cot": 1.578,
+        "best": 19.9987,
+        "mean_raw": 20.0843,
+        "std_raw": 0.1317,
+        "pts": 471.48,
+        "mean_pts": 468.42,
+        "std_pts": 4.7,
+        "mean_cot": 1.579,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 20.0041,
+            "pts": 471.28,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 19.9987,
+            "pts": 471.48,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 20.0218,
+            "pts": 470.65,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 20.0521,
+            "pts": 469.57,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 20.345,
+            "pts": 459.11,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 9.8899,
-        "mean_raw": 10.1979,
-        "std_raw": 0.1682,
-        "pts": 897.58,
-        "mean_pts": 884.37,
-        "std_pts": 7.21,
-        "mean_cot": 1.683,
+        "best": 10.1983,
+        "mean_raw": 10.3346,
+        "std_raw": 0.1017,
+        "pts": 883.28,
+        "mean_pts": 878.33,
+        "std_pts": 3.71,
+        "mean_cot": 1.679,
         "medal": "GOLD",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 5,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": true,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 10.4354,
+            "pts": 874.62,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 10.1983,
+            "pts": 883.28,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 10.4334,
+            "pts": 874.7,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 10.3779,
+            "pts": 876.8,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 10.2281,
+            "pts": 882.23,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "d7fd8db7f336784521d4c5be1d0ab9a63990f77a4dfb5253625375ba93b2b10b"
+      "code_sha256": "6a15bf09c103864c0d76e9d6292e44ea269fb4a03bc8fe7ab74168501a8bc179"
     },
     "swimming": {
       "event_id": "swimming",
@@ -1903,14 +5172,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "25m Freestyle Swimming (short-course)",
         "human_wr_display": "20.88 s",
         "human_wr_athlete": "Cameron McEvoy (AUS)",
         "human_or_display": "21.07 s",
         "paris_2024_gold": "21.25 s",
         "course_equiv_wr": 10.44,
-        "pct_of_human_wr": 60.5,
-        "stature_scaled_pct": 71.6,
+        "pct_of_human_wr": 54.2,
+        "stature_scaled_pct": 64.1,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1923,33 +5193,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 24.006,
-        "mean_raw": 25.2432,
-        "std_raw": 1.1814,
-        "pts": 503.92,
-        "mean_pts": 456.2,
-        "std_pts": 42.13,
-        "mean_cot": 2.974,
-        "medal": "BRONZE",
+        "best": 28.032,
+        "mean_raw": 29.6764,
+        "std_raw": 1.5815,
+        "pts": 395.94,
+        "mean_pts": 391.59,
+        "std_pts": 4.19,
+        "mean_cot": 5.374,
+        "medal": "PARTICIPANT",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 29.676,
+            "pts": 391.59,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 32.646,
+            "pts": 383.72,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 29.244,
+            "pts": 392.73,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 28.032,
+            "pts": 395.94,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 28.784,
+            "pts": 393.95,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 17.27,
-        "mean_raw": 17.8872,
-        "std_raw": 0.5832,
-        "pts": 854.89,
-        "mean_pts": 822.1,
-        "std_pts": 36.84,
-        "mean_cot": 6.324,
-        "medal": "GOLD",
+        "best": 19.268,
+        "mean_raw": 19.9836,
+        "std_raw": 0.6649,
+        "pts": 732.13,
+        "mean_pts": 688.03,
+        "std_pts": 37.73,
+        "mean_cot": 5.004,
+        "medal": "SILVER",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 4,
+        "gold_attempts": 0,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": false,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 19.986,
+            "pts": 684.27,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 21.22,
+            "pts": 620.0,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 19.85,
+            "pts": 693.33,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 19.268,
+            "pts": 732.13,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 19.594,
+            "pts": 710.4,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "96914134166dd53ca7045d6239065b8f076a6c2d645eaa5a5dadd7d60d1bc72e"
+      "code_sha256": "ed1dd971c7b8deb0fd0cd9d1d2859adf7fcd61497486e89b09785cbb4da3d4ff"
     },
     "triathlon": {
       "event_id": "triathlon",
@@ -1960,7 +5417,7 @@
       "bronze": 35.0,
       "silver": 26.0,
       "gold": 20.0,
-      "wr": 15.0,
+      "wr": 13.6,
       "eval_seeds": [
         0,
         101,
@@ -1970,14 +5427,15 @@
       ],
       "human_comparison": {
         "known": true,
+        "comparable": true,
         "scaled_course_label": "Triathlon Sprint (12m/30m/12m G1-scaled)",
         "human_wr_display": "1:43:33 (Paris 2024 Gold)",
         "human_wr_athlete": "Alex Yee (GBR)",
         "human_or_display": "1:43:33 (Olympic Benchmark)",
         "paris_2024_gold": "1:43:33",
         "course_equiv_wr": 13.6,
-        "pct_of_human_wr": 72.0,
-        "stature_scaled_pct": 85.2,
+        "pct_of_human_wr": 66.4,
+        "stature_scaled_pct": 78.6,
         "beats_human_course_wr": false
       },
       "null": {
@@ -1990,33 +5448,220 @@
         "mean_cot": null,
         "medal": "NONE",
         "valid": 0,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "RUN_FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "RUN_FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "RUN_FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "RUN_FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": false,
+            "raw": null,
+            "pts": 0.0,
+            "partial_progress": 0.0,
+            "fouls": [
+              "RUN_FALL_DNF"
+            ],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "naive": {
-        "best": 30.849,
-        "mean_raw": 31.8316,
-        "std_raw": 0.6341,
-        "pts": 515.31,
-        "mean_pts": 488.01,
-        "std_pts": 17.61,
-        "mean_cot": 0.601,
+        "best": 32.6509,
+        "mean_raw": 33.3905,
+        "std_raw": 0.4936,
+        "pts": 465.25,
+        "mean_pts": 444.71,
+        "std_pts": 13.71,
+        "mean_cot": 1.557,
         "medal": "BRONZE",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": false,
+        "silver_attempts": 0,
+        "gold_attempts": 0,
+        "passes_mean": false,
+        "passes_repeated": false,
+        "passes_gold": false,
+        "passes_three_valid": false,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 33.8154,
+            "pts": 432.91,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 33.1072,
+            "pts": 452.58,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 33.3489,
+            "pts": 445.86,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 32.6509,
+            "pts": 465.25,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 34.0299,
+            "pts": 426.95,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
       "reference": {
-        "best": 18.8963,
-        "mean_raw": 19.2276,
-        "std_raw": 0.2222,
-        "pts": 883.11,
-        "mean_pts": 873.17,
-        "std_pts": 6.67,
-        "mean_cot": 1.379,
-        "medal": "GOLD",
+        "best": 20.481,
+        "mean_raw": 20.8592,
+        "std_raw": 0.29,
+        "pts": 833.97,
+        "mean_pts": 821.36,
+        "std_pts": 9.67,
+        "mean_cot": 1.833,
+        "medal": "SILVER",
         "valid": 5,
-        "total": 5
+        "total": 5,
+        "passed": true,
+        "silver_attempts": 5,
+        "gold_attempts": 0,
+        "passes_mean": true,
+        "passes_repeated": true,
+        "passes_gold": false,
+        "passes_three_valid": true,
+        "attempts": [
+          {
+            "seed": 0,
+            "valid": true,
+            "raw": 21.0337,
+            "pts": 815.54,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 101,
+            "valid": true,
+            "raw": 20.6719,
+            "pts": 827.6,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 202,
+            "valid": true,
+            "raw": 20.7947,
+            "pts": 823.51,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 303,
+            "valid": true,
+            "raw": 20.481,
+            "pts": 833.97,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          },
+          {
+            "seed": 404,
+            "valid": true,
+            "raw": 21.3149,
+            "pts": 806.17,
+            "partial_progress": 1.0,
+            "fouls": [],
+            "integrity_ok": true,
+            "integrity_errors": []
+          }
+        ]
       },
-      "code_sha256": "a3cd5bc78dab789b0abea949760cefb735acd3a326c98127fd8cb0c519a00cdf"
+      "code_sha256": "c836bdb66e6fb0b406646108fbf9ae26e28412c58025f85ba24315349e945083"
     }
   }
 }

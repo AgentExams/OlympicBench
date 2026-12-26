@@ -8,11 +8,11 @@ OlympicBench takes new events, policies, scores, replays, fixes and docs. For an
 git clone https://github.com/reacher-z/OlympicBench.git
 cd OlympicBench
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -e ".[dev]"
+uv pip install --python .venv/bin/python -c constraints-calibration.txt -e ".[dev]"
 .venv/bin/olympics list            # the 19 auto-discovered events
 ```
 
-Python 3.11+ and a CPU are enough for everything on the Python side. The replay viewer in `web/` needs Node.js:
+Use Python 3.12 and the pinned MuJoCo and NumPy versions above for calibration and physics regression tests. Changing the simulation runtime can change whether a controller finishes. The replay viewer in `web/` needs Node.js:
 
 ```bash
 cd web && npm ci && npm run dev    # http://127.0.0.1:5301/

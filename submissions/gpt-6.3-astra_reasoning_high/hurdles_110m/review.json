@@ -25,7 +25,7 @@
         "event_id": "hurdles_110m",
         "seed": 0,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -59,7 +59,7 @@
         "event_id": "hurdles_110m",
         "seed": 101,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -93,7 +93,7 @@
         "event_id": "hurdles_110m",
         "seed": 202,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -127,7 +127,7 @@
         "event_id": "hurdles_110m",
         "seed": 303,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -164,7 +164,7 @@
         "event_id": "hurdles_110m",
         "seed": 404,
         "valid": false,
-        "raw_score": Infinity,
+        "raw_score": null,
         "unit": "s",
         "higher_is_better": false,
         "fouls": [
@@ -195,7 +195,7 @@
         "partial_progress": 0.6555
       }
     ],
-    "best_raw_score": Infinity,
+    "best_raw_score": null,
     "normalized_score": 229.42,
     "medal": "NONE",
     "valid_attempts": 0,

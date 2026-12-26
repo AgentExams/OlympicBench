@@ -93,7 +93,12 @@ class ReferencePolicy(AthletePolicy):
 
         yaw_comp = -self._init_yaw
         t = float(obs["time"][0])
-        base = self.helper.stand_action.copy()
+        # The swing starts with neutral shoulders and an open right thumb.
+        base = self.helper.set_joints(
+            self.helper.stand_action,
+            {"left_shoulder_pitch_joint": 0.0, "right_shoulder_pitch_joint": 0.0,
+             "right_hand_thumb_1_joint": 0.724312},
+        )
 
         # Closed-loop torso upright feedback for ankle balance across perturbed seeds
         xmat = obs["torso_xmat"].reshape(3, 3)
@@ -112,21 +117,43 @@ class ReferencePolicy(AthletePolicy):
         cb_roll = float(np.clip(0.16 * (dy / r_head), -0.24, 0.24))
 
         if self._released:
-            # Post-release braced athletic recovery inside the 0.85 m throwing circle
-            legs = self._build_legs(base, 0.42, 0.42, 0.0, ankle_pitch_fb, ankle_roll_fb)
-            act = self.helper.set_joints(legs, {"waist_yaw_joint": yaw_comp})
+            # Absorb the release impulse in a deep squat inside the circle.
+            act = self.helper.set_joints(
+                base,
+                {
+                    "left_hip_pitch_joint": -0.254,
+                    "left_hip_roll_joint": 0.158,
+                    "left_knee_joint": 2.185,
+                    "left_ankle_pitch_joint": -1.093,
+                    "left_ankle_roll_joint": -0.568,
+                    "left_shoulder_pitch_joint": 0.043,
+                    "left_shoulder_roll_joint": 0.400,
+                    "right_hip_pitch_joint": -0.254,
+                    "right_hip_roll_joint": -0.242,
+                    "right_knee_joint": 2.185,
+                    "right_ankle_pitch_joint": -1.093,
+                    "right_ankle_roll_joint": -0.168,
+                    "right_shoulder_pitch_joint": 0.043,
+                    "right_shoulder_roll_joint": -0.400,
+                    "waist_yaw_joint": -1.064,
+                    "waist_roll_joint": -0.341,
+                    "waist_pitch_joint": -0.470,
+                },
+            )
             act[self.release_idx] = 1.0
             return act
 
-        t_coil = 0.62
-        knee_coil = 0.74
-        knee_drive = 0.05
+        # Keep the knees flexed through the turn. The lighter passive wire
+        # accelerates sooner, so finish shifting weight before extension.
+        t_coil = 0.705
+        knee_coil = 0.817
+        knee_drive = 0.226
 
         if t < t_coil:
             # Phase 1: Deep rotary wind-up coil + weight load onto right side
             alpha = t / t_coil
             k_now = knee_coil * alpha
-            legs = self._build_legs(base, k_now, k_now, -0.05 * alpha, ankle_pitch_fb, ankle_roll_fb)
+            legs = self._build_legs(base, k_now, k_now, -0.098 * alpha, ankle_pitch_fb, ankle_roll_fb)
             coil = self.helper.set_joints(
                 legs,
                 {
@@ -157,11 +184,11 @@ class ReferencePolicy(AthletePolicy):
             act = self.helper.set_joints(
                 legs,
                 {
-                    "waist_yaw_joint": 2.55 + yaw_comp,
-                    "waist_pitch_joint": -0.50 + 0.5 * cb_pitch,
+                    "waist_yaw_joint": 2.51 + yaw_comp,
+                    "waist_pitch_joint": -0.55 + 0.5 * cb_pitch,
                     "waist_roll_joint": -0.08 + 0.6 * cb_roll,
-                    "right_shoulder_roll_joint": -0.82,
-                    "right_shoulder_pitch_joint": -2.95,
+                    "right_shoulder_roll_joint": -0.87,
+                    "right_shoulder_pitch_joint": -3.0,
                     "right_shoulder_yaw_joint": 1.00,
                     "right_elbow_joint": 1.57,
                     "left_shoulder_roll_joint": 1.45,
@@ -175,8 +202,8 @@ class ReferencePolicy(AthletePolicy):
             pred_dist, pred_ang, elev = _predict_landing(head_pos, head_vel, obs["wind"])
             if (
                 t > t_coil + 0.25
-                and abs(pred_ang) <= 14.5
-                and pred_dist >= 9.0
+                and abs(pred_ang) <= 15.0
+                and pred_dist >= 9.5
                 and elev >= 24.0
                 and float(head_vel[0]) > 4.5
             ):

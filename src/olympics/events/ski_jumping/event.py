@@ -8,7 +8,7 @@ import mujoco
 import numpy as np
 
 from olympics.core.base_event import AttemptResult, BaseOlympicEvent, EventMeta
-from olympics.core.physics_hooks import WindField, is_g1_robot_body
+from olympics.core.physics_hooks import WindField, body_velocity, is_g1_robot_body
 from olympics.core.robot_loader import (
     G1_NU,
     add_lookat_camera,
@@ -166,6 +166,18 @@ def distance_along_hill(x_td: float) -> float:
     return base + trans_len + (x_td - OUTRUN_TRANS_X_MAX)
 
 
+def _flow_normal(direction: np.ndarray) -> np.ndarray:
+    """Upward unit normal in the vertical plane of a unit relative velocity."""
+    x, y, z = direction
+    horizontal = math.hypot(x, y)
+    if horizontal < 1e-8:
+        # At vertical incidence the horizontal heading is undefined. Use the
+        # course direction, projected onto the plane normal to the flow.
+        normal = np.array([1.0, 0.0, 0.0]) - x * direction
+        return normal / np.linalg.norm(normal)
+    return np.array([-z * x / horizontal, -z * y / horizontal, horizontal])
+
+
 def _pitch_to_quat(pitch_rad: float) -> np.ndarray:
     """Rotation around +Y axis (positive tilts +X downward, +Z forward)."""
     half = 0.5 * pitch_rad
@@ -247,7 +259,6 @@ class SkiJumpingEvent(BaseOlympicEvent):
         max_episode_seconds=8.5,
         control_dt=0.02,
         physics_dt=0.002,
-        n_attempts=3,
         nominal_seed=0,
         eval_seeds=(0, 101, 202, 303, 404),
         bronze_threshold=8.5,
@@ -286,13 +297,14 @@ class SkiJumpingEvent(BaseOlympicEvent):
         self.landed: bool = False
         self.first_landing_time: float | None = None
         self.touchdown_x: float | None = None
+        self.touchdown_y: float | None = None
         self.touchdown_contact_x: float | None = None
         self.jump_distance_m: float = 0.0
         self.max_height_above_slope: float = 0.0
         self.max_v_angle_deg: float = 0.0
         self.avg_flight_lift_n: float = 0.0
         self._flight_lift_sum: float = 0.0
-        self._flight_aero_steps: int = 0
+        self._flight_aero_seconds: float = 0.0
         self._current_v_angle_rad: float = 0.0
         self._inrun_crash_time: float | None = None
 
@@ -693,13 +705,14 @@ class SkiJumpingEvent(BaseOlympicEvent):
         self.landed = False
         self.first_landing_time = None
         self.touchdown_x = None
+        self.touchdown_y = None
         self.touchdown_contact_x = None
         self.jump_distance_m = 0.0
         self.max_height_above_slope = 0.0
         self.max_v_angle_deg = 0.0
         self.avg_flight_lift_n = 0.0
         self._flight_lift_sum = 0.0
-        self._flight_aero_steps = 0
+        self._flight_aero_seconds = 0.0
         self._current_v_angle_rad = 0.0
         self._inrun_crash_time = None
 
@@ -713,6 +726,15 @@ class SkiJumpingEvent(BaseOlympicEvent):
         l_yaw = math.atan2(float(l_fwd[1]), max(0.15, float(l_fwd[0])))
         r_yaw = math.atan2(float(r_fwd[1]), max(0.15, float(r_fwd[0])))
         return float(l_yaw - r_yaw), l_fwd, r_fwd
+
+    def physics_subdivisions(self, model: mujoco.MjModel, data: mujoco.MjData) -> int:
+        # Resolve fast ski contacts just before touchdown and during compression.
+        if not self.achieved_flight:
+            return 1
+        if self.first_landing_time is not None:
+            return 4 if data.time - self.first_landing_time < 0.06 else 1
+        clearance = data.qpos[2] - surface_z(float(data.qpos[0]))
+        return 4 if clearance < 1.4 else 1
 
     def pre_substep(self, model: mujoco.MjModel, data: mujoco.MjData, action: np.ndarray) -> None:
         if self._torso_bid < 0 or self._lski_bid < 0 or self._rski_bid < 0:
@@ -738,7 +760,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
                     continue
                 rot_s = data.xmat[ski_bid].reshape(3, 3)
                 ski_side = rot_s[:, 1]
-                vel_s = data.cvel[ski_bid, 3:6]
+                vel_s = body_velocity(model, data, ski_bid)[3:]
                 v_lat = float(np.dot(vel_s, ski_side))
                 f_edge = -k_edge * v_lat * ski_side
                 f_edge_norm = float(np.linalg.norm(f_edge))
@@ -752,7 +774,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
                 data.xfrc_applied[ski_bid, 3:6] += tau_edge
 
             # 2. In-run & post-landing aerodynamic drag: deep tuck dramatically reduces frontal drag
-            vel = data.cvel[self._torso_bid, 3:6]
+            vel = body_velocity(model, data, self._torso_bid)[3:]
             v_rel = vel - wind_vec
             speed = float(np.linalg.norm(v_rel))
             if speed > 0.15:
@@ -776,20 +798,14 @@ class SkiJumpingEvent(BaseOlympicEvent):
         # -------------------------------------------------------------------
         # Lift strictly perpendicular to v_rel, drag strictly opposing v_rel
         # (physically conservative: never adds energy relative to the airflow).
-        vel_t = data.cvel[self._torso_bid, 3:6]
+        vel_t = body_velocity(model, data, self._torso_bid)[3:]
         v_rel = vel_t - wind_vec
         speed = float(np.linalg.norm(v_rel))
         if speed < 1.0 or float(v_rel[0]) < 0.8:
             return
 
         v_hat = v_rel / speed
-        right_axis = np.cross(v_hat, np.array([0.0, 0.0, 1.0]))
-        r_norm = float(np.linalg.norm(right_axis))
-        if r_norm < 1e-4:
-            right_axis = np.array([0.0, -1.0, 0.0])
-        else:
-            right_axis = right_axis / r_norm
-        lift_dir = np.cross(right_axis, v_hat)  # Upward-forward normal to airflow
+        lift_dir = _flow_normal(v_hat)
 
         q_dyn = 0.5 * rho * speed * speed
 
@@ -820,10 +836,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
         torso_side = data.xmat[self._torso_bid].reshape(3, 3)[:, 1]
         bank_lift = np.cross(v_hat, torso_side)
         bl_norm = float(np.linalg.norm(bank_lift))
-        if bl_norm > 1e-4 and float(np.dot(bank_lift, lift_dir)) > 0.0:
-            b_lift_dir = bank_lift / bl_norm
-        else:
-            b_lift_dir = lift_dir
+        b_lift_dir = bank_lift / max(bl_norm, 1e-4)
         f_body_lift = q_dyn * area_body * cl_body * b_lift_dir
         f_body_drag = -q_dyn * area_body * cd_body * v_hat
 
@@ -835,6 +848,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
         f_t_norm = float(np.linalg.norm(f_body_total))
         if f_t_norm > 220.0:
             f_body_total *= 220.0 / f_t_norm
+            f_body_lift *= 220.0 / f_t_norm
         # Distribute whole-body lift & drag across pelvis (62%) and torso (38%) near physical CP
         data.xfrc_applied[self._pelvis_bid, 0:3] += 0.62 * f_body_total
         data.xfrc_applied[self._torso_bid, 0:3] += 0.38 * f_body_total
@@ -843,16 +857,20 @@ class SkiJumpingEvent(BaseOlympicEvent):
         total_lift_z = float(f_body_lift[2])
 
         # 3. Left & Right Ski Wing Aerodynamics (V-style skis generate strong wing lift!)
-        # Force applied slightly ahead of ankle CoM at aerodynamic center (+0.04 m)
-        area_per_ski = 0.68
+        # Apply a moment for the angle-dependent pressure-center offset.
+        area_per_ski = SKI_LENGTH * 2.0 * SKI_HALF_WIDTH
         for ski_bid, ski_fwd in ((self._lski_bid, l_fwd), (self._rski_bid, r_fwd)):
-            vel_s = data.cvel[ski_bid, 3:6]
+            vel_s = body_velocity(model, data, ski_bid)[3:]
             v_rel_s = vel_s - wind_vec
             spd_s = float(np.linalg.norm(v_rel_s))
             if spd_s < 1.0:
                 continue
             vh_s = v_rel_s / spd_s
-            alpha_ski = math.atan2(float(np.dot(ski_fwd, lift_dir)), float(np.dot(ski_fwd, vh_s)))
+            # Each ski has its own relative airflow during rotation. Mixing
+            # the torso normal with ski velocity changes the incidence angle.
+            alpha_ski = math.atan2(
+                float(np.dot(ski_fwd, _flow_normal(vh_s))), float(np.dot(ski_fwd, vh_s))
+            )
             # Optimal ski angle of attack ~ 22-36 deg (0.38-0.63 rad)
             if 0.0 < alpha_ski < 1.25:
                 cl_ski = 1.05 * math.sin(2.0 * alpha_ski) * math.exp(-(((alpha_ski - 0.50) / 0.48) ** 2))
@@ -870,16 +888,14 @@ class SkiJumpingEvent(BaseOlympicEvent):
             ski_up = data.xmat[ski_bid].reshape(3, 3)[:, 2]
             ski_up_perp = ski_up - float(np.dot(ski_up, vh_s)) * vh_s
             su_norm = float(np.linalg.norm(ski_up_perp))
-            if su_norm > 1e-4 and float(np.dot(ski_up_perp, lift_dir)) > 0.0:
-                s_lift_dir = ski_up_perp / su_norm
-            else:
-                s_lift_dir = lift_dir
+            s_lift_dir = ski_up_perp / max(su_norm, 1e-4)
             f_s_lift = q_s * area_per_ski * cl_ski * s_lift_dir
             f_s_drag = -q_s * area_per_ski * cd_ski * vh_s
             f_s_tot = f_s_lift + f_s_drag
             fn = float(np.linalg.norm(f_s_tot))
             if fn > 140.0:
                 f_s_tot *= 140.0 / fn
+                f_s_lift *= 140.0 / fn
             # Authentic thin-airfoil center-of-pressure shift with angle of attack
             # (CP shifts forward toward quarter-chord at lower AoA and aft at higher AoA)
             cp_offset = 0.02 + 0.09 * math.cos(2.0 * alpha_ski)
@@ -889,9 +905,9 @@ class SkiJumpingEvent(BaseOlympicEvent):
             data.xfrc_applied[ski_bid, 3:6] += tau_cp
             total_lift_z += float(f_s_lift[2])
 
-        self._flight_lift_sum += total_lift_z
-        self._flight_aero_steps += 1
-        self.avg_flight_lift_n = self._flight_lift_sum / self._flight_aero_steps
+        self._flight_lift_sum += total_lift_z * model.opt.timestep
+        self._flight_aero_seconds += model.opt.timestep
+        self.avg_flight_lift_n = self._flight_lift_sum / self._flight_aero_seconds
 
     def post_substep(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
         pelvis_x = float(data.qpos[0])
@@ -917,7 +933,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
         lski_con = False
         rski_con = False
         landing_ski_contacts_x: list[float] = []
-        landing_ski_binding_x: list[float] = []
+        landing_ski_bindings: list[np.ndarray] = []
         non_ski_inrun_hit: str | None = None
         non_ski_landing_hit: str | None = None
 
@@ -940,7 +956,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
                     rski_con = True
                 if world_gid in self._landing_gids and cx > 0.0:
                     landing_ski_contacts_x.append(cx)
-                    landing_ski_binding_x.append(float(data.xpos[robot_bid, 0]))
+                    landing_ski_bindings.append(data.xpos[robot_bid, :2])
             else:
                 bname = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, robot_bid) or f"body_{robot_bid}"
                 if is_g1_robot_body(bname):
@@ -950,9 +966,11 @@ class SkiJumpingEvent(BaseOlympicEvent):
                         non_ski_landing_hit = bname
 
         # Rule: INRUN_CRASH_FOUL — torso falls below ramp clearance or non-ski hits ramp before x = 0.0
-        if pelvis_x < 0.0 and not self.achieved_flight:
+        if non_ski_landing_hit and not self.achieved_flight:
+            self.record_foul("LANDING_CRASH_FOUL", "Non-ski contact before confirmed flight")
+        if not self.achieved_flight:
             torso_clear = torso_z - inrun_surface_z(torso_x)
-            if torso_clear < INRUN_TORSO_CLEARANCE_M:
+            if pelvis_x < 0.0 and torso_clear < INRUN_TORSO_CLEARANCE_M:
                 self.record_foul(
                     "INRUN_CRASH_FOUL",
                     f"Torso clearance dropped to {torso_clear:.2f} m (< {INRUN_TORSO_CLEARANCE_M:.2f} m) on in-run",
@@ -972,7 +990,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
         # Update airborne state and latch verified flight past x = 0.0
         self._airborne = not any_ski_contact
         if self._airborne:
-            self._airborne_duration += self.META.physics_dt
+            self._airborne_duration += model.opt.timestep
             if (
                 not self.achieved_flight
                 and self._airborne_duration >= AIRBORNE_DEBOUNCE_S
@@ -991,12 +1009,15 @@ class SkiJumpingEvent(BaseOlympicEvent):
                 self.landed = True
                 self.first_landing_time = t
                 self.touchdown_contact_x = float(np.mean(landing_ski_contacts_x))
-                self.touchdown_x = max(0.0, float(np.mean(landing_ski_binding_x)))
+                x, y = np.mean(landing_ski_bindings, axis=0)
+                self.touchdown_x = max(0.0, float(x))
+                self.touchdown_y = float(y)
                 self.jump_distance_m = distance_along_hill(self.touchdown_x)
             elif non_ski_landing_hit is not None:
                 self.landed = True
                 self.first_landing_time = t
                 self.touchdown_x = max(0.0, pelvis_x)
+                self.touchdown_y = pelvis_y
                 self.jump_distance_m = 0.0
                 self.record_foul(
                     "LANDING_CRASH_FOUL",
@@ -1075,10 +1096,12 @@ class SkiJumpingEvent(BaseOlympicEvent):
                 "NO_FLIGHT_FOUL",
                 "Athlete failed to become airborne past the takeoff table",
             )
-        elif not self.landed:
+        elif not self.landed or self.first_landing_time is None or (
+            float(data.time) - self.first_landing_time < LANDING_STABILITY_WINDOW_S - 1e-9
+        ):
             self.record_foul(
                 "LANDING_CRASH_FOUL",
-                "Athlete did not complete touchdown on the landing hill before episode end",
+                "Athlete did not complete the full landing stability window before episode end",
             )
 
         valid = (not self.has_foul()) and self.achieved_flight and self.landed and self.jump_distance_m > 0.0
@@ -1099,6 +1122,7 @@ class SkiJumpingEvent(BaseOlympicEvent):
             metrics={
                 "jump_distance_m": round(self.jump_distance_m, 4),
                 "touchdown_x_m": round(self.touchdown_x, 4) if self.touchdown_x is not None else None,
+                "touchdown_y_m": round(self.touchdown_y, 4) if self.touchdown_y is not None else None,
                 "touchdown_contact_x_m": (
                     round(self.touchdown_contact_x, 4) if self.touchdown_contact_x is not None else None
                 ),

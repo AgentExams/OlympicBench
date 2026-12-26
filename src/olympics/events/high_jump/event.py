@@ -7,7 +7,9 @@ import math
 import mujoco
 import numpy as np
 
+from olympics.core.athletics import BarClearance
 from olympics.core.base_event import AttemptResult, BaseOlympicEvent, EventMeta
+from olympics.core.physics_hooks import detect_non_foot_floor_contact
 from olympics.core.robot_loader import (
     G1_NU,
     add_lookat_camera,
@@ -43,13 +45,12 @@ class HighJumpEvent(BaseOlympicEvent):
         max_episode_seconds=5.0,
         control_dt=0.02,
         physics_dt=0.002,
-        n_attempts=3,
         nominal_seed=0,
         eval_seeds=(0, 101, 202, 303, 404),
         bronze_threshold=0.48,
         silver_threshold=0.68,
         gold_threshold=0.86,
-        world_record_anchor=1.72,
+        world_record_anchor=2.45,
         description=(
             "Full-body 3D Unitree G1 (43 DoF) high jump over a real physical "
             "dislodgable crossbar onto a soft damped landing mat, scored by "
@@ -66,9 +67,6 @@ class HighJumpEvent(BaseOlympicEvent):
         self._lfoot_sid: int = -1
         self._rfoot_sid: int = -1
         self._mat_gid: int = -1
-        self._g1_geom_ids: np.ndarray = np.zeros(0, dtype=np.int32)
-        self._prev_gpos: np.ndarray = np.zeros((0, 3), dtype=np.float64)
-
         self.min_plane_z: float = float("inf")
         self.lowest_crossing_body: str = "none"
         self.bar_knocked: bool = False
@@ -294,16 +292,7 @@ class HighJumpEvent(BaseOlympicEvent):
 
         mujoco.mj_forward(model, data)
 
-        # All physical collision geoms belonging to G1 (bodies 1 .. _bar_bid - 1)
-        self._g1_geom_ids = np.array(
-            [
-                g
-                for g in range(model.ngeom)
-                if 1 <= model.geom_bodyid[g] < self._bar_bid and model.geom_contype[g] != 0
-            ],
-            dtype=np.int32,
-        )
-        self._prev_gpos = data.geom_xpos[self._g1_geom_ids].copy()
+        self._clearance = BarClearance(model, data)
 
         # Reset attempt tracking state
         self.min_plane_z = float("inf")
@@ -334,6 +323,10 @@ class HighJumpEvent(BaseOlympicEvent):
         )
 
     def post_substep(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
+        if self.landing_time is None:
+            support = detect_non_foot_floor_contact(model, data, "stadium_floor")
+            if support is not None:
+                self.record_foul("TAKEOFF_FOUL", f"{support} contacted the runway before landing")
         # 1. Monitor physical crossbar position on pegs
         bar_z = float(data.xpos[self._bar_bid, 2])
         self.min_bar_z = min(self.min_bar_z, bar_z)
@@ -346,39 +339,18 @@ class HighJumpEvent(BaseOlympicEvent):
                 f"Crossbar knocked off pegs (bar_z={bar_z:.3f}m < {BAR_HEIGHT - BAR_KNOCK_DROP:.2f}m)",
             )
 
-        # 2. Exact interpolated plane-crossing check at x = BAR_X (0.0 m) across all G1 collision geoms
-        gpos = data.geom_xpos[self._g1_geom_ids]
-        x0 = self._prev_gpos[:, 0]
-        x1 = gpos[:, 0]
-        crossed_mask = ((x0 < BAR_X) & (x1 >= BAR_X)) | ((x0 > BAR_X) & (x1 <= BAR_X))
-        if np.any(crossed_mask):
-            for ii in np.where(crossed_mask)[0]:
-                dx = float(x1[ii] - x0[ii])
-                alpha = (BAR_X - float(x0[ii])) / dx if abs(dx) > 1e-12 else 0.5
-                yp = float(self._prev_gpos[ii, 1] + alpha * (gpos[ii, 1] - self._prev_gpos[ii, 1]))
-                zp = float(self._prev_gpos[ii, 2] + alpha * (gpos[ii, 2] - self._prev_gpos[ii, 2]))
-                gid = int(self._g1_geom_ids[ii])
-                bid = int(model.geom_bodyid[gid])
-                bname = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, bid) or f"body_{bid}"
-
-                if abs(yp) > UPRIGHT_Y:
-                    self._outside_standards = True
-                    self.record_foul(
-                        "NO_CROSSING_FOUL",
-                        f"Body part '{bname}' passed outside upright standards at y={yp:.2f}m",
-                    )
-                else:
-                    self._any_bar_plane_crossing = True
-                    if zp < self.min_plane_z:
-                        self.min_plane_z = zp
-                        self.lowest_crossing_body = bname
-                    if zp < BAR_HEIGHT:
-                        self.record_foul(
-                            "UNDER_BAR_FOUL",
-                            f"Body part '{bname}' passed underneath crossbar at z={zp:.3f}m < {BAR_HEIGHT:.2f}m",
-                        )
-
-        self._prev_gpos = gpos.copy()
+        bounds = self._clearance.update(data, BAR_X)
+        if bounds is not None:
+            gid, height, reach = bounds
+            self._any_bar_plane_crossing = True
+            if reach > UPRIGHT_Y:
+                self._outside_standards = True
+                self.record_foul("NO_CROSSING_FOUL", "Body passed outside the uprights")
+            if height < self.min_plane_z:
+                self.min_plane_z = height
+                self.lowest_crossing_body = model.body(model.geom_bodyid[gid]).name
+            if height < BAR_HEIGHT:
+                self.record_foul("UNDER_BAR_FOUL", f"Body below the bar at z={height:.3f} m")
 
         # 3. Track core body progression over x = 0.0 onto the landing mat
         pelvis_pos = data.xpos[self._pelvis_bid]
@@ -458,7 +430,10 @@ class HighJumpEvent(BaseOlympicEvent):
             self.landing_time is not None
             and (float(data.time) - self.landing_time) >= POST_LANDING_SETTLE_S - 1e-3
         )
-        if (not self._all_crossed) or (not settled) or (self.max_pelvis_x <= MAT_CROSS_X):
+        pelvis = data.xpos[self._pelvis_bid]
+        on_mat = MAT_X_MIN <= pelvis[0] <= MAT_X_MAX and abs(pelvis[1]) <= MAT_HALF_Y
+        fully_across = self._clearance.low[:, 0].min() > BAR_X
+        if not (self._all_crossed and settled and on_mat and fully_across):
             self.record_foul(
                 "NO_CROSSING_FOUL",
                 "Athlete did not cross cleanly over x=0.0 onto landing mat and settle for 0.6s",

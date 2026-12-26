@@ -7,12 +7,14 @@ import math
 import mujoco
 import numpy as np
 
+from olympics.core.athletics import circle_violation
 from olympics.core.base_event import AttemptResult, BaseOlympicEvent, EventMeta
 from olympics.core.physics_hooks import (
     GripWeldHook,
     ProjectileAeroHook,
     WindField,
     add_weld_equality,
+    body_velocity,
     set_joint_damping,
     set_joint_stiffness,
 )
@@ -26,7 +28,6 @@ from olympics.core.robot_loader import (
 )
 
 CIRCLE_RADIUS = 0.85  # G1-scaled throwing circle radius (m)
-CIRCLE_FOUL_RADIUS = 0.87  # Official circle boundary foul radius (m)
 SECTOR_HALF_ANGLE_RAD = math.radians(17.46)  # Official 34.92 deg sector
 SECTOR_LENGTH = 30.0  # Landing sector length beyond circle rim (m)
 POST_RELEASE_STABILITY_S = 0.65
@@ -51,13 +52,12 @@ class HammerThrowEvent(BaseOlympicEvent):
         max_episode_seconds=8.0,
         control_dt=0.02,
         physics_dt=0.002,
-        n_attempts=3,
         nominal_seed=0,
         eval_seeds=(0, 101, 202, 303, 404),
         bronze_threshold=4.0,
         silver_threshold=7.5,
         gold_threshold=11.0,
-        world_record_anchor=16.5,
+        world_record_anchor=86.74,
         description=(
             "Full-body 3D Unitree G1 (43 DoF) hammer throw with a flexible 5-link "
             "articulated wire hammer, 0.85 m throwing circle, 34.92-degree sector "
@@ -186,7 +186,8 @@ class HammerThrowEvent(BaseOlympicEvent):
         g_bar.mass = 0.024
         g_bar.rgba = [0.85, 0.86, 0.90, 1.0]
         g_bar.friction = [0.25, 0.005, 0.001]
-        g_bar.solref = [0.025, 1.2]
+        g_bar.priority = 1
+        g_bar.solref = [0.005, 1.0]
         g_bar.solimp = [0.88, 0.94, 0.008, 0.5, 2.0]
         # Collides with stadium floor only (no finger snagging while gripped)
         g_bar.contype = 4
@@ -216,9 +217,14 @@ class HammerThrowEvent(BaseOlympicEvent):
             j.pos = [0.0, 0.0, 0.0]
             j.limited = mujoco.mjtLimited.mjLIMITED_TRUE
             j.range = [0.0, 1.95] if i == 0 else [0.0, 0.75]
-            set_joint_damping(j, 0.07 if i == 0 else 0.08)
+            # The terminal link carries the head. Dampen its rotation at impact
+            # without adding rotor inertia or changing the velocity guard.
+            damping = 0.07 if i == 0 else 0.08
+            set_joint_damping(j, 0.12 if i == WIRE_SEGMENTS - 1 else damping)
             set_joint_stiffness(j, 0.005 if i == 0 else 0.02)
-            j.armature = 0.008
+            # Passive wire links already have their own mass and inertia.
+            # There is no motor rotor at the joints between segments.
+            j.armature = 0.0
             j.solref_limit = [0.025, 1.1]
             j.solimp_limit = [0.9, 0.95, 0.006, 0.5, 2.0]
 
@@ -245,7 +251,8 @@ class HammerThrowEvent(BaseOlympicEvent):
         hg.mass = HAMMER_HEAD_MASS
         hg.rgba = [0.86, 0.64, 0.14, 1.0]
         hg.friction = [0.65, 0.02, 0.005]
-        hg.solref = [0.015, 1.0]
+        hg.priority = 1
+        hg.solref = [0.005, 1.0]
         hg.solimp = [0.9, 0.95, 0.005, 0.5, 2.0]
         # Collides with stadium floor and G1 body (prevents passing ball through torso)
         hg.contype = 2
@@ -321,6 +328,9 @@ class HammerThrowEvent(BaseOlympicEvent):
                 *(ax * math.sin(0.5 * ang)),
             ]
 
+        self._head_bid = model.body("hammer_head").id
+        self._head_geom = model.geom("hammer_head_geom").id
+        self._floor_geom = model.geom("stadium_floor").id
         self.impact_pos = None
         self.impact_time = None
         self.release_speed = 0.0
@@ -332,12 +342,19 @@ class HammerThrowEvent(BaseOlympicEvent):
         data.ctrl[:G1_NU] = action[:G1_NU]
         self._release_cmd = float(action[G1_NU])
 
+    def physics_subdivisions(self, model: mujoco.MjModel, data: mujoco.MjData) -> int:
+        # Resolve the landing impulse transmitted through the light passive
+        # links to the free handle. The control clock is unchanged.
+        if self.grip.released and data.xpos[self._head_bid, 2] < 0.22:
+            return 4
+        return 1
+
     def pre_substep(self, model: mujoco.MjModel, data: mujoco.MjData, action: np.ndarray) -> None:
         was_released = self.grip.released
         is_released = self.grip.update(model, data, self._release_cmd)
         if is_released and not was_released:
             head_bid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hammer_head")
-            self.release_speed = float(np.linalg.norm(data.cvel[head_bid, 3:6]))
+            self.release_speed = float(np.linalg.norm(body_velocity(model, data, head_bid)[3:]))
 
         self.aero.apply(model, data, active=self.grip.released and self.impact_pos is None)
         if self.grip.released:
@@ -350,41 +367,28 @@ class HammerThrowEvent(BaseOlympicEvent):
     def post_substep(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
         head_bid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hammer_head")
         head_pos = data.xpos[head_bid]
-        head_spd = float(np.linalg.norm(data.cvel[head_bid, 3:6]))
+        head_spd = float(np.linalg.norm(body_velocity(model, data, head_bid)[3:]))
         self.max_head_height = max(self.max_head_height, float(head_pos[2]))
         if not self.grip.released:
             self.peak_swing_speed = max(self.peak_swing_speed, head_spd)
 
-        # Check circle boundary fouls before release and during post-release stability window
-        check_foul = (not self.grip.released) or (
+        # Monitor all support points through touchdown and the minimum stability window.
+        if self.impact_time is None or (
             self.grip.release_time is not None
-            and (data.time - self.grip.release_time) <= POST_RELEASE_STABILITY_S
-        )
-        if check_foul:
-            for site_name in ("left_foot", "right_foot"):
-                sid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, site_name)
-                if sid >= 0:
-                    fpos = data.site_xpos[sid]
-                    r = float(math.hypot(fpos[0], fpos[1]))
-                    if fpos[2] < 0.08 and r > CIRCLE_FOUL_RADIUS:
-                        self.record_foul(
-                            "CIRCLE_FOUL",
-                            f"{site_name} touched outside throwing circle (r={r:.2f}m > {CIRCLE_FOUL_RADIUS:.2f}m)",
-                        )
-            torso_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "torso_link")
-            tpos = data.xpos[torso_id]
-            tr = float(math.hypot(tpos[0], tpos[1]))
-            if tpos[2] < 0.35 and tr > CIRCLE_FOUL_RADIUS:
-                self.record_foul(
-                    "CIRCLE_FALL_FOUL",
-                    f"Fallen torso touched outside throwing circle (r={tr:.2f}m > {CIRCLE_FOUL_RADIUS:.2f}m)",
-                )
+            and data.time - self.grip.release_time < POST_RELEASE_STABILITY_S
+        ):
+            foul = circle_violation(model, data, CIRCLE_RADIUS)
+            if foul:
+                self.record_foul(*foul)
 
         # Detect first ground impact of hammer_head after release
         if (
             self.grip.released
             and self.impact_pos is None
-            and head_pos[2] <= HAMMER_HEAD_RADIUS + 0.015
+            and any(
+                c.dist <= 0 and {c.geom1, c.geom2} == {self._head_geom, self._floor_geom}
+                for c in data.contact
+            )
         ):
             self.impact_pos = head_pos.copy()
             self.impact_time = float(data.time)
@@ -406,9 +410,9 @@ class HammerThrowEvent(BaseOlympicEvent):
         wire_dir = wire_vec / wire_norm if wire_norm > 1e-6 else np.array([1.0, 0.0, 0.0])
 
         obs["hammer_head_pos"] = head_pos
-        obs["hammer_head_vel"] = data.cvel[head_bid, 3:6].copy()
+        obs["hammer_head_vel"] = body_velocity(model, data, head_bid)[3:]
         obs["hammer_handle_pos"] = handle_pos
-        obs["hammer_handle_vel"] = data.cvel[handle_bid, 3:6].copy()
+        obs["hammer_handle_vel"] = body_velocity(model, data, handle_bid, origin=True)[3:]
         obs["wire_dir"] = wire_dir.astype(np.float64)
         obs["released"] = np.array([1.0 if self.grip.released else 0.0], dtype=np.float64)
         obs["circle_radius"] = np.array([CIRCLE_RADIUS], dtype=np.float64)
@@ -440,6 +444,8 @@ class HammerThrowEvent(BaseOlympicEvent):
             self.record_foul("NO_RELEASE", "Hammer was never released before time limit")
         elif self.impact_pos is None:
             self.record_foul("NO_IMPACT", "Hammer head did not land before time limit")
+        elif self.grip.release_time is None or data.time - self.grip.release_time < POST_RELEASE_STABILITY_S:
+            self.record_foul("UNSTABLE_RELEASE", "Attempt ended before the stability window elapsed")
 
         if self.impact_pos is not None:
             raw_dist = max(

@@ -34,34 +34,48 @@ class NaivePolicy(AthletePolicy):
     def act(self, obs: dict[str, np.ndarray]) -> np.ndarray:
         assert self.helper is not None
         t = float(obs["time"][0])
-        base = self.helper.stand_action.copy()
+        # Preserve the raised wrist at address and again on the return.
+        base = self.helper.set_joints(
+            self.helper.stand_action,
+            {
+                "left_shoulder_pitch_joint": 0.0,
+                "right_shoulder_pitch_joint": 0.0,
+                "right_hand_thumb_1_joint": 0.724312,
+                "right_wrist_pitch_joint": -0.12,
+            },
+        )
         finish = self.helper.set_joints(base, _STANCE)
 
         # Modest uncompensated half-swing without stance-reach or wind adaptation
         back = self.helper.set_joints(
             finish,
             {
-                "waist_yaw_joint": -0.78,
-                "right_shoulder_roll_joint": -1.03,
-                "right_shoulder_yaw_joint": -0.52,
-                "right_shoulder_pitch_joint": 0.030,
+                "waist_yaw_joint": -0.888,
+                "right_shoulder_roll_joint": -1.086,
+                "right_shoulder_yaw_joint": -0.568,
+                "right_shoulder_pitch_joint": 0.068,
                 "right_wrist_yaw_joint": -0.80,
+                "right_wrist_pitch_joint": -0.111,
             },
         )
         follow = self.helper.set_joints(
             finish,
             {
-                "waist_yaw_joint": 0.66,
-                "right_shoulder_roll_joint": 1.03,
-                "right_shoulder_yaw_joint": 0.62,
-                "right_shoulder_pitch_joint": 0.030,
+                "waist_yaw_joint": 0.647,
+                "right_shoulder_roll_joint": 1.161,
+                "right_shoulder_yaw_joint": 0.543,
+                "right_shoulder_pitch_joint": 0.068,
                 "right_wrist_yaw_joint": 0.86,
+                "right_wrist_pitch_joint": -0.119,
+                "waist_pitch_joint": 0.076,
+                "waist_roll_joint": 0.02,
+                "right_wrist_roll_joint": 0.061,
             },
         )
 
         back_t = 0.56
         swing_dur = 0.22
-        ramp_t = 0.06
+        ramp_t = 0.064
         if t < back_t:
             return self.helper.blend(base, back, t / (back_t * 0.85))
         if t < back_t + swing_dur:

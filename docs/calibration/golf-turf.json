@@ -1,0 +1,88 @@
+{
+  "source": "https://doi.org/10.1007/s12283-023-00442-4",
+  "zip_sha256": "7cb5710d8673857ffa544b720aaf0eea16040d1ff9194b4652abfd02aabe421c",
+  "mujoco": "4.1.0",
+  "fit": {
+    "damping_intercept": 0.2506157836779325,
+    "damping_per_squared_mps": 0.0006541359036760249,
+    "slide_loss_s_per_m": 0.057507844953891586
+  },
+  "previous": {
+    "natural_fit": {
+      "n": 499,
+      "horizontal_rmse_mps": 11.575858946344434,
+      "vertical_rmse_mps": 2.7625781719345794,
+      "spin_rmse_rad_s": 513.8864471455962,
+      "peak_compression_mm": 91.02968022324615,
+      "max_energy_ratio": 1.0
+    },
+    "natural_reserved": {
+      "n": 194,
+      "horizontal_rmse_mps": 12.381593101977845,
+      "vertical_rmse_mps": 2.7896151958372375,
+      "spin_rmse_rad_s": 524.8428766350733,
+      "peak_compression_mm": 80.32720294369456,
+      "max_energy_ratio": 1.0
+    },
+    "artificial_transfer": {
+      "n": 330,
+      "horizontal_rmse_mps": 8.228886350709377,
+      "vertical_rmse_mps": 6.817937914177601,
+      "spin_rmse_rad_s": 452.99660509640006,
+      "peak_compression_mm": 108.83725982662531,
+      "max_energy_ratio": 1.0
+    }
+  },
+  "current": {
+    "natural_fit": {
+      "n": 499,
+      "horizontal_rmse_mps": 1.6725403168186501,
+      "vertical_rmse_mps": 1.1908618502974095,
+      "spin_rmse_rad_s": 297.45724881034806,
+      "peak_compression_mm": 17.027322605065226,
+      "max_energy_ratio": 1.0
+    },
+    "natural_reserved": {
+      "n": 194,
+      "horizontal_rmse_mps": 1.7442720544157237,
+      "vertical_rmse_mps": 1.2920951648154897,
+      "spin_rmse_rad_s": 298.18045105912154,
+      "peak_compression_mm": 14.0824722286718,
+      "max_energy_ratio": 1.0
+    },
+    "artificial_transfer": {
+      "n": 330,
+      "horizontal_rmse_mps": 4.529904227901577,
+      "vertical_rmse_mps": 5.34675498454555,
+      "spin_rmse_rad_s": 345.83982230541864,
+      "peak_compression_mm": 20.413849414694102,
+      "max_energy_ratio": 1.0
+    }
+  },
+  "finer": {
+    "natural_fit": {
+      "n": 499,
+      "horizontal_rmse_mps": 1.6781053095582128,
+      "vertical_rmse_mps": 1.192575018067422,
+      "spin_rmse_rad_s": 297.4469081076632,
+      "peak_compression_mm": 17.386617050433834,
+      "max_energy_ratio": 1.0
+    },
+    "natural_reserved": {
+      "n": 194,
+      "horizontal_rmse_mps": 1.7477916474668242,
+      "vertical_rmse_mps": 1.2930104010086825,
+      "spin_rmse_rad_s": 298.4330351021089,
+      "peak_compression_mm": 14.381881322005002,
+      "max_energy_ratio": 1.0
+    },
+    "artificial_transfer": {
+      "n": 330,
+      "horizontal_rmse_mps": 4.538604702024109,
+      "vertical_rmse_mps": 5.286102369850765,
+      "spin_rmse_rad_s": 345.90972892153934,
+      "peak_compression_mm": 20.840616327623135,
+      "max_energy_ratio": 1.0
+    }
+  }
+}

@@ -4,14 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
-from dataclasses import asdict
 from pathlib import Path
 
 from olympics.core.recorder import ReplayRecorder
 from olympics.core.registry import make_event
 from olympics.core.runner import evaluate_event, run_attempt_isolated
-from olympics.core.scoring import aggregate_event_attempts
+from olympics.core.scoring import aggregate_event_attempts, event_result_dict
 
 EVENT_ID = "sprint_100m"
 
@@ -39,7 +37,7 @@ def main() -> int:
         try:
             pname, attempt = run_attempt_isolated(ev, spec, seed=0, recorder=rec)
             res = aggregate_event_attempts(ev.META, pname, [attempt])
-            out_payload = asdict(res)
+            out_payload = event_result_dict(res)
             if args.keyframes:
                 kf_paths = rec.save_keyframes(args.keyframes, n_frames=args.n_frames)
                 out_payload["keyframes"] = [str(p) for p in kf_paths]
@@ -48,11 +46,11 @@ def main() -> int:
                 out_payload["video"] = str(vid_path)
         finally:
             rec.close()
-        print(json.dumps(out_payload, indent=2, default=str))
+        print(json.dumps(out_payload, indent=2, default=str, allow_nan=False))
         return 0
 
     res = evaluate_event(EVENT_ID, spec, seeds=[0], isolated=True)
-    print(json.dumps(asdict(res), indent=2, default=str))
+    print(json.dumps(event_result_dict(res), indent=2, default=str, allow_nan=False))
     return 0
 
 

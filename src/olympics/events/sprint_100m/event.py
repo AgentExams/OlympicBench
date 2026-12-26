@@ -5,8 +5,9 @@ from __future__ import annotations
 import mujoco
 import numpy as np
 
+from olympics.core.athletics import ground_contacts
 from olympics.core.base_event import AttemptResult, BaseOlympicEvent, EventMeta
-from olympics.core.physics_hooks import detect_non_foot_floor_contact
+from olympics.core.physics_hooks import G1_FOOT_BODY_NAMES, detect_non_foot_floor_contact
 from olympics.core.robot_loader import (
     G1_NU,
     add_lookat_camera,
@@ -19,7 +20,7 @@ from olympics.core.robot_loader import (
 LANE_WIDTH = 1.22  # Official World Athletics lane width (m)
 LANE_HALF_WIDTH = 0.5 * LANE_WIDTH  # 0.61 m
 LANE_FOUL_LIMIT = 0.65  # Foot outside |y| > 0.65 m triggers LANE_FOUL
-FALSE_START_DISP = 0.08  # Pelvis forward motion > 0.08 m before gun triggers FALSE_START
+FALSE_START_DISP = 0.08  # Pelvis displacement > 0.08 m before gun triggers FALSE_START
 FALL_TORSO_Z = 0.38  # Torso height below 0.38 m triggers FALL_DNF
 FINISH_X = 25.0  # G1-scaled sprint finish laser plane (m)
 TRACK_X_MIN = -4.0
@@ -42,13 +43,12 @@ class Sprint100mEvent(BaseOlympicEvent):
         max_episode_seconds=35.0,
         control_dt=0.02,
         physics_dt=0.002,
-        n_attempts=3,
         nominal_seed=0,
         eval_seeds=(0, 101, 202, 303, 404),
         bronze_threshold=22.0,
         silver_threshold=15.0,
         gold_threshold=11.0,
-        world_record_anchor=7.5,
+        world_record_anchor=3.45,
         description=(
             "Full-body 3D Unitree G1 (43 DoF) Olympic sprint on a 40m synthetic athletics track "
             "(25m G1-scaled race distance) with deterministic start gun, false-start detection, "
@@ -96,6 +96,19 @@ class Sprint100mEvent(BaseOlympicEvent):
         floor.size = [60.0, 40.0, 0.1]
         floor.rgba = [0.19, 0.44, 0.23, 1.0]
         floor.friction = [friction, 0.01, 0.001]
+
+        # A firm substrate supports the compliant track under hard landings.
+        # The top plane remains active for lane/fall calls and penetration checks.
+        base = spec.worldbody.add_geom()
+        base.name = "track_substrate"
+        base.type = mujoco.mjtGeom.mjGEOM_PLANE
+        base.size = floor.size
+        base.pos = [0.0, 0.0, -0.04]
+        base.rgba = [0.0, 0.0, 0.0, 0.0]
+        base.friction = floor.friction
+        base.solref = [0.004, 1.0]
+        base.solimp = [0.97, 0.995, 0.001, 0.5, 2.0]
+        base.priority = 1
 
         track_len = TRACK_X_MAX - TRACK_X_MIN  # 40.0 m
         track_cx = 0.5 * (TRACK_X_MIN + TRACK_X_MAX)  # 16.0 m
@@ -286,12 +299,12 @@ class Sprint100mEvent(BaseOlympicEvent):
         self.max_forward_speed = max(self.max_forward_speed, float(data.qvel[0]))
         self.max_x_reached = max(self.max_x_reached, float(torso_pos[0]))
 
-        # 1. FALSE_START: pelvis moves forward > 0.08m before gun_fired
-        if t < self.go_time and float(pelvis_pos[0]) - self._start_pelvis_x > FALSE_START_DISP:
+        # 1. FALSE_START: pelvis moves > 0.08m before gun_fired
+        if t < self.go_time and abs(float(pelvis_pos[0]) - self._start_pelvis_x) > FALSE_START_DISP:
             self.record_foul(
                 "FALSE_START",
                 (
-                    f"Pelvis moved forward {float(pelvis_pos[0]) - self._start_pelvis_x:.3f}m "
+                    f"Pelvis moved {float(pelvis_pos[0]) - self._start_pelvis_x:.3f}m "
                     f"(> {FALSE_START_DISP:.2f}m) at t={t:.3f}s before gun at {self.go_time:.3f}s"
                 ),
             )
@@ -299,19 +312,12 @@ class Sprint100mEvent(BaseOlympicEvent):
         # Rules checked while racing (before crossing finish plane)
         if self.finish_time is None:
             # 2. LANE_FOUL: either foot steps outside |y| > 0.65m
-            for site_name in ("left_foot", "right_foot"):
-                sid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, site_name)
-                if sid >= 0:
-                    fpos = data.site_xpos[sid]
-                    self.max_abs_lane_y = max(self.max_abs_lane_y, abs(float(fpos[1])))
-                    if fpos[2] < 0.10 and abs(float(fpos[1])) > LANE_FOUL_LIMIT:
-                        self.record_foul(
-                            "LANE_FOUL",
-                            (
-                                f"{site_name} stepped outside lane at y={float(fpos[1]):.3f}m "
-                                f"(|y| > {LANE_FOUL_LIMIT:.2f}m)"
-                            ),
-                        )
+            for body, _, point in ground_contacts(model, data):
+                if body in G1_FOOT_BODY_NAMES:
+                    y = float(point[1])
+                    self.max_abs_lane_y = max(self.max_abs_lane_y, abs(y))
+                    if abs(y) > LANE_FOUL_LIMIT:
+                        self.record_foul("LANE_FOUL", f"{body} touched outside lane at y={y:.3f}m")
 
             # 3. FALL_DNF: torso falls to ground (torso_z < 0.38m) or non-foot G1 body contacts track
             if float(torso_pos[2]) < FALL_TORSO_Z:
