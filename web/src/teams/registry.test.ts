@@ -18,6 +18,8 @@ import { LOGO_OVERRIDES, SIMPLE_ICONS, badgeKind, iconPath, logoSvg } from './lo
 const RESULT_MODELS = [
   'gpt-6.1-sol_reasoning_high',
   'gpt-6-astra_reasoning_high',
+  'gpt-6.2-astra_reasoning_high',
+  'gpt-6.3-astra_reasoning_high',
   'gemini-4-neon_reasoning_high',
   'gemini-4-carbon_reasoning_high',
 ];
@@ -75,12 +77,21 @@ describe('teams registry', () => {
     expect(base.preview).toBe(true);
   });
 
-  it('guesses providers for unknown model ids like teams.py', () => {
-    expect(modelInfo('gemini-9-pro').provider).toBe('google');
-    expect(modelInfo('gpt-9').provider).toBe('openai');
+  it('requires explicit provider metadata for unregistered ids', () => {
+    expect(modelInfo('gemini-9-pro').provider).toBe('baseline');
+    expect(modelInfo('gpt-9').provider).toBe('baseline');
+    expect(modelInfo('constructor').provider).toBe('baseline');
+    expect(modelInfo('gpt-6-astra_reasoning_high', { provider: 'google' }).provider).toBe('openai');
     expect(modelInfo('mystery-model').provider).toBe('baseline');
     expect(modelInfo('x', { provider: 'google', displayName: 'X1' })).toMatchObject({ displayName: 'X1', provider: 'google' });
     expect(modelInfo('x', { provider: 'unknown-lab' }).provider).toBe('baseline');
+  });
+
+  it.each(['constructor', '__proto__', 'toString'])('keeps inherited id %s neutral in baseline and demo lanes', (id) => {
+    const lane = replay({ id, display_name: id });
+    const expected = { modelId: id, displayName: id, provider: 'baseline', preview: true };
+    expect(teamForReplay(lane)).toMatchObject(expected);
+    expect(demoTeamFor(lane, 0, parseLiveryMode('#livery=demo:' + id))).toMatchObject(expected);
   });
 
   it('livery=demo maps baseline lanes onto brands and keeps the preview flag', () => {
