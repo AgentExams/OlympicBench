@@ -1,0 +1,3 @@
+# Physics regression tests and benchmark_manifest.json share the Harbor runtime.
+mujoco==4.1.0
+numpy==2.5.5

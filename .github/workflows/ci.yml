@@ -19,6 +19,8 @@ jobs:
     env:
       MUJOCO_GL: osmesa
       PYOPENGL_PLATFORM: osmesa
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@v4
       - name: Install OSMesa
@@ -35,7 +37,7 @@ jobs:
       - name: Install OlympicBench
         run: |
           uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python -e ".[dev]"
+          uv pip install --python .venv/bin/python -c constraints-calibration.txt -e ".[dev]"
       - name: Lint
         run: .venv/bin/ruff check src tests scripts
       - name: Check calibration against source fingerprints
@@ -167,7 +169,7 @@ jobs:
       - name: Replay 50 nonzero seeds from Linux run 49353916331
         run: |
           uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python -e . mujoco==4.1.0 numpy==2.5.5
+          uv pip install --python .venv/bin/python -c constraints-calibration.txt -e .
           .venv/bin/python scripts/check_robustness.py "${{ matrix.event }}" --workers 2 --ci-run-id 49353916331 > result.json
           jq '{event, schedule_run_id, valid_attempts, policy_sha256, schedule_sha256, silver_attempts, qualified_groups, batches}' result.json
           # This diagnostic checks the run itself. Medal rates are reported separately.
