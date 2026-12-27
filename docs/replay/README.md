@@ -49,7 +49,7 @@ PYTHONPATH=src .venv/bin/python scripts/record_replays.py \
 PYTHONPATH=src .venv/bin/python scripts/record_replays.py \
     --submissions-dir /path/to/submissions --event all --out /path/to/replays_all
 
-# copy each agent's best valid seed into the website and rebuild index.json
+# copy each agent's best valid and marked median seeds, then rebuild index.json
 PYTHONPATH=src .venv/bin/python scripts/publish_replays.py \
     --from /path/to/replays_all --to web/public/replays
 ```

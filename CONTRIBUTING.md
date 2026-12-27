@@ -80,7 +80,7 @@ Leaderboard rows in `docs/leaderboard.md` follow the existing format, which [oly
 
 ## Submitting replays
 
-Record the attempts with the same isolated runner as grading, then copy each agent's best valid seed into the viewer and rebuild `index.json`:
+Record the attempts with the same isolated runner as grading, then copy each agent's best valid seed and marked median seed into the viewer and rebuild `index.json`:
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/record_replays.py \

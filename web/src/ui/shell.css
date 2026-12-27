@@ -180,7 +180,9 @@ html, body { margin: 0; height: 100%; background: var(--paper, #ffffff); color: 
 .sh-seed span { font: 700 17px/1 var(--ob-display); font-variant-numeric: tabular-nums; }
 .sh-seed.is-bad span { color: #ff8f8a; }
 .sh-seed.is-featured b::after { content: ' ★'; color: var(--ob-gold); }
+.sh-seed.is-median b::after { content: ' ●'; color: var(--ob-gold); }
 .sh-seed.is-on { border-color: var(--ob-gold); background: rgba(243, 194, 79, 0.17); }
+.sh-modal-body .sh-attempt-mode { display: inline-flex; width: max-content; margin: 0 0 16px; }
 .sh-switch { position: relative; width: 46px; height: 28px; padding: 0; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.16); cursor: pointer; transition: background 160ms; }
 .sh-switch-knob { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); transition: transform 180ms var(--ob-ease-out); }
 .sh-switch.is-on { background: var(--ob-gold); }

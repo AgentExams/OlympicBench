@@ -31,6 +31,7 @@ INDEX_KEYS = {
     "medal",
     "normalized_score",
     "featured",
+    "median",
     "path",
     "bytes",
 }
@@ -109,6 +110,55 @@ def test_record_policy_isolated_merges_into_index(tmp_path: Path) -> None:
     best = max((e for e in gpt if e["valid"]), key=lambda e: e["raw_score"])
     assert best["featured"] is True
     assert any(e["agent_id"] == "reference" for e in entries)
+
+
+def test_median_is_third_by_event_points_with_seed_tiebreak() -> None:
+    rr = _load("record_replays")
+    seeds = [0, 101, 202, 303, 404]
+    scores = [900, 700, 700, 350, 0]
+    group = [
+        {"seed": seed, "raw_score": float(score), "normalized_score": score, "valid": score > 350, "featured": False, "median": False}
+        for seed, score in zip(seeds, scores)
+    ]
+
+    rr._mark_attempts(group, higher_is_better=True)
+
+    assert sum(e["featured"] for e in group) == 1
+    assert sum(e["median"] for e in group) == 1
+    assert next(e for e in group if e["median"])["seed"] == 202
+
+    for e in group:
+        e["featured"] = e["median"] = False
+    group.append({"seed": 505, "raw_score": 100.0, "normalized_score": 100, "valid": False, "featured": False, "median": False})
+    rr._mark_attempts(group, higher_is_better=True)
+    assert not any(e["median"] for e in group)
+
+    group = group[:5]
+    group[-1]["seed"] = group[0]["seed"]
+    rr._mark_attempts(group, higher_is_better=True)
+    assert not any(e["median"] for e in group)
+
+
+def test_publish_keeps_best_and_marked_median_only(tmp_path: Path) -> None:
+    rr = _load("record_replays")
+    publisher = _load("publish_replays")
+    source = tmp_path / "source"
+    dest = tmp_path / "dest"
+    rr.main([
+        "--baselines", "--kinds", "reference", "--event", "shot_put",
+        "--seeds", "0,101,202,303,404", "--out", str(source),
+    ])
+    source_entries = json.loads((source / "index.json").read_text())["entries"]
+    expected = sorted(source_entries, key=lambda e: (-e["normalized_score"], e["seed"]))[2]
+
+    copied, total = publisher.publish([source], dest)
+
+    entries = json.loads((dest / "index.json").read_text())["entries"]
+    assert copied == total == len(entries) == 2
+    assert sum(e["featured"] for e in entries) == 1
+    assert sum(e["median"] for e in entries) == 1
+    assert next(e for e in entries if e["median"])["seed"] == expected["seed"]
+    assert all((dest / e["path"]).exists() for e in entries)
 
 
 def test_submissions_dir_records_featured_best_seed(tmp_path: Path) -> None:

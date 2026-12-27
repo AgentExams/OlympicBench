@@ -3,6 +3,7 @@
 import type { IndexEntry } from '../core/types';
 
 export type AddResult = { ok: true } | { ok: false; reason: 'full' | 'duplicate' | 'event' };
+export type AttemptMode = 'best' | 'median';
 
 export interface AgentGroup<T extends IndexEntry = IndexEntry> {
   agent_id: string;
@@ -14,6 +15,8 @@ export interface AgentGroup<T extends IndexEntry = IndexEntry> {
   seeds: T[];
   /** the featured seed (best valid seed), else the best valid one, else the first */
   featured: T;
+  /** the explicitly marked third-ranked attempt from a complete five-seed recording */
+  median: T | null;
 }
 
 function better(a: IndexEntry, b: IndexEntry): number {
@@ -34,6 +37,7 @@ export function agentsForEvent<T extends IndexEntry>(entries: readonly T[], even
   for (const [agent_id, list] of by) {
     const seeds = [...list].sort((a, b) => a.seed - b.seed);
     const featured = seeds.find((e) => e.featured) ?? [...seeds].sort(better)[0];
+    const median = seeds.find((e) => e.median) ?? null;
     groups.push({
       agent_id,
       display_name: featured.display_name,
@@ -42,6 +46,7 @@ export function agentsForEvent<T extends IndexEntry>(entries: readonly T[], even
       preview: seeds.some((e) => e.preview),
       seeds,
       featured,
+      median,
     });
   }
   return groups.sort((a, b) => better(a.featured, b.featured) || a.display_name.localeCompare(b.display_name));
@@ -132,11 +137,41 @@ export class Roster {
  * entirely, so a featured line-up never mixes them.
  */
 export function featuredEntries<T extends IndexEntry>(groups: readonly AgentGroup<T>[]): T[] {
-  const real = groups.filter((g) => !g.preview);
-  return (real.length ? real : groups).map((g) => g.featured);
+  return attemptEntries(groups, 'best').filter((e): e is T => e !== null);
 }
 
-/** Default line-up: each model's featured seed, strongest first, capped at the lane count. */
-export function defaultRoster(entries: readonly IndexEntry[], event: string, maxLanes: number): Roster {
-  return new Roster(event, maxLanes, featuredEntries(agentsForEvent(entries, event)));
+/** Selected attempt per agent, aligned with the input groups; null means unavailable. */
+export function attemptEntries<T extends IndexEntry>(groups: readonly AgentGroup<T>[], mode: AttemptMode): (T | null)[] {
+  const real = groups.filter((g) => !g.preview);
+  return (real.length ? real : groups).map((g) => mode === 'best' ? g.featured : g.median);
+}
+
+/** Replace one attempt per selected controller, reporting missing modes by display name. */
+export function attemptsForSelection<T extends IndexEntry>(
+  current: readonly T[],
+  groups: readonly AgentGroup<T>[],
+  mode: AttemptMode,
+  reference: T | null = null,
+): { attempts: T[]; missing: string[] } {
+  const attempts: T[] = [];
+  const missing: string[] = [];
+  const seen = new Set<string>();
+  for (const entry of current) {
+    if (seen.has(entry.agent_id)) continue;
+    seen.add(entry.agent_id);
+    const group = groups.find((g) => g.agent_id === entry.agent_id);
+    const ref = reference?.agent_id === entry.agent_id ? reference : null;
+    const attempt = group
+      ? (mode === 'best' ? group.featured : group.median)
+      : (mode === 'best' ? ref : (ref?.median ? ref : null));
+    if (attempt) attempts.push(attempt);
+    else missing.push(entry.display_name);
+  }
+  return { attempts, missing };
+}
+
+/** Default line-up: each model's selected attempt, strongest first, capped at the lane count. */
+export function defaultRoster(entries: readonly IndexEntry[], event: string, maxLanes: number, mode: AttemptMode = 'best'): Roster {
+  const attempts = attemptEntries(agentsForEvent(entries, event), mode).filter((e): e is IndexEntry => e !== null);
+  return new Roster(event, maxLanes, attempts);
 }
