@@ -1,0 +1,217 @@
+{
+  "metrics": {
+    "qualification_revision": "best-of-five-v1",
+    "min_valid_attempts": 1,
+    "pass_points_threshold": 650.0,
+    "passed": true,
+    "silver_attempts": 5,
+    "gold_attempts": 5,
+    "passes_mean": true,
+    "passes_repeated": true,
+    "passes_gold": true,
+    "passes_three_valid": true,
+    "event_id": "shot_put",
+    "eligible": true,
+    "success": true,
+    "reward": 1.0,
+    "normalized_score": 958.16,
+    "mean_normalized_score": 955.64,
+    "std_normalized_score": 2.94,
+    "raw_score": 10.6405,
+    "mean_raw_score": 10.2526,
+    "std_raw_score": 0.4397,
+    "mean_cost_of_transport": 4.397,
+    "unit": "m",
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "shot_put",
+    "policy_name": "G1_Pivot",
+    "attempts": [
+      {
+        "event_id": "shot_put",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 10.5522,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.3800000000000003,
+          "release_speed_mps": 10.154,
+          "max_ball_height_m": 3.575,
+          "impact_xy": [
+            11.331457448672277,
+            -1.2678547046200204
+          ],
+          "mechanical_work_j": 747.41,
+          "cost_of_transport": 4.43,
+          "action_jitter_rms": 0.0842,
+          "max_rigid_penetration_mm": 59.91,
+          "integrity_warnings": [
+            "Elevated rigid contact penetration: 37.5 mm (> 35.0 mm) at t=1.978s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.4239999999999546,
+        "sim_steps": 122,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shot_put",
+        "seed": 101,
+        "valid": true,
+        "raw_score": 10.4938,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.3800000000000003,
+          "release_speed_mps": 10.096,
+          "max_ball_height_m": 3.524,
+          "impact_xy": [
+            11.308963071092654,
+            -0.8888858073787597
+          ],
+          "mechanical_work_j": 746.65,
+          "cost_of_transport": 4.426,
+          "action_jitter_rms": 0.0845,
+          "max_rigid_penetration_mm": 53.06,
+          "integrity_warnings": [
+            "Elevated rigid contact penetration: 36.8 mm (> 35.0 mm) at t=1.966s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.409999999999956,
+        "sim_steps": 121,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shot_put",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 10.1326,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.3800000000000003,
+          "release_speed_mps": 9.921,
+          "max_ball_height_m": 3.383,
+          "impact_xy": [
+            10.980074564021084,
+            -0.23404201259999827
+          ],
+          "mechanical_work_j": 742.16,
+          "cost_of_transport": 4.399,
+          "action_jitter_rms": 0.085,
+          "max_rigid_penetration_mm": 53.39,
+          "integrity_warnings": [
+            "Elevated rigid contact penetration: 37.9 mm (> 35.0 mm) at t=1.930s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.37399999999996,
+        "sim_steps": 119,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shot_put",
+        "seed": 303,
+        "valid": true,
+        "raw_score": 9.4439,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.3800000000000003,
+          "release_speed_mps": 9.612,
+          "max_ball_height_m": 3.431,
+          "impact_xy": [
+            10.177599259446508,
+            -1.5429478362350781
+          ],
+          "mechanical_work_j": 723.88,
+          "cost_of_transport": 4.291,
+          "action_jitter_rms": 0.0849,
+          "max_rigid_penetration_mm": 50.75,
+          "integrity_warnings": [
+            "Elevated rigid contact penetration: 40.1 mm (> 35.0 mm) at t=1.944s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.385999999999959,
+        "sim_steps": 120,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shot_put",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 10.6405,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.3800000000000003,
+          "release_speed_mps": 10.168,
+          "max_ball_height_m": 3.655,
+          "impact_xy": [
+            11.474478979353224,
+            -0.6067706527389363
+          ],
+          "mechanical_work_j": 749.06,
+          "cost_of_transport": 4.44,
+          "action_jitter_rms": 0.084,
+          "max_rigid_penetration_mm": 58.44,
+          "integrity_warnings": [
+            "Elevated rigid contact penetration: 35.2 mm (> 35.0 mm) at t=1.998s"
+          ],
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.4439999999999524,
+        "sim_steps": 123,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 10.6405,
+    "normalized_score": 958.16,
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "mean_raw_score": 10.2526,
+    "std_raw_score": 0.4397,
+    "mean_normalized_score": 955.64,
+    "std_normalized_score": 2.94,
+    "mean_cost_of_transport": 4.397
+  },
+  "provenance": {
+    "run_id": "e598e620-19e3-4243-8a65-9a24848f3667",
+    "schema": 1,
+    "event_id": "shot_put",
+    "policy_sha256": "ed3997a4eec82b2dab283f264564d48bc856a17c40415363a75a45df4ef3532d",
+    "grader_sha256": "cfd94b8861ef633b82f31f0309b83ce763544bec354caa40ea07d36536421ab8",
+    "runtime_sha256": "eaf59c5127eb4a4c7385cc9581f3401430ca337cd5f665866b22ff981d94850e",
+    "salted": false,
+    "benchmark": "1.4.0.dev0",
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "system": "Linux",
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5",
+    "outcome_sha256": "23e2c947a7baa42a6a37007ca8e5d9c1a4f64242ba4fa47e7c1e497a34bd17f4"
+  }
+}

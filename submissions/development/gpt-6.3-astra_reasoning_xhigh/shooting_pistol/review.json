@@ -1,0 +1,307 @@
+{
+  "metrics": {
+    "qualification_revision": "best-of-five-v1",
+    "min_valid_attempts": 1,
+    "pass_points_threshold": 650.0,
+    "passed": true,
+    "silver_attempts": 5,
+    "gold_attempts": 5,
+    "passes_mean": true,
+    "passes_repeated": true,
+    "passes_gold": true,
+    "passes_three_valid": true,
+    "event_id": "shooting_pistol",
+    "eligible": true,
+    "success": true,
+    "reward": 1.0,
+    "normalized_score": 1012.91,
+    "mean_normalized_score": 1012.91,
+    "std_normalized_score": 0.0,
+    "raw_score": 54.5,
+    "mean_raw_score": 54.5,
+    "std_raw_score": 0.0,
+    "mean_cost_of_transport": 0.11,
+    "unit": "pts",
+    "medal": "WORLD_RECORD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "shooting_pistol",
+    "policy_name": "shooting_pistol_submission",
+    "attempts": [
+      {
+        "event_id": "shooting_pistol",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 54.5,
+        "unit": "pts",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "shots_fired": 5,
+          "shot_scores": [
+            10.9,
+            10.9,
+            10.9,
+            10.9,
+            10.9
+          ],
+          "shot_times_s": [
+            2.2,
+            2.98,
+            3.76,
+            4.54,
+            5.32
+          ],
+          "shot_radial_errors_m": [
+            0.0006,
+            0.0007,
+            0.0007,
+            0.0006,
+            0.0006
+          ],
+          "mean_radial_error_mm": 0.64,
+          "target_center": [
+            10.0,
+            0.0,
+            1.1
+          ],
+          "mechanical_work_j": 16.68,
+          "cost_of_transport": 0.099,
+          "action_jitter_rms": 0.028,
+          "max_rigid_penetration_mm": 1.2,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 5.821999999999581,
+        "sim_steps": 292,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shooting_pistol",
+        "seed": 101,
+        "valid": true,
+        "raw_score": 54.5,
+        "unit": "pts",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "shots_fired": 5,
+          "shot_scores": [
+            10.9,
+            10.9,
+            10.9,
+            10.9,
+            10.9
+          ],
+          "shot_times_s": [
+            2.94,
+            3.76,
+            4.56,
+            5.36,
+            6.16
+          ],
+          "shot_radial_errors_m": [
+            0.0007,
+            0.0004,
+            0.0004,
+            0.0003,
+            0.0003
+          ],
+          "mean_radial_error_mm": 0.42,
+          "target_center": [
+            10.0,
+            0.04,
+            1.0502
+          ],
+          "mechanical_work_j": 17.67,
+          "cost_of_transport": 0.105,
+          "action_jitter_rms": 0.0262,
+          "max_rigid_penetration_mm": 1.65,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 6.661999999999488,
+        "sim_steps": 334,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shooting_pistol",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 54.5,
+        "unit": "pts",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "shots_fired": 5,
+          "shot_scores": [
+            10.9,
+            10.9,
+            10.9,
+            10.9,
+            10.9
+          ],
+          "shot_times_s": [
+            2.22,
+            3.02,
+            3.8,
+            4.58,
+            5.36
+          ],
+          "shot_radial_errors_m": [
+            0.0006,
+            0.0004,
+            0.0007,
+            0.0006,
+            0.0006
+          ],
+          "mean_radial_error_mm": 0.58,
+          "target_center": [
+            10.0,
+            -0.0266,
+            1.0026
+          ],
+          "mechanical_work_j": 18.71,
+          "cost_of_transport": 0.111,
+          "action_jitter_rms": 0.0279,
+          "max_rigid_penetration_mm": 1.52,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 5.861999999999576,
+        "sim_steps": 294,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shooting_pistol",
+        "seed": 303,
+        "valid": true,
+        "raw_score": 54.5,
+        "unit": "pts",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "shots_fired": 5,
+          "shot_scores": [
+            10.9,
+            10.9,
+            10.9,
+            10.9,
+            10.9
+          ],
+          "shot_times_s": [
+            3.0,
+            3.82,
+            4.62,
+            5.42,
+            6.22
+          ],
+          "shot_radial_errors_m": [
+            0.0007,
+            0.0007,
+            0.0005,
+            0.0005,
+            0.0004
+          ],
+          "mean_radial_error_mm": 0.56,
+          "target_center": [
+            10.0,
+            0.0044,
+            1.0858
+          ],
+          "mechanical_work_j": 20.01,
+          "cost_of_transport": 0.119,
+          "action_jitter_rms": 0.0261,
+          "max_rigid_penetration_mm": 5.95,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 6.721999999999482,
+        "sim_steps": 337,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "shooting_pistol",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 54.5,
+        "unit": "pts",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "shots_fired": 5,
+          "shot_scores": [
+            10.9,
+            10.9,
+            10.9,
+            10.9,
+            10.9
+          ],
+          "shot_times_s": [
+            2.2,
+            3.0,
+            3.8,
+            4.6,
+            5.4
+          ],
+          "shot_radial_errors_m": [
+            0.0005,
+            0.0006,
+            0.0005,
+            0.0004,
+            0.0004
+          ],
+          "mean_radial_error_mm": 0.48,
+          "target_center": [
+            10.0,
+            -0.1331,
+            1.1584
+          ],
+          "mechanical_work_j": 19.51,
+          "cost_of_transport": 0.116,
+          "action_jitter_rms": 0.0278,
+          "max_rigid_penetration_mm": 0.84,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 5.901999999999572,
+        "sim_steps": 296,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 54.5,
+    "normalized_score": 1012.91,
+    "medal": "WORLD_RECORD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "mean_raw_score": 54.5,
+    "std_raw_score": 0.0,
+    "mean_normalized_score": 1012.91,
+    "std_normalized_score": 0.0,
+    "mean_cost_of_transport": 0.11
+  },
+  "provenance": {
+    "run_id": "60ceda22-3d1b-43ae-baa7-0ef25fd49a35",
+    "schema": 1,
+    "event_id": "shooting_pistol",
+    "policy_sha256": "830d03e61ecb33ed9c718856e5b2f781d6359976a98542ac881254874cf04fbd",
+    "grader_sha256": "abb1041e33a40dbee51b26dfdf34d4e64b937fc6142a17d8779a0ce4ac8db7db",
+    "runtime_sha256": "977fa8139518776ee1b49a377809f0990b3bbb5e56656f4c6a4dba22a9667c62",
+    "salted": false,
+    "benchmark": "1.4.0.dev0",
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "system": "Linux",
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5",
+    "outcome_sha256": "b24c5f8fe716de85bde67c7b14a05c4ab2cab9948bf70ba4fca7fa400df175aa"
+  }
+}

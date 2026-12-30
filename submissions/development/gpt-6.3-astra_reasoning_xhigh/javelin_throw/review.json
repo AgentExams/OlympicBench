@@ -1,0 +1,212 @@
+{
+  "metrics": {
+    "qualification_revision": "best-of-five-v1",
+    "min_valid_attempts": 1,
+    "pass_points_threshold": 650.0,
+    "passed": true,
+    "silver_attempts": 5,
+    "gold_attempts": 5,
+    "passes_mean": true,
+    "passes_repeated": true,
+    "passes_gold": true,
+    "passes_three_valid": true,
+    "event_id": "javelin_throw",
+    "eligible": true,
+    "success": true,
+    "reward": 1.0,
+    "normalized_score": 947.64,
+    "mean_normalized_score": 946.56,
+    "std_normalized_score": 0.79,
+    "raw_score": 14.7123,
+    "mean_raw_score": 14.2577,
+    "std_raw_score": 0.3266,
+    "mean_cost_of_transport": 11.294,
+    "unit": "m",
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "javelin_throw",
+    "policy_name": "g1_javelin",
+    "attempts": [
+      {
+        "event_id": "javelin_throw",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 14.3791,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 1.6800000000000013,
+          "release_speed_mps": 11.496,
+          "release_pitch_deg": 39.0,
+          "impact_pitch_deg": -49.17,
+          "max_javelin_height_m": 3.722,
+          "impact_xy": [
+            14.369783205358798,
+            0.6452571305778388
+          ],
+          "mechanical_work_j": 1901.94,
+          "cost_of_transport": 11.274,
+          "action_jitter_rms": 0.0867,
+          "max_rigid_penetration_mm": 25.68,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.773999999999806,
+        "sim_steps": 189,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 101,
+        "valid": true,
+        "raw_score": 14.4164,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 1.6800000000000013,
+          "release_speed_mps": 11.42,
+          "release_pitch_deg": 39.21,
+          "impact_pitch_deg": -52.05,
+          "max_javelin_height_m": 3.634,
+          "impact_xy": [
+            14.387090588818564,
+            1.1464774668006132
+          ],
+          "mechanical_work_j": 1892.93,
+          "cost_of_transport": 11.22,
+          "action_jitter_rms": 0.0867,
+          "max_rigid_penetration_mm": 25.99,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.7679999999998066,
+        "sim_steps": 189,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 13.9816,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 1.6800000000000013,
+          "release_speed_mps": 11.508,
+          "release_pitch_deg": 38.9,
+          "impact_pitch_deg": -42.33,
+          "max_javelin_height_m": 3.772,
+          "impact_xy": [
+            13.961586868548629,
+            0.9374181315855147
+          ],
+          "mechanical_work_j": 1902.85,
+          "cost_of_transport": 11.279,
+          "action_jitter_rms": 0.087,
+          "max_rigid_penetration_mm": 25.87,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.7599999999998075,
+        "sim_steps": 188,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 303,
+        "valid": true,
+        "raw_score": 13.799,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 1.6800000000000013,
+          "release_speed_mps": 11.209,
+          "release_pitch_deg": 37.73,
+          "impact_pitch_deg": -44.63,
+          "max_javelin_height_m": 3.313,
+          "impact_xy": [
+            13.759450219070214,
+            1.313314809097601
+          ],
+          "mechanical_work_j": 1903.56,
+          "cost_of_transport": 11.283,
+          "action_jitter_rms": 0.0879,
+          "max_rigid_penetration_mm": 27.49,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.663999999999818,
+        "sim_steps": 184,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "javelin_throw",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 14.7123,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 1.6800000000000013,
+          "release_speed_mps": 11.587,
+          "release_pitch_deg": 39.67,
+          "impact_pitch_deg": -55.67,
+          "max_javelin_height_m": 3.868,
+          "impact_xy": [
+            14.626028447942215,
+            1.9773667244860105
+          ],
+          "mechanical_work_j": 1925.17,
+          "cost_of_transport": 11.412,
+          "action_jitter_rms": 0.0861,
+          "max_rigid_penetration_mm": 27.46,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 3.8319999999997996,
+        "sim_steps": 192,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 14.7123,
+    "normalized_score": 947.64,
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "mean_raw_score": 14.2577,
+    "std_raw_score": 0.3266,
+    "mean_normalized_score": 946.56,
+    "std_normalized_score": 0.79,
+    "mean_cost_of_transport": 11.294
+  },
+  "provenance": {
+    "run_id": "35776a15-ca19-48f6-814e-2893c06e9eab",
+    "schema": 1,
+    "event_id": "javelin_throw",
+    "policy_sha256": "c78ff93b2445206ed615e0afa859661a28e62d298300cffafbb6ee9065c85a5b",
+    "grader_sha256": "a8c1725ac5e0490b5789de41341202824908244f7c95c43401aa0d46502322e3",
+    "runtime_sha256": "d5be60bf427454d70d4f62b66187f29307636dd015f7b524efda9afd7092c1c7",
+    "salted": false,
+    "benchmark": "1.4.0.dev0",
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "system": "Linux",
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5",
+    "outcome_sha256": "56b8866a129d19ad25f8a1ecd4a19aa5ca6af908fb7ec487bcea31fb22eb01ba"
+  }
+}

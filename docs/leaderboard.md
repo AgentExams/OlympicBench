@@ -106,3 +106,35 @@ Exact Bradley-Terry MLE ratings over the 13 v1 events for the seven entrants abo
 Interactive leaderboard (Waffle chart, Pareto frontier, CSV/JSON/PNG export, share): [olympicbench.com/leaderboard](https://olympicbench.com/leaderboard/). Baseline calibration for all 19 events: [Scoring rules](scoring-rules.md#baseline-calibration) and [SCORING.md](SCORING.md).
 
 [Watch the available replays](replays.md). The original four models have 42 recordings for 52 entries. The 26 new Astra entries include [policies and verifier outputs](../submissions/) without recordings.
+
+## Development rules (1.4.0.dev0)
+
+This table grades the 19 development packages (commit `1f10033`) under the development pass rule: at least one valid silver-or-better attempt in five, and all five integrity checks passed. It is separate from the v1 standings above. The policies and verifier outputs are in [`submissions/development/gpt-6.3-astra_reasoning_xhigh`](../submissions/development/gpt-6.3-astra_reasoning_xhigh/).
+
+GPT 6.3 Astra ran with reasoning effort xhigh in Codex CLI 0.180.0 under Harbor. It made one trial per event, with the package's 3,600 s agent limit and no network access except the model API. The reference policy column shows each package's oracle, graded in the same environment.
+
+GPT 6.3 Astra passed 16/19 events. It reached the 1000-point course target in 5 events, gold in 10 and silver in 1. The reference policy passed 19/19.
+
+| Event | GPT 6.3 Astra (xhigh) | Reference policy |
+| :--- | ---: | ---: |
+| 100m Sprint | 0.0 | 883.3 (10.20s) |
+| 110m Hurdles | 0.0 | 888.9 (10.42s) |
+| Race Walk | 0.0 | 793.7 (18.85s) |
+| Long Jump | **950.7 (3.26m)** | 886.4 (1.81m) |
+| High Jump | **975.3 (1.69m)** | 903.1 (0.96m) |
+| Pole Vault | **945.0 (1.61m)** | 858.2 (1.01m) |
+| Shot Put | **958.2 (10.64m)** | 929.4 (7.31m) |
+| Discus Throw | **965.0 (35.00m)** | 897.4 (14.22m) |
+| Hammer Throw | **915.5 (15.11m)** | 882.6 (12.03m) |
+| Javelin Throw | **947.6 (14.71m)** | 875.8 (4.93m) |
+| 25m Freestyle | **939.7 (14.93s)** | 732.1 (19.27s) |
+| Track Cycling | **1063.8 (5.78s)** | 867.8 (7.08s) |
+| Triathlon | **852.9 (19.91s)** | 834.0 (20.48s) |
+| Alpine Skiing Slalom | **930.5 (7.63s)** | 889.5 (8.55s) |
+| Ski Jumping | **1023.0 (27.75m)** | 870.6 (21.14m) |
+| Freestyle Big Air | **1021.4 (100.00 pts)** | 871.8 (86.03 pts) |
+| Curling | **1005.5 (99.99 pts)** | 920.0 (92.30 pts) |
+| Golf Long Drive | **707.9 (91.58m)** | 686.9 (87.38m) |
+| 10m Air Pistol | **1012.9 (54.50 pts)** | 953.2 (51.30 pts) |
+
+All three failed controllers load a data file they had written next to `/app/policy.py` (`stride.npz`, `bounds.npz` and `gait.npz`). Only `/app/policy.py` reaches the verifier, so every attempt stopped with `FileNotFoundError`. The task instructions do not say that other files in `/app` are discarded.
