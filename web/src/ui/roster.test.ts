@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { IndexEntry } from '../core/types';
-import { Roster, agentsForEvent, centreSeed, defaultRoster, featuredEntries } from './roster';
+import { Roster, agentsForEvent, attemptEntries, attemptsForSelection, centreSeed, defaultRoster, featuredEntries } from './roster';
 
 function entry(agent: string, seed: number, over: Partial<IndexEntry> = {}): IndexEntry {
   return {
@@ -17,6 +17,7 @@ function entry(agent: string, seed: number, over: Partial<IndexEntry> = {}): Ind
     medal: 'BRONZE',
     normalized_score: 500 - seed,
     featured: false,
+    median: false,
     path: `sprint_100m/${agent}__s${seed}.olyr`,
     bytes: 1000,
     ...over,
@@ -66,6 +67,46 @@ describe('roster', () => {
       ['gem', 0],
     ]);
     expect(groups[0].seeds.map((e) => e.seed)).toEqual([0, 101, 202]);
+  });
+
+  it('uses the explicitly marked median attempt', () => {
+    const pool = [0, 101, 202, 303, 404].map((seed) => entry('gpt', seed, {
+      featured: seed === 404,
+      median: seed === 202,
+      normalized_score: 900 - seed,
+    }));
+    const groups = agentsForEvent(pool, 'sprint_100m');
+
+    expect(groups[0].median?.seed).toBe(202);
+    expect(attemptEntries(groups, 'best').map((e) => e?.seed)).toEqual([404]);
+    expect(attemptEntries(groups, 'median').map((e) => e?.seed)).toEqual([202]);
+    expect(defaultRoster(pool, 'sprint_100m', 8, 'median').entries.map((e) => e.seed)).toEqual([202]);
+  });
+
+  it('does not infer a median when the recording is unavailable', () => {
+    const pool = [
+      entry('gpt', 0, { featured: true }),
+      entry('gpt', 101),
+    ];
+    const groups = agentsForEvent(pool, 'sprint_100m');
+
+    expect(groups[0].median).toBeNull();
+    expect(attemptEntries(groups, 'median')).toEqual([null]);
+    expect(defaultRoster(pool, 'sprint_100m', 8, 'median').size).toBe(0);
+  });
+
+  it('switches attempts without changing controllers or hiding unavailable medians', () => {
+    const pool = [0, 101, 202, 303, 404].flatMap((seed) => [
+      entry('gpt', seed, { featured: seed === 404, median: seed === 202 }),
+      entry('gem', seed, { featured: seed === 404 }),
+    ]);
+    const groups = agentsForEvent(pool, 'sprint_100m');
+    const current = groups.map((g) => g.featured);
+
+    expect(attemptsForSelection(current, groups, 'best').attempts.map((e) => e.seed)).toEqual([404, 404]);
+    const switched = attemptsForSelection(current, groups, 'median');
+    expect(switched.attempts.map((e) => `${e.agent_id}:${e.seed}`)).toEqual(['gpt:202']);
+    expect(switched.missing).toEqual(['GEM']);
   });
 
   it('seeds the strongest entrants into the centre lanes', () => {

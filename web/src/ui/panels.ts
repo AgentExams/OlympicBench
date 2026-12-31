@@ -11,7 +11,7 @@ import type { RosterState } from './controller';
 import { type EventCardInfo, eventCard } from './landing';
 import { icon } from './icons';
 import type { LibEntry } from './library';
-import { Roster, featuredEntries } from './roster';
+import { type AttemptMode, Roster, attemptEntries, attemptsForSelection } from './roster';
 
 export class Modal {
   readonly el: HTMLDivElement;
@@ -138,30 +138,58 @@ export interface RosterPanelActions {
 export function rosterPanel(modal: Modal, state: RosterState, act: RosterPanelActions): void {
   const initial = state.current.length ? state.current : [];
   const roster = new Roster(state.event, state.maxLanes, initial);
+  let mode: AttemptMode = initial.length > 0 && initial.every((e) => e.median) ? 'median' : 'best';
+  const modeButtons = (['best', 'median'] as const).map((id) => {
+    const button = h('button', 'sh-seg-btn', id === 'best' ? 'Best' : 'Median');
+    button.type = 'button';
+    button.setAttribute('aria-label', `${id === 'best' ? 'Best' : 'Median'} attempts`);
+    button.addEventListener('click', () => switchMode(id));
+    return { id, button };
+  });
+  const modeControl = h('div', 'sh-seg sh-attempt-mode', ...modeButtons.map((x) => x.button));
   const count = h('span', 'sh-lanes');
   const hint = h('span', 'sh-hint');
   const list = h('div', 'sh-roster');
+  const switchMode = (next: AttemptMode) => {
+    if (next === mode) return;
+    const { attempts: selected, missing } = attemptsForSelection(roster.entries as LibEntry[], state.groups, next, state.reference);
+    if (missing.length) {
+      act.notify(`${next === 'best' ? 'Best' : 'Median'} unavailable for ${missing.join(', ')}`, 'error');
+      return;
+    }
+    mode = next;
+    if (roster.size) {
+      roster.clear();
+      for (const entry of selected) roster.add(entry);
+    }
+    render();
+  };
   const render = () => {
     // the list is rebuilt on every change: keyboard focus moves to the rebuilt control
     const focusKey = list.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.key : undefined;
     count.textContent = `${roster.size} / ${state.maxLanes} lanes`;
     hint.textContent = roster.full ? `All ${state.maxLanes} lanes filled` : '';
+    for (const { id, button } of modeButtons) {
+      button.classList.toggle('is-on', mode === id);
+      button.setAttribute('aria-pressed', String(mode === id));
+    }
     list.replaceChildren();
-    const rowFor = (label: string, sub: string, provider: string, agentId: string, source: string, seeds: LibEntry[], featured: LibEntry, ref = false) => {
+    const rowFor = (label: string, sub: string, provider: string, agentId: string, source: string, seeds: LibEntry[], featured: LibEntry, median: LibEntry | null = null, ref = false) => {
       const inSeeds = seeds.filter((s) => roster.has(s));
       const on = inSeeds.length > 0;
+      const selectedAttempt = mode === 'best' ? featured : median;
       const team = source === 'agent_submission' ? teamForProvider(provider) : teamForProvider('baseline');
       const toggle = h('button', `sh-switch${on ? ' is-on' : ''}`, h('span', 'sh-switch-knob'));
       toggle.type = 'button';
       toggle.setAttribute('role', 'switch');
       toggle.setAttribute('aria-checked', String(on));
       toggle.setAttribute('aria-label', `${label} · ${sub}`);
-      toggle.title = on ? 'Remove from the line-up' : 'Add to the line-up';
+      toggle.title = on ? 'Remove from the line-up' : (selectedAttempt ? 'Add to the line-up' : `${mode === 'best' ? 'Best' : 'Median'} unavailable`);
       toggle.dataset.key = `switch:${agentId}:${featured.path}`;
-      toggle.disabled = !on && roster.full;
+      toggle.disabled = !on && (roster.full || !selectedAttempt);
       toggle.addEventListener('click', () => {
         if (on) inSeeds.forEach((s) => roster.remove(s));
-        else roster.add(featured);
+        else if (selectedAttempt) roster.add(selectedAttempt);
         render();
       });
       const chips = h('div', 'sh-seeds');
@@ -169,14 +197,14 @@ export function rosterPanel(modal: Modal, state: RosterState, act: RosterPanelAc
         const l = seedLabel(s);
         const chip = h(
           'button',
-          `sh-seed${roster.has(s) ? ' is-on' : ''}${l.bad ? ' is-bad' : ''}${s === featured ? ' is-featured' : ''}`,
+          `sh-seed${roster.has(s) ? ' is-on' : ''}${l.bad ? ' is-bad' : ''}${s === featured ? ' is-featured' : ''}${s.median ? ' is-median' : ''}`,
           h('b', null, `Trial seed ${s.seed}`),
           h('span', null, l.text),
         );
         chip.type = 'button';
         chip.setAttribute('aria-pressed', String(roster.has(s)));
         chip.dataset.key = `seed:${s.path}`;
-        chip.title = `${s.display_name} · seed ${s.seed} · ${tierBadge(s).text}${s === featured ? ' · featured (best valid seed)' : ''}`;
+        chip.title = `${s.display_name} · seed ${s.seed} · ${s.normalized_score ?? 0} event points · ${s.valid ? 'valid' : 'invalid'} · ${tierBadge(s).text}${s === featured ? ' · featured (best valid seed)' : ''}${s.median ? ' · median (third by event points)' : ''}`;
         chip.disabled = !roster.has(s) && roster.full;
         chip.addEventListener('click', () => {
           const r = roster.toggle(s);
@@ -190,7 +218,7 @@ export function rosterPanel(modal: Modal, state: RosterState, act: RosterPanelAc
         `sh-roster-row${on ? ' is-on' : ''}${ref ? ' is-ref' : ''}`,
         toggle,
         providerMark({ team, provider, agentId, cls: 'ob-mark--ui' }),
-        h('div', 'sh-roster-name', h('b', null, label), h('small', null, sub)),
+        h('div', 'sh-roster-name', h('b', null, label), h('small', null, `${sub}${mode === 'median' && !median ? ' · median unavailable' : ''}`)),
         chips,
       );
       list.append(row);
@@ -201,12 +229,12 @@ export function rosterPanel(modal: Modal, state: RosterState, act: RosterPanelAc
       const team = provider === 'baseline'
         ? (submitted ? 'Provider unspecified' : 'Baseline policy')
         : providerOrg(provider, teamForProvider(provider).name);
-      rowFor(g.display_name, `${team}${g.preview ? ' · preview data' : ''}`, provider, g.agent_id, g.source, g.seeds, g.featured);
+      rowFor(g.display_name, `${team}${g.preview ? ' · preview data' : ''}`, provider, g.agent_id, g.source, g.seeds, g.featured, g.median);
     }
     const ref = state.reference;
     if (ref && !state.groups.some((g) => g.seeds.some((s) => s.url === ref.url))) {
       list.append(h('div', 'sh-roster-sep', 'Reference lane'));
-      rowFor('Reference', 'Neutral livery · baseline policy · preview data', ref.provider, ref.agent_id, ref.source, [ref], ref, true);
+      rowFor('Reference', 'Neutral livery · baseline policy · preview data', ref.provider, ref.agent_id, ref.source, [ref], ref, ref.median ? ref : null, true);
     }
     if (!state.groups.length && !ref) list.append(h('div', 'sh-empty-note', 'No replays recorded for this event yet. Import .olyr files below.'));
     if (state.imported) list.append(h('div', 'sh-roster-note', `${state.imported} imported replay${state.imported === 1 ? ' is' : 's are'} on stage; applying a line-up replaces ${state.imported === 1 ? 'it' : 'them'}.`));
@@ -232,12 +260,19 @@ export function rosterPanel(modal: Modal, state: RosterState, act: RosterPanelAc
   const importBtn = h('button', 'sh-btn sh-btn--ghost', icon('upload'), h('span', null, 'Import .olyr'));
   importBtn.type = 'button';
   importBtn.addEventListener('click', () => file.click());
-  const reset = h('button', 'sh-btn sh-btn--ghost', h('span', null, 'Featured seeds'));
+  const reset = h('button', 'sh-btn sh-btn--ghost', h('span', null, 'Watch all'));
   reset.type = 'button';
-  reset.title = 'Each model’s best valid seed';
+  reset.title = 'Use each model’s selected attempt mode';
   reset.addEventListener('click', () => {
+    const pool = state.groups.some((g) => !g.preview) ? state.groups.filter((g) => !g.preview) : state.groups;
+    const attempts = attemptEntries(pool, mode);
+    const missing = pool.filter((_, i) => attempts[i] === null).map((g) => g.display_name);
+    if (missing.length) {
+      act.notify(`${mode === 'best' ? 'Best' : 'Median'} unavailable for ${missing.join(', ')}`, 'error');
+    }
+    if (!attempts.some(Boolean)) return;
     roster.clear();
-    for (const e of featuredEntries(state.groups)) roster.add(e);
+    for (const e of attempts) if (e) roster.add(e);
     render();
   });
   const apply = h('button', 'sh-btn sh-btn--primary', icon('check'), h('span', null, 'Start race'));
@@ -250,7 +285,7 @@ export function rosterPanel(modal: Modal, state: RosterState, act: RosterPanelAc
     modal.close();
     act.apply([...roster.entries] as LibEntry[]);
   });
-  modal.body.replaceChildren(list, file);
+  modal.body.replaceChildren(modeControl, list, file);
   modal.show(
     [h('span', 'sh-modal-picto', pictogram(state.event)), h('div', 'sh-modal-title', h('b', null, 'Line-up'), h('span', null, state.eventName)), count],
     [hint, h('span', 'sh-grow'), importBtn, reset, apply],

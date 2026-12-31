@@ -12,7 +12,8 @@ Modes (one per run):
 
 Files land at ``<out>/<event>/<agent_id>__s<seed>.olyr``. After recording, ``<out>/index.json`` is
 rebuilt from every `.olyr` under ``<out>``; per (event, agent) the best valid seed is
-``featured`` (seed 0 / the lowest seed when none is valid).
+``featured`` (seed 0 / the lowest seed when none is valid). With five distinct
+attempts, the third-ranked attempt by normalized event points is marked ``median``.
 
 Examples::
 
@@ -146,6 +147,7 @@ def build_index(out_dir: Path) -> dict[str, Any]:
                 "medal": result["medal"],
                 "normalized_score": result["normalized_score"],
                 "featured": False,
+                "median": False,
                 "path": path.relative_to(out_dir).as_posix(),
                 "bytes": path.stat().st_size,
             }
@@ -155,24 +157,30 @@ def build_index(out_dir: Path) -> dict[str, Any]:
     for e in entries:
         groups.setdefault((e["event"], e["agent_id"]), []).append(e)
     for (event_id, _), group in groups.items():
-        valid = [
-            e
-            for e in group
-            if e["valid"] and e["raw_score"] is not None and math.isfinite(e["raw_score"])
-        ]
-        if valid:
-            best = valid[0]
-            for e in valid[1:]:
-                if _better(e, best, hib[event_id]):
-                    best = e
-        else:
-            best = next((e for e in group if e["seed"] == 0), min(group, key=lambda e: e["seed"]))
-        best["featured"] = True
+        _mark_attempts(group, hib[event_id])
 
     entries.sort(key=lambda e: (e["event"], e["agent_id"], e["seed"]))
     index = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "entries": entries}
     (out_dir / INDEX_NAME).write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
     return index
+
+
+def _mark_attempts(group: list[dict[str, Any]], higher_is_better: bool) -> None:
+    valid = [
+        e for e in group if e["valid"] and e["raw_score"] is not None and math.isfinite(e["raw_score"])
+    ]
+    if valid:
+        best = valid[0]
+        for e in valid[1:]:
+            if _better(e, best, higher_is_better):
+                best = e
+    else:
+        best = next((e for e in group if e["seed"] == 0), min(group, key=lambda e: e["seed"]))
+    best["featured"] = True
+
+    if len(group) == 5 and len({e["seed"] for e in group}) == 5:
+        ranked = sorted(group, key=lambda e: (-float(e["normalized_score"] or 0.0), e["seed"]))
+        ranked[2]["median"] = True
 
 
 def discover_submissions(root: Path, events: Sequence[str]) -> list[tuple[str, str, Path]]:

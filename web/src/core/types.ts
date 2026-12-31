@@ -79,7 +79,7 @@ export interface IndexEntry {
   event: string; agent_id: string; display_name: string; provider: string;
   source: OlyrHeader['agent']['source']; preview: boolean; seed: number; valid: boolean;
   raw_score: number; unit: 'm' | 's'; medal: string; normalized_score: number | null;
-  featured?: boolean; path: string; bytes: number;
+  featured?: boolean; median?: boolean; path: string; bytes: number;
 }
 
 // ---------------------------------------------------------------------------
