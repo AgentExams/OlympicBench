@@ -109,7 +109,7 @@ Interactive leaderboard (Waffle chart, Pareto frontier, CSV/JSON/PNG export, sha
 
 ## Development rules (1.4.0.dev0)
 
-This table grades the 19 development packages (commit `1f10033`) under the development pass rule: at least one valid silver-or-better attempt in five, and all five integrity checks passed. It is separate from the v1 standings above. The policies and verifier outputs are in [`submissions/development/gpt-6.3-astra_reasoning_xhigh`](../submissions/development/gpt-6.3-astra_reasoning_xhigh/).
+This table grades the 19 development packages (commit `1f10033`) under the development pass rule: at least one valid silver-or-better attempt in five, and all five integrity checks passed. It is separate from the v1 standings above. The policies and verifier outputs are in [`submissions/gpt-6.3-astra_reasoning_xhigh`](../submissions/gpt-6.3-astra_reasoning_xhigh/).
 
 GPT 6.3 Astra ran with reasoning effort xhigh in Codex CLI 0.180.0 under Harbor. It made one trial per event, with the package's 3,600 s agent limit and no network access except the model API. The reference policy column shows each package's oracle, graded in the same environment.
 

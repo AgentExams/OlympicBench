@@ -28,9 +28,13 @@ def test_archived_grades_agree_on_missing_times() -> None:
         review = json.loads((directory / "review.json").read_text())
         metrics = json.loads((directory / "metrics.json").read_text())
         reward = json.loads((directory / "reward.json").read_text())
-        result = review["result"]
         assert metrics == review["metrics"], directory
         assert reward == {key: metrics[key] for key in ("reward", "normalized_score")}, directory
+        if "result" not in review:
+            # The development verifier records no attempts when the policy fails to load.
+            assert metrics["valid_attempts"] == 0 and metrics["reward"] == 0.0, directory
+            continue
+        result = review["result"]
         assert result["best_raw_score"] == metrics["raw_score"], directory
         if metrics["unit"] == "s":
             attempts = result["attempts"]
