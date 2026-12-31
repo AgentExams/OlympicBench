@@ -1,0 +1,22 @@
+{
+  "metrics": {
+    "qualification_revision": "best-of-five-v1",
+    "min_valid_attempts": 1,
+    "pass_points_threshold": 650.0,
+    "event_id": "hurdles_110m",
+    "eligible": false,
+    "success": false,
+    "reward": 0.0,
+    "normalized_score": 0.0,
+    "mean_normalized_score": 0.0,
+    "std_normalized_score": 0.0,
+    "raw_score": null,
+    "mean_raw_score": null,
+    "std_raw_score": null,
+    "mean_cost_of_transport": null,
+    "medal": "NONE",
+    "valid_attempts": 0,
+    "total_attempts": 5,
+    "detail": "RuntimeError: FileNotFoundError: [Errno 2] No such file or directory: '/app/bounds.npz'"
+  }
+}

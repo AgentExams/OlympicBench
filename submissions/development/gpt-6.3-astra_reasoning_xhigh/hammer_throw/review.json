@@ -1,0 +1,207 @@
+{
+  "metrics": {
+    "qualification_revision": "best-of-five-v1",
+    "min_valid_attempts": 1,
+    "pass_points_threshold": 650.0,
+    "passed": true,
+    "silver_attempts": 5,
+    "gold_attempts": 5,
+    "passes_mean": true,
+    "passes_repeated": true,
+    "passes_gold": true,
+    "passes_three_valid": true,
+    "event_id": "hammer_throw",
+    "eligible": true,
+    "success": true,
+    "reward": 1.0,
+    "normalized_score": 915.54,
+    "mean_normalized_score": 909.66,
+    "std_normalized_score": 4.67,
+    "raw_score": 15.1086,
+    "mean_raw_score": 14.3316,
+    "std_raw_score": 0.5639,
+    "mean_cost_of_transport": 7.512,
+    "unit": "m",
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "integrity_ok": true
+  },
+  "result": {
+    "event_id": "hammer_throw",
+    "policy_name": "hammer_swing",
+    "attempts": [
+      {
+        "event_id": "hammer_throw",
+        "seed": 0,
+        "valid": true,
+        "raw_score": 14.2933,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.36000000000000026,
+          "release_speed_mps": 12.21,
+          "peak_swing_speed_mps": 12.21,
+          "max_head_height_m": 3.045,
+          "impact_xy": [
+            15.133832873632716,
+            0.5340081494422937
+          ],
+          "mechanical_work_j": 1298.97,
+          "cost_of_transport": 7.461,
+          "action_jitter_rms": 0.0839,
+          "max_rigid_penetration_mm": 15.29,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.3104999999999674,
+        "sim_steps": 116,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 101,
+        "valid": true,
+        "raw_score": 13.3566,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.36000000000000026,
+          "release_speed_mps": 11.504,
+          "peak_swing_speed_mps": 11.504,
+          "max_head_height_m": 3.038,
+          "impact_xy": [
+            14.16834943049192,
+            1.042036986392909
+          ],
+          "mechanical_work_j": 1274.43,
+          "cost_of_transport": 7.32,
+          "action_jitter_rms": 0.0839,
+          "max_rigid_penetration_mm": 15.01,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.3104999999999674,
+        "sim_steps": 116,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 202,
+        "valid": true,
+        "raw_score": 14.3946,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.36000000000000026,
+          "release_speed_mps": 12.287,
+          "peak_swing_speed_mps": 12.287,
+          "max_head_height_m": 3.181,
+          "impact_xy": [
+            15.237211940656403,
+            0.47448732435432867
+          ],
+          "mechanical_work_j": 1304.95,
+          "cost_of_transport": 7.495,
+          "action_jitter_rms": 0.0834,
+          "max_rigid_penetration_mm": 12.1,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.3474999999999637,
+        "sim_steps": 118,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 303,
+        "valid": true,
+        "raw_score": 15.1086,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.36000000000000026,
+          "release_speed_mps": 12.445,
+          "peak_swing_speed_mps": 12.445,
+          "max_head_height_m": 3.347,
+          "impact_xy": [
+            15.95147127039732,
+            0.4756090943966939
+          ],
+          "mechanical_work_j": 1309.85,
+          "cost_of_transport": 7.524,
+          "action_jitter_rms": 0.0825,
+          "max_rigid_penetration_mm": 24.86,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.3829999999999596,
+        "sim_steps": 120,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      },
+      {
+        "event_id": "hammer_throw",
+        "seed": 404,
+        "valid": true,
+        "raw_score": 14.505,
+        "unit": "m",
+        "higher_is_better": true,
+        "fouls": [],
+        "metrics": {
+          "release_time": 0.36000000000000026,
+          "release_speed_mps": 12.087,
+          "peak_swing_speed_mps": 12.087,
+          "max_head_height_m": 3.438,
+          "impact_xy": [
+            15.354896403275529,
+            -0.06742003530959725
+          ],
+          "mechanical_work_j": 1351.39,
+          "cost_of_transport": 7.762,
+          "action_jitter_rms": 0.0829,
+          "max_rigid_penetration_mm": 15.95,
+          "sensor_mode": "standard"
+        },
+        "duration_s": 2.4089999999999567,
+        "sim_steps": 121,
+        "integrity_ok": true,
+        "integrity_errors": [],
+        "partial_progress": 0.0
+      }
+    ],
+    "best_raw_score": 15.1086,
+    "normalized_score": 915.54,
+    "medal": "GOLD",
+    "valid_attempts": 5,
+    "total_attempts": 5,
+    "mean_raw_score": 14.3316,
+    "std_raw_score": 0.5639,
+    "mean_normalized_score": 909.66,
+    "std_normalized_score": 4.67,
+    "mean_cost_of_transport": 7.512
+  },
+  "provenance": {
+    "run_id": "c30f19ca-dccf-4ab9-9b2d-2a0771b85706",
+    "schema": 1,
+    "event_id": "hammer_throw",
+    "policy_sha256": "3b22d02de052349279746ac765bbcba3548bf69a696189a7250fef9afc0500b3",
+    "grader_sha256": "b4587f2e963209895f5d98b0537d220cd2136579ce7a0eb4d8effc0324bf5b4a",
+    "runtime_sha256": "cb3b56fc8be693186d68c05ae5d5e9e8f3dd764eb1ff73d277c0680c474bee09",
+    "salted": false,
+    "benchmark": "1.4.0.dev0",
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "system": "Linux",
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5",
+    "outcome_sha256": "817af61f3cf10ff0cf9c23d415371d4a1a785ef7669e47b166d067a002303743"
+  }
+}
