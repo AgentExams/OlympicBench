@@ -1,6 +1,6 @@
 # Contributing to OlympicBench
 
-OlympicBench takes new events, policies, scores, replays, fixes and docs. For anything larger than a fix, open an [issue](https://github.com/reacher-z/OlympicBench/issues) first so the design can be settled before you write it.
+OlympicBench takes new events, policies, scores, replays, fixes and docs. For anything larger than a fix, open an [issue](https://github.com/AgentExams/OlympicBench/issues/new/choose) first so the design can be settled before you write it.
 
 ## Development setup
 

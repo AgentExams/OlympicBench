@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a change to the benchmark, SDK, leaderboard, or viewer.
+labels: [enhancement, "待开发"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      placeholder: I want to see whether the leading controller performs consistently across seeds.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change?
+      placeholder: Let me switch between the best and median attempts in the replay viewer.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How would you check that it works?
+      description: Give an example or list the outcomes you would expect.

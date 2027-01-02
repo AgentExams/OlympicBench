@@ -1,0 +1,15 @@
+name: Question
+description: Ask about setup, writing a policy, grading, or interpreting a replay.
+labels: [question, "待开发"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to understand?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant context
+      description: Add an event name, command, or link to the example you are following.
